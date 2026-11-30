@@ -1,6 +1,7 @@
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import { CustomButton } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks/useCustomParams';
 import { AppDispatch, showAlert } from '../../../store';
@@ -14,10 +15,25 @@ import DeleteOrgTrophy from './DeleteOrgTrophy';
 interface Props {
   orgSeasonId: string;
   trophy: T_FETCH_ORG_TROPHIES['trophies'][number];
-  onClose: () => void;
 }
 
-export default function EditOrgTrophy({ orgSeasonId, trophy, onClose }: Props) {
+export default function EditOrgTrophy({ orgSeasonId, trophy }: Props) {
+  const { t } = useTranslation('trophies');
+  return (
+    <FormModal
+      title={t('PAGES.EDIT_ORG_TROPHY')}
+      opener={
+        <CustomButton color="tertiary" variant="text">
+          {t('LINKS.EDIT_TROPHY')}
+        </CustomButton>
+      }
+    >
+      {close => <EditOrgTrophyContent orgSeasonId={orgSeasonId} trophy={trophy} close={close} />}
+    </FormModal>
+  );
+}
+
+function EditOrgTrophyContent({ orgSeasonId, trophy, close }: Props & { close: () => void }) {
   const { t } = useTranslation('trophies');
   const { orgId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
@@ -44,7 +60,7 @@ export default function EditOrgTrophy({ orgSeasonId, trophy, onClose }: Props) {
         refetchQueries: [{ query: FETCH_ORG_TROPHIES, variables: { orgSeasonId: orgSeasonId! } }],
       });
       dispatch(showAlert({ text: t('ALERTS.EDIT_ORG_TROPHY.SUCCESS'), type: 'success' }));
-      onClose();
+      close();
     } catch (error) {
       dispatch(
         showAlert({
@@ -56,7 +72,7 @@ export default function EditOrgTrophy({ orgSeasonId, trophy, onClose }: Props) {
   };
 
   return (
-    <FormModal open onClose={onClose} title={t('PAGES.EDIT_ORG_TROPHY')}>
+    <>
       <OrgTrophyForm
         onSubmit={onSubmit}
         defaultValues={defaultValues}
@@ -65,7 +81,7 @@ export default function EditOrgTrophy({ orgSeasonId, trophy, onClose }: Props) {
         loading={loading || saving}
         error={error}
       />
-      <DeleteOrgTrophy orgSeasonId={orgSeasonId} orgTrophyId={trophy._id} onDeleted={onClose} />
-    </FormModal>
+      <DeleteOrgTrophy orgSeasonId={orgSeasonId} orgTrophyId={trophy._id} onDeleted={close} />
+    </>
   );
 }

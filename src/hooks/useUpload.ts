@@ -22,6 +22,7 @@ interface UseUpload {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   graphQLMutation: (options?: any) => Promise<unknown>;
   refetchFunc: () => Promise<unknown>;
+  onSuccess?: () => void;
 }
 
 const MAX_SIZE_BYTES = 2 * 1024 * 1024; // 2MB
@@ -34,6 +35,7 @@ export const useUpload = ({
   public_id,
   graphQLMutation,
   refetchFunc,
+  onSuccess,
 }: UseUpload) => {
   const { t } = useTranslation('hooks');
   const navigate = useNavigate();
@@ -67,7 +69,8 @@ export const useUpload = ({
       await graphQLMutation({ variables: { ...res } });
       await refetchFunc();
       dispatch(showAlert({ text: t('UPLOAD_IMAGE.SUCCESS'), type: 'success' }));
-      navigate(-1);
+      if (onSuccess) onSuccess();
+      else navigate(-1);
     } catch (err) {
       console.error(err);
       dispatch(showAlert({ text: getErrorMessage(err), type: 'error' }));
@@ -84,7 +87,8 @@ export const useUpload = ({
       await graphQLMutation({ variables: { public_id: '0', url: 'default' } });
       await refetchFunc();
       dispatch(showAlert({ text: t('UPLOAD_IMAGE.REMOVE_SUCCESS'), type: 'success' }));
-      navigate(-1);
+      if (onSuccess) onSuccess();
+      else navigate(-1);
     } catch (err) {
       console.error(err);
       dispatch(showAlert({ text: getErrorMessage(err), type: 'error' }));

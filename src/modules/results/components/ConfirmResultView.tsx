@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   CustomButton,
@@ -13,40 +12,48 @@ import ConfirmationModal from '../../../components/modals/confirmation-modal/Con
 import { TApolloError } from '../../../types/apollo';
 
 interface Props {
-  onConfirm: () => void;
-  onDispute: () => void;
+  onConfirm: (close: () => void) => void;
+  onDispute: (close: () => void) => void;
   loading: boolean;
   error?: TApolloError;
 }
 
 export default function ConfirmResultView({ onConfirm, onDispute, loading, error }: Props) {
   const { t } = useTranslation('results');
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      {loading ? (
-        <Spinner />
-      ) : (
-        <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
+    <FormModal
+      title={t('BUTTONS.CONFIRM')}
+      opener={
+        loading ? (
+          <span onClick={event => event.stopPropagation()}>
+            <Spinner />
+          </span>
+        ) : (
           <CustomButton color="tertiary">{t('BUTTONS.CONFIRM')}</CustomButton>
-        </span>
-      )}
-      <FormModal open={open} onClose={() => setOpen(false)} title={t('BUTTONS.CONFIRM')}>
+        )
+      }
+    >
+      {close => (
         <SectionContainer>
           {error ? (
             <MutationError error={error} />
           ) : (
             <CustomGridContainer direction="row" spacing={3}>
               <CustomGridItem size={12}>
-                <CustomButton onClick={onConfirm} variant="contained" color="primary" fullWidth>
+                <CustomButton
+                  onClick={() => onConfirm(close)}
+                  variant="contained"
+                  color="primary"
+                  fullWidth
+                  disabled={loading}
+                >
                   {t('BUTTONS.CONFIRM')}
                 </CustomButton>
               </CustomGridItem>
               <ConfirmationModal
                 title={t('BUTTONS.DISPUTE')}
                 loading={loading}
-                onConfirm={onDispute}
+                onConfirm={() => onDispute(close)}
                 btn={
                   <CustomTypography color="error" bold>
                     {t('BUTTONS.DISPUTE')}
@@ -58,7 +65,7 @@ export default function ConfirmResultView({ onConfirm, onDispute, loading, error
             </CustomGridContainer>
           )}
         </SectionContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

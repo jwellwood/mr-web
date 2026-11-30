@@ -1,8 +1,8 @@
 import { useMutation } from '@apollo/client/react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton, NoDataText } from '../../../components';
+import { NoDataText } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { Spinner } from '../../../components/loaders';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams, useNationality, useSeasons } from '../../../hooks';
@@ -17,7 +17,6 @@ export default function AddPlayer() {
   const { t } = useTranslation('players');
   const { teamId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
-  const [open, setOpen] = useState(false);
   const { seasonId, seasonOptions, loading } = useSeasons();
   const { nationalityOptions } = useNationality();
 
@@ -26,11 +25,11 @@ export default function AddPlayer() {
     onError: () => dispatch(showAlert({ text: t('ALERTS.ADD_PLAYER.ERROR'), type: 'error' })),
   });
 
-  const onSubmit = async (formData: PlayerFormData) => {
+  const onSubmit = async (formData: PlayerFormData, close: () => void) => {
     try {
       await addPlayer({ variables: { teamId: teamId!, ...mapFormToPlayer(formData) } });
       dispatch(showAlert({ text: t('ALERTS.ADD_PLAYER.SUCCESS'), type: 'success' }));
-      setOpen(false);
+      close();
     } catch (error) {
       console.error("Couldn't add player: ", error);
       dispatch(showAlert({ text: t('ALERTS.ADD_PLAYER.ERROR'), type: 'error' }));
@@ -38,14 +37,14 @@ export default function AddPlayer() {
   };
   const isLoading = loading || addLoading;
 
-  const renderContent = () => {
+  const renderContent = (close: () => void) => {
     if (loading) return <Spinner />;
     if (!seasonOptions.length)
       return <NoDataText>{t('MESSAGES.ADD_SEASON_BEFORE_PLAYERS')}</NoDataText>;
     return (
       <PlayerForm
         defaultValues={initialPlayerState}
-        onSubmit={onSubmit}
+        onSubmit={data => onSubmit(data, close)}
         countryOptions={nationalityOptions}
         seasonOptions={seasonOptions}
         loading={isLoading}
@@ -54,11 +53,8 @@ export default function AddPlayer() {
   };
 
   return (
-    <>
-      <CustomButton onClick={() => setOpen(true)}>{t('LINKS.ADD_PLAYER')}</CustomButton>
-      <FormModal open={open} onClose={() => setOpen(false)} title={t('PAGES.ADD_PLAYER')}>
-        {renderContent()}
-      </FormModal>
-    </>
+    <AdminButtonWrapper>
+      <FormModal title={t('PAGES.ADD_PLAYER')}>{renderContent}</FormModal>
+    </AdminButtonWrapper>
   );
 }

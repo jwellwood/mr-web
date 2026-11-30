@@ -15,7 +15,7 @@ export default function AdminTeamPage({ data, loading, error }: Props) {
   const { t } = useTranslation('admin');
 
   const renderContent = () => {
-    return !loading ? <TeamAdminView team={data?.team} /> : <Spinner />;
+    return !loading ? <TeamAdminView data={data} loading={false} /> : <Spinner />;
   };
 
   return (

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ControlledSelectInput, FormContainer, ISelectOptions } from '../../../components';
@@ -21,7 +20,6 @@ export default function GoalscorersFiltersForm({
   competitionOptions,
   teamOptions,
 }: Props) {
-  const [open, setOpen] = useState(false);
   const { t } = useTranslation('goalscorers');
   const { handleSubmit, control, reset } = useForm<TGoalscorersFilters>({ defaultValues });
 
@@ -30,23 +28,25 @@ export default function GoalscorersFiltersForm({
     onReset();
   };
 
-  const submitHandler = (values: TGoalscorersFilters) => {
+  const submitHandler = (values: TGoalscorersFilters, close: () => void) => {
     onSubmit(values);
-    setOpen(false);
+    close();
   };
 
   return (
-    <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
+    <FormModal
+      title={t('FILTERS.TITLE')}
+      opener={
         <GoalscorersFiltersDisplay
           competitionOptions={competitionOptions}
           teamOptions={teamOptions}
         />
-      </span>
-      <FormModal title={t('FILTERS.TITLE')} open={open} onClose={() => setOpen(false)}>
+      }
+    >
+      {close => (
         <FormContainer
           loading={false}
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(values => submitHandler(values, close))}
           submitBtn={{ text: t('FILTERS.APPLY'), confirm: { show: false } }}
           onReset={resetForm}
         >
@@ -63,7 +63,7 @@ export default function GoalscorersFiltersForm({
             control={control}
           />
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

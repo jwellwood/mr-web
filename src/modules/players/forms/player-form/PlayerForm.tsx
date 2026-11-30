@@ -10,6 +10,7 @@ import {
   ControlledSwitchInput,
   type ISelectOptions,
 } from '../../../../components';
+import { CustomGridContainer, CustomGridItem } from '../../../../components/grids';
 import { usePositionOptions } from '../../../../hooks';
 import { TApolloError } from '../../../../types/apollo';
 import { getNumberOptions } from '../../../../utils';
@@ -62,33 +63,45 @@ export default function PlayerForm({
         options={countryOptions}
         required={requiredFields.nationality}
       />
-      <ControlledDateInput
-        control={control}
-        name="dateOfBirth"
-        label={t('FORM.LABELS.DATE_OF_BIRTH')}
-        required={requiredFields.dateOfBirth}
-      />
-      <ControlledDateInput
-        control={control}
-        name="yearJoined"
-        label={t('FORM.LABELS.YEAR_JOINED')}
-        required={requiredFields.yearJoined}
-        view="year"
-      />
-      <ControlledSelectInput
-        control={control}
-        name="position"
-        label={t('FORM.LABELS.POSITION')}
-        required={requiredFields.position}
-        options={positionOptions}
-      />
-      <ControlledSelectInput
-        control={control}
-        name="squadNumber"
-        label={t('FORM.LABELS.SQUAD_NUMBER')}
-        required={requiredFields.squadNumber}
-        options={getNumberOptions(99)}
-      />
+      <CustomGridContainer direction="row">
+        <CustomGridItem>
+          <ControlledDateInput
+            control={control}
+            name="dateOfBirth"
+            label={t('FORM.LABELS.DATE_OF_BIRTH')}
+            required={requiredFields.dateOfBirth}
+          />
+        </CustomGridItem>
+        <CustomGridItem>
+          <ControlledDateInput
+            control={control}
+            name="yearJoined"
+            label={t('FORM.LABELS.YEAR_JOINED')}
+            required={requiredFields.yearJoined}
+            view="year"
+          />
+        </CustomGridItem>
+      </CustomGridContainer>
+      <CustomGridContainer direction="row">
+        <CustomGridItem>
+          <ControlledSelectInput
+            control={control}
+            name="position"
+            label={t('FORM.LABELS.POSITION')}
+            required={requiredFields.position}
+            options={positionOptions}
+          />
+        </CustomGridItem>
+        <CustomGridItem>
+          <ControlledSelectInput
+            control={control}
+            name="squadNumber"
+            label={t('FORM.LABELS.SQUAD_NUMBER')}
+            required={requiredFields.squadNumber}
+            options={getNumberOptions(99)}
+          />
+        </CustomGridItem>
+      </CustomGridContainer>
       <ControlledMultiSelectInput
         control={control}
         name="seasonIds"

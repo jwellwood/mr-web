@@ -52,7 +52,7 @@ export default function DeleteModal({ title, loading, onDelete, disabled, error 
           </CustomTypography>
         </div>
       </CustomAccordion>
-      <Dialog open={open} onClose={handleClose} sx={{ background: 'rgba(0,0,0,0.7)' }}>
+      <Dialog open={open} onClose={handleClose}>
         <SectionContainer type="delete">
           <DialogTitle id="form-dialog-title">
             <Stack spacing={1} sx={{ justifyContent: 'center', alignItems: 'center' }}>

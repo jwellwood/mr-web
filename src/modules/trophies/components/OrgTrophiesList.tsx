@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CustomButton, DataError, NoDataText, SectionContainer } from '../../../components';
+import { DataError, NoDataText, SectionContainer } from '../../../components';
 import { CustomStack } from '../../../components/grids';
 import { APP_ICONS, AppIcon } from '../../../components/icons';
 import { IListItem, LinksList } from '../../../components/lists';
@@ -28,10 +27,6 @@ export default function OrgTrophiesList({
 }: Props) {
   const { orgId } = useCustomParams();
   const { t } = useTranslation('trophies');
-  const [editingTrophy, setEditingTrophy] = useState<
-    T_FETCH_ORG_TROPHIES['trophies'][number] | null
-  >(null);
-
   if (error) {
     return <DataError error={error} />;
   }
@@ -68,13 +63,7 @@ export default function OrgTrophiesList({
                     <CustomStack direction="row" align="center" justify="space-between">
                       {trophy.competitionName}{' '}
                       {isAdminView ? (
-                        <CustomButton
-                          color="tertiary"
-                          variant="text"
-                          onClick={() => setEditingTrophy(trophy)}
-                        >
-                          {t('LINKS.EDIT_TROPHY')}
-                        </CustomButton>
+                        <EditOrgTrophy orgSeasonId={orgSeasonId} trophy={trophy} />
                       ) : null}
                     </CustomStack>
                   }
@@ -88,13 +77,6 @@ export default function OrgTrophiesList({
           </>
         )}
       </SectionContainer>
-      {isAdminView && editingTrophy && (
-        <EditOrgTrophy
-          orgSeasonId={orgSeasonId}
-          trophy={editingTrophy}
-          onClose={() => setEditingTrophy(null)}
-        />
-      )}
     </>
   );
 }

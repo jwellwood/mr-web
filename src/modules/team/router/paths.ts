@@ -3,7 +3,6 @@ export const TEAM_PATHS = {
   EDIT: 'edit',
   EDIT_ROLES: 'edit_roles',
   EDIT_BADGE: 'edit_badge',
-  ADMIN: 'admin',
   SEASON: 'season/:seasonId',
   EDIT_SEASON: 'season/:seasonId/edit',
   ADD_SEASON: 'add_season',

@@ -6,9 +6,10 @@ import { FETCH_RESULT } from '../../graphql';
 import { SUBMIT_RESULT } from '../../graphql/SUBMIT_RESULT';
 import SubmitResult from '../SubmitResult';
 
-const { mockUseMutation, mockSubmitResult } = vi.hoisted(() => ({
+const { mockUseMutation, mockSubmitResult, mockClose } = vi.hoisted(() => ({
   mockUseMutation: vi.fn(),
   mockSubmitResult: vi.fn(),
+  mockClose: vi.fn(),
 }));
 
 vi.mock('@apollo/client/react', () => ({
@@ -29,7 +30,10 @@ vi.mock('../../forms/submit-result/SubmitResultForm', () => ({
     defaultValues: { homeGoals: number; awayGoals: number; isForfeit: boolean };
     homeTeamName?: string;
     awayTeamName?: string;
-    onSubmit: (formData: { homeGoals: number; awayGoals: number; isForfeit: boolean }) => void;
+    onSubmit: (
+      formData: { homeGoals: number; awayGoals: number; isForfeit: boolean },
+      close: () => void
+    ) => void;
   }) => (
     <div
       data-testid="submit-form"
@@ -41,7 +45,7 @@ vi.mock('../../forms/submit-result/SubmitResultForm', () => ({
     >
       <button
         data-testid="submit-result"
-        onClick={() => onSubmit({ homeGoals: 3, awayGoals: 1, isForfeit: true })}
+        onClick={() => onSubmit({ homeGoals: 3, awayGoals: 1, isForfeit: true }, mockClose)}
       />
     </div>
   ),
@@ -57,6 +61,7 @@ const renderSubmitResult = (props: React.ComponentProps<typeof SubmitResult> = {
 describe('SubmitResult', () => {
   beforeEach(() => {
     mockSubmitResult.mockReset().mockResolvedValue({});
+    mockClose.mockReset();
     mockUseMutation
       .mockReset()
       .mockReturnValue([mockSubmitResult, { loading: false, error: undefined }]);
@@ -86,9 +91,21 @@ describe('SubmitResult', () => {
       SUBMIT_RESULT,
       expect.objectContaining({
         refetchQueries: [{ query: FETCH_RESULT, variables: { resultId: 'result-1' } }],
-        onError: expect.any(Function),
       })
     );
+    await waitFor(() => expect(mockClose).toHaveBeenCalledOnce());
+  });
+
+  it('keeps the modal open when submission fails', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    mockSubmitResult.mockRejectedValue(new Error('Mutation failed'));
+    renderSubmitResult();
+
+    fireEvent.click(screen.getByTestId('submit-result'));
+
+    await waitFor(() => expect(consoleError).toHaveBeenCalled());
+    expect(mockClose).not.toHaveBeenCalled();
+    consoleError.mockRestore();
   });
 
   it('defaults missing scores to zero', () => {

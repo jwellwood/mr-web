@@ -8,9 +8,10 @@ import SetAdminAccessCode from '../containers/SetAdminAccessCode';
 interface Props {
   type?: 'org' | 'team';
   accessCode?: string | null;
+  teamId?: string;
 }
 
-export default function AdminCode({ accessCode, type }: Props) {
+export default function AdminCode({ accessCode, type, teamId }: Props) {
   const { t } = useTranslation('admin');
   const { onCopy, copied } = useCopy(accessCode || '');
   return (
@@ -27,7 +28,7 @@ export default function AdminCode({ accessCode, type }: Props) {
             {copied ? t('BUTTONS.COPIED') : t('BUTTONS.COPY')}
           </CustomButton>
         )}
-        {!accessCode && <SetAdminAccessCode />}
+        {!accessCode && <SetAdminAccessCode teamId={teamId} />}
         {type === 'org' && <GenerateAdminCode />}
       </CustomStack>
     </SectionContainer>

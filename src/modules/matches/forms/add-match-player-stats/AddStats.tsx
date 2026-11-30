@@ -1,4 +1,4 @@
-import { ReactNode, useMemo, useState } from 'react';
+import { ReactNode, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Spinner } from '../../../../components/loaders';
 import { FormModal } from '../../../../components/modals';
@@ -11,7 +11,7 @@ import type { AddMatchPlayerStatsFormValues } from './schema';
 
 interface Props {
   playerId: string;
-  title?: string;
+  title: string;
   buttonElement: ReactNode;
   error?: TApolloError;
 }
@@ -20,7 +20,6 @@ export default function AddStats({ playerId, title, buttonElement, error }: Prop
   const currentMatch = useSelector(getTempMatch);
   const currentPlayers = useSelector(getTempPlayers);
   const dispatch: AppDispatch = useDispatch();
-  const [open, setOpen] = useState(false);
 
   const defaultValues: AddMatchPlayerStatsFormValues | null = useMemo(() => {
     const selectedPlayer = currentPlayers?.find(player => player.playerId === playerId);
@@ -33,7 +32,7 @@ export default function AddStats({ playerId, title, buttonElement, error }: Prop
     return initPlayerInMatch as AddMatchPlayerStatsFormValues;
   }, [currentPlayers, playerId]);
 
-  const onSubmit = async (formData: AddMatchPlayerStatsFormValues) => {
+  const onSubmit = (formData: AddMatchPlayerStatsFormValues, close: () => void) => {
     const playerIndex = currentPlayers?.findIndex(player => player.playerId === playerId);
     const selectedPlayer = currentPlayers?.find(player => player.playerId === playerId);
     const matchPlayersToUpdate = [...currentPlayers];
@@ -51,7 +50,7 @@ export default function AddStats({ playerId, title, buttonElement, error }: Prop
     matchPlayersToUpdate[playerIndex] = updated;
 
     dispatch(setTmpPlayers({ matchPlayers: matchPlayersToUpdate }));
-    setOpen(false);
+    close();
   };
 
   const goalOptions = getGoalsOptions(currentMatch.teamGoals);
@@ -60,21 +59,18 @@ export default function AddStats({ playerId, title, buttonElement, error }: Prop
   return (
     <>
       {defaultValues && currentPlayers?.length ? (
-        <>
-          <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
-            {buttonElement}
-          </span>
-          <FormModal title={title} open={open} onClose={() => setOpen(false)}>
+        <FormModal title={title} opener={buttonElement}>
+          {close => (
             <AddMatchPlayerStatsForm
               defaultValues={defaultValues}
-              onSubmit={onSubmit}
+              onSubmit={data => onSubmit(data, close)}
               goalOptions={goalOptions}
               concededOptions={concededOptions}
               loading={false}
               error={error}
             />
-          </FormModal>
-        </>
+          )}
+        </FormModal>
       ) : (
         <Spinner />
       )}

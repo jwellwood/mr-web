@@ -146,12 +146,27 @@ describe('useUpload', () => {
 
       expect(result.current.loading).toBe(false);
     });
+
+    it('calls onSuccess instead of navigating after upload', async () => {
+      const onSuccess = vi.fn();
+      const props = makeProps({ onSuccess });
+      const { result } = renderHook(() => useUpload(props), { wrapper });
+
+      await act(async () => {
+        await result.current.onSubmit({ imageFile: makeFile('image/jpeg', 100) });
+      });
+
+      expect(onSuccess).toHaveBeenCalledOnce();
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
   });
 
   describe('onSubmit — upload failure', () => {
     it('dispatches an error alert and sets loading to false when uploadFunc throws', async () => {
+      const onSuccess = vi.fn();
       const props = makeProps({
         uploadFunc: vi.fn().mockRejectedValue(new Error('Upload failed')),
+        onSuccess,
       });
       const { result } = renderHook(() => useUpload(props), { wrapper });
 
@@ -165,6 +180,8 @@ describe('useUpload', () => {
         })
       );
       expect(result.current.loading).toBe(false);
+      expect(onSuccess).not.toHaveBeenCalled();
+      expect(mockNavigate).not.toHaveBeenCalled();
     });
   });
 
@@ -193,6 +210,42 @@ describe('useUpload', () => {
         variables: { public_id: '0', url: 'default' },
       });
       expect(props.refetchFunc).toHaveBeenCalledOnce();
+      expect(mockNavigate).toHaveBeenCalledWith(-1);
+    });
+
+    it('calls onSuccess instead of navigating after removal', async () => {
+      const onSuccess = vi.fn();
+      const props = makeProps({ public_id: 'existing-public-id', onSuccess });
+      const { result } = renderHook(() => useUpload(props), { wrapper });
+
+      await act(async () => {
+        await result.current.removeImage();
+      });
+
+      expect(onSuccess).toHaveBeenCalledOnce();
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
+
+    it('keeps the modal open when removal fails', async () => {
+      const onSuccess = vi.fn();
+      const props = makeProps({
+        public_id: 'existing-public-id',
+        onSuccess,
+        removeFunc: vi.fn().mockRejectedValue(new Error('Removal failed')),
+      });
+      const { result } = renderHook(() => useUpload(props), { wrapper });
+
+      await act(async () => {
+        await result.current.removeImage();
+      });
+
+      expect(onSuccess).not.toHaveBeenCalled();
+      expect(mockNavigate).not.toHaveBeenCalled();
+      expect(mockDispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          payload: expect.objectContaining({ text: 'Removal failed', type: 'error' }),
+        })
+      );
     });
   });
 });

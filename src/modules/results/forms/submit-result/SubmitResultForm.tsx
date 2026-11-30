@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
@@ -18,7 +17,7 @@ import {
 } from './schema';
 
 interface Props {
-  onSubmit: (formData: SubmitResultFormData) => void;
+  onSubmit: (formData: SubmitResultFormData, close: () => void) => void;
   defaultValues: SubmitResultFormData;
   loading: boolean;
   homeTeamName?: string;
@@ -32,7 +31,6 @@ export default function SubmitResultForm({
   homeTeamName,
   awayTeamName,
 }: Props) {
-  const [open, setOpen] = useState(false);
   const { t } = useTranslation('results');
   const {
     handleSubmit,
@@ -45,19 +43,14 @@ export default function SubmitResultForm({
     mode: 'onChange',
   });
 
-  const submitHandler = (data: SubmitResultFormData) => {
-    onSubmit(data);
-    setOpen(false);
-  };
-
   return (
-    <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
-        <CustomButton>{t('BUTTONS.SUBMIT_RESULT')}</CustomButton>
-      </span>
-      <FormModal open={open} onClose={() => setOpen(false)} title={t('BUTTONS.SUBMIT_RESULT')}>
+    <FormModal
+      title={t('BUTTONS.SUBMIT_RESULT')}
+      opener={<CustomButton>{t('BUTTONS.SUBMIT_RESULT')}</CustomButton>}
+    >
+      {close => (
         <FormContainer
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(data => onSubmit(data, close))}
           onReset={() => reset(defaultValues)}
           submitBtn={{ disabled: !isValid }}
           loading={loading}
@@ -82,7 +75,7 @@ export default function SubmitResultForm({
             label={t('FORM.LABELS.FORFEIT')}
           />
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

@@ -30,11 +30,14 @@ describe('TeamAdminView', () => {
     render(
       <TestWrapper>
         <TeamAdminView
-          team={{
-            teamName: 'Rovers',
-            teamAdminAccessCode: 'abc123',
-            adminUsers: [{ username: 'john', email: 'john@example.com' }],
+          data={{
+            team: {
+              teamName: 'Rovers',
+              teamAdminAccessCode: 'abc123',
+              adminUsers: [{ username: 'john', email: 'john@example.com' }],
+            },
           }}
+          loading={false}
         />
       </TestWrapper>
     );
@@ -59,11 +62,14 @@ describe('TeamAdminView', () => {
     render(
       <TestWrapper>
         <TeamAdminView
-          team={{
-            teamName: 'Rovers',
-            teamAdminAccessCode: 'abc123',
-            adminUsers: [],
+          data={{
+            team: {
+              teamName: 'Rovers',
+              teamAdminAccessCode: 'abc123',
+              adminUsers: [],
+            },
           }}
+          loading={false}
         />
       </TestWrapper>
     );
@@ -83,11 +89,14 @@ describe('TeamAdminView', () => {
     render(
       <TestWrapper>
         <TeamAdminView
-          team={{
-            teamName: 'Rovers',
-            teamAdminAccessCode: null,
-            adminUsers: [],
+          data={{
+            team: {
+              teamName: 'Rovers',
+              teamAdminAccessCode: null,
+              adminUsers: [],
+            },
           }}
+          loading={false}
         />
       </TestWrapper>
     );

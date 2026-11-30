@@ -69,36 +69,42 @@ describe('admin mutation containers', () => {
     expect(await screen.findByText('Admin access code generated successfully')).toBeInTheDocument();
   });
 
-  it('sets the team access code with the entered value', async () => {
-    const user = userEvent.setup();
-    const mocks = [
-      {
-        request: {
-          query: SET_TEAM_ADMIN_ACCESS_CODE,
-          variables: { teamId: 'team-1', code: 'secret-code' },
+  it.each([
+    { selectedTeamId: undefined, expectedTeamId: 'team-1' },
+    { selectedTeamId: 'team-2', expectedTeamId: 'team-2' },
+  ])(
+    'sets the team access code for $expectedTeamId',
+    async ({ selectedTeamId, expectedTeamId }) => {
+      const user = userEvent.setup();
+      const mocks = [
+        {
+          request: {
+            query: SET_TEAM_ADMIN_ACCESS_CODE,
+            variables: { teamId: expectedTeamId, code: 'secret-code' },
+          },
+          result: { data: { SET_TEAM_ADMIN_ACCESS_CODE: { _id: expectedTeamId } } },
         },
-        result: { data: { SET_TEAM_ADMIN_ACCESS_CODE: { _id: 'team-1' } } },
-      },
-    ];
+      ];
 
-    render(
-      <MockedProvider mocks={mocks}>
-        <TestWrapper>
-          <>
-            <CurrentAlert />
-            <SetAdminAccessCode />
-          </>
-        </TestWrapper>
-      </MockedProvider>
-    );
+      render(
+        <MockedProvider mocks={mocks}>
+          <TestWrapper>
+            <>
+              <CurrentAlert />
+              <SetAdminAccessCode teamId={selectedTeamId} />
+            </>
+          </TestWrapper>
+        </MockedProvider>
+      );
 
-    await user.click(screen.getByRole('button', { name: 'Set Admin Access Code' }));
-    await user.type(document.getElementById('accessCode') as HTMLInputElement, 'secret-code');
-    await user.click(screen.getByRole('button', { name: /submit/i }));
+      await user.click(screen.getByRole('button', { name: 'Set Admin Access Code' }));
+      await user.type(document.getElementById('accessCode') as HTMLInputElement, 'secret-code');
+      await user.click(screen.getByRole('button', { name: /submit/i }));
 
-    expect(await screen.findByText('Admin access code set successfully')).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  });
+      expect(await screen.findByText('Admin access code set successfully')).toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    }
+  );
 
   it('sends the new enabled value and refetches the organization admin view', async () => {
     const user = userEvent.setup();

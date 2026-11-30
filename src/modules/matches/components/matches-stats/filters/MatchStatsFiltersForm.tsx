@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { FormContainer } from '../../../../../components/forms';
@@ -24,7 +23,6 @@ export default function MatchStatsFiltersForm({
   defaultValues,
   competitionOptions,
 }: Props) {
-  const [open, setOpen] = useState(false);
   const { t } = useTranslation('matches');
   const { handleSubmit, control, reset } = useForm<TMatchStatsFilters>({ defaultValues });
   const resetForm = () => {
@@ -32,20 +30,20 @@ export default function MatchStatsFiltersForm({
     onReset();
   };
 
-  const submitHandler = (values: TMatchStatsFilters) => {
+  const submitHandler = (values: TMatchStatsFilters, close: () => void) => {
     onSubmit(values);
-    setOpen(false);
+    close();
   };
 
   return (
-    <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
-        <MatchStatsFiltersDisplay competitionOptions={competitionOptions} />
-      </span>
-      <FormModal title={t('FILTERS.TITLE')} open={open} onClose={() => setOpen(false)}>
+    <FormModal
+      title={t('FILTERS.TITLE')}
+      opener={<MatchStatsFiltersDisplay competitionOptions={competitionOptions} />}
+    >
+      {close => (
         <FormContainer
           loading={false}
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(values => submitHandler(values, close))}
           submitBtn={{ text: t('FORM.BUTTONS.APPLY'), confirm: { show: false } }}
           onReset={resetForm}
         >
@@ -61,7 +59,7 @@ export default function MatchStatsFiltersForm({
             control={control}
           />
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

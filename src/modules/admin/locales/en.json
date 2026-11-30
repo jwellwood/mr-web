@@ -57,6 +57,7 @@
     "COPIED": "Copied"
   },
   "ERRORS": {
+    "MISSING_TEAM_ID": "Team ID is required",
     "INVALID_TEAM_ADMIN_ACCESS_CODE": "Invalid team admin access code",
     "INVALID_ORG_ADMIN_ACCESS_CODE": "Invalid league admin access code",
     "ORG_ADMIN_ACCESS_DISABLED": "League admin access is disabled",

@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCustomParams } from '../../../../hooks/useCustomParams';
 import { FETCH_TEAM_ADMIN_VIEW } from '../../graphql';
@@ -31,9 +32,26 @@ vi.mock('../../../../components/loaders', () => ({
 }));
 
 vi.mock('../../components/TeamAdminView', () => ({
-  default: ({ team }: { team?: { teamName?: string } }) => (
-    <div>TeamAdminView:{team?.teamName || 'none'}</div>
-  ),
+  default: ({
+    data,
+    loading,
+    error,
+    teamId,
+  }: {
+    data?: { team?: { teamName?: string } };
+    loading: boolean;
+    error?: { message: string };
+    teamId: string;
+  }) =>
+    loading ? (
+      <div>Spinner</div>
+    ) : error ? (
+      <div>DataError:{error.message}</div>
+    ) : (
+      <div>
+        TeamAdminView:{data?.team?.teamName}:{teamId}
+      </div>
+    ),
 }));
 
 const mockedUseCustomParams = vi.mocked(useCustomParams);
@@ -44,12 +62,13 @@ describe('AdminTeam GraphQL integration', () => {
     mockedUseCustomParams.mockReturnValue({ teamId: 'team-1', orgId: 'org-1' } as never);
   });
 
-  it('renders loading first, then team admin view from GraphQL result', async () => {
+  it('loads the selected team only after its opener is clicked', async () => {
+    const user = userEvent.setup();
     const mocks = [
       {
         request: {
           query: FETCH_TEAM_ADMIN_VIEW,
-          variables: { teamId: 'team-1' },
+          variables: { teamId: 'team-2' },
         },
         result: {
           data: {
@@ -65,15 +84,17 @@ describe('AdminTeam GraphQL integration', () => {
 
     render(
       <MockedProvider mocks={mocks}>
-        <AdminTeam />
+        <AdminTeam teamId="team-2" opener={<button>Rovers</button>} />
       </MockedProvider>
     );
 
-    expect(screen.getByText('Spinner')).toBeInTheDocument();
-    expect(await screen.findByText('TeamAdminView:Rovers')).toBeInTheDocument();
+    expect(screen.queryByText('Spinner')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Rovers' }));
+    expect(await screen.findByText('TeamAdminView:Rovers:team-2')).toBeInTheDocument();
   });
 
   it('renders DataError when GraphQL query fails', async () => {
+    const user = userEvent.setup();
     const mocks = [
       {
         request: {
@@ -90,7 +111,7 @@ describe('AdminTeam GraphQL integration', () => {
       </MockedProvider>
     );
 
-    expect(screen.getByText('Spinner')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'PAGES.TEAM_ADMIN' }));
     expect(await screen.findByText('DataError:boom')).toBeInTheDocument();
   });
 });

@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from '@apollo/client/react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton } from '../../../components';
+import { AdminButton } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { Spinner } from '../../../components/loaders';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams, useNationality, useSeasons } from '../../../hooks';
@@ -12,6 +12,7 @@ import type { PlayerFormData } from '../forms/player-form/schema';
 import { FETCH_PLAYER, EDIT_PLAYER } from '../graphql';
 import { mapFormToPlayer, mapPlayerToForm } from '../helpers/mapPlayerForm';
 import DeletePlayer from './DeletePlayer';
+import EditPlayerImage from './EditPlayerImage';
 
 interface Props {
   playerId: string;
@@ -19,15 +20,29 @@ interface Props {
 
 export default function EditPlayer({ playerId }: Props) {
   const { t } = useTranslation('players');
+
+  return (
+    <AdminButtonWrapper>
+      <FormModal
+        opener={<AdminButton title={t('LINKS.EDIT_PLAYER')} />}
+        title={t('PAGES.EDIT_PLAYER')}
+      >
+        {close => <EditPlayerFormContent playerId={playerId} close={close} />}
+      </FormModal>
+      <EditPlayerImage playerId={playerId} />
+    </AdminButtonWrapper>
+  );
+}
+
+function EditPlayerFormContent({ playerId, close }: Props & { close: () => void }) {
+  const { t } = useTranslation('players');
   const { teamId } = useCustomParams();
   const { seasonOptions, loading: seasonLoading } = useSeasons();
   const { nationalityOptions } = useNationality();
-  const [open, setOpen] = useState(false);
 
   const dispatch: AppDispatch = useDispatch();
   const { loading, error, data, refetch } = useQuery(FETCH_PLAYER, {
     variables: { playerId },
-    skip: !open,
   });
   const [updatePlayer, { loading: updateLoading }] = useMutation(EDIT_PLAYER, {
     onError: () => dispatch(showAlert({ text: t('ALERTS.EDIT_PLAYER.ERROR'), type: 'error' })),
@@ -42,7 +57,7 @@ export default function EditPlayer({ playerId }: Props) {
       });
       refetch({ playerId });
       dispatch(showAlert({ text: t('ALERTS.EDIT_PLAYER.SUCCESS'), type: 'success' }));
-      setOpen(false);
+      close();
     } catch (error) {
       console.error("Couldn't update player: ", error);
       dispatch(showAlert({ text: t('ALERTS.EDIT_PLAYER.ERROR'), type: 'error' }));
@@ -50,27 +65,19 @@ export default function EditPlayer({ playerId }: Props) {
   };
 
   const isLoading = loading || seasonLoading || updateLoading;
+  if (loading || seasonLoading || !defaultValues) return <Spinner />;
 
   return (
     <>
-      <CustomButton onClick={() => setOpen(true)}>{t('LINKS.EDIT_PLAYER')}</CustomButton>
-      <FormModal open={open} onClose={() => setOpen(false)} title={t('PAGES.EDIT_PLAYER')}>
-        {loading || seasonLoading || !defaultValues ? (
-          <Spinner />
-        ) : (
-          <>
-            <PlayerForm
-              defaultValues={defaultValues}
-              onSubmit={onSubmit}
-              countryOptions={nationalityOptions}
-              seasonOptions={seasonOptions}
-              loading={isLoading}
-              error={error}
-            />
-            <DeletePlayer />
-          </>
-        )}
-      </FormModal>
+      <PlayerForm
+        defaultValues={defaultValues}
+        onSubmit={onSubmit}
+        countryOptions={nationalityOptions}
+        seasonOptions={seasonOptions}
+        loading={isLoading}
+        error={error}
+      />
+      <DeletePlayer />
     </>
   );
 }

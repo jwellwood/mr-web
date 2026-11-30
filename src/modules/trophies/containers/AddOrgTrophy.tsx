@@ -1,8 +1,6 @@
 import { useMutation } from '@apollo/client/react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks/useCustomParams';
 import { AppDispatch, showAlert } from '../../../store';
@@ -16,24 +14,15 @@ interface Props {
 }
 
 export default function AddOrgTrophy({ orgSeasonId }: Props) {
-  const [open, setOpen] = useState(false);
   const { t } = useTranslation('trophies');
   return (
-    <>
-      <CustomButton variant="text" onClick={() => setOpen(true)}>
-        {t('PAGES.ADD_ORG_TROPHY')}
-      </CustomButton>
-      {open && <AddOrgTrophyModal orgSeasonId={orgSeasonId} onClose={() => setOpen(false)} />}
-    </>
+    <FormModal title={t('PAGES.ADD_ORG_TROPHY')}>
+      {close => <AddOrgTrophyContent orgSeasonId={orgSeasonId} close={close} />}
+    </FormModal>
   );
 }
 
-interface ModalProps {
-  orgSeasonId: string;
-  onClose: () => void;
-}
-
-function AddOrgTrophyModal({ orgSeasonId, onClose }: ModalProps) {
+function AddOrgTrophyContent({ orgSeasonId, close }: Props & { close: () => void }) {
   const { t } = useTranslation('trophies');
   const { orgId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
@@ -50,7 +39,7 @@ function AddOrgTrophyModal({ orgSeasonId, onClose }: ModalProps) {
         refetchQueries: [{ query: FETCH_ORG_TROPHIES, variables: { orgSeasonId: orgSeasonId! } }],
       });
       dispatch(showAlert({ text: t('ALERTS.ADD_ORG_TROPHY.SUCCESS'), type: 'success' }));
-      onClose();
+      close();
     } catch (error) {
       dispatch(
         showAlert({
@@ -62,15 +51,13 @@ function AddOrgTrophyModal({ orgSeasonId, onClose }: ModalProps) {
   };
 
   return (
-    <FormModal open onClose={onClose} title={t('PAGES.ADD_ORG_TROPHY')}>
-      <OrgTrophyForm
-        onSubmit={onSubmit}
-        defaultValues={defaultValues}
-        competitionOptions={competitionOptions}
-        teamOptionsByCompetition={teamOptionsByCompetition}
-        loading={saving || loading}
-        error={error}
-      />
-    </FormModal>
+    <OrgTrophyForm
+      onSubmit={onSubmit}
+      defaultValues={defaultValues}
+      competitionOptions={competitionOptions}
+      teamOptionsByCompetition={teamOptionsByCompetition}
+      loading={saving || loading}
+      error={error}
+    />
   );
 }

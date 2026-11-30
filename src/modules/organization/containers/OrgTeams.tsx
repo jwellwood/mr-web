@@ -7,7 +7,11 @@ import { useCustomParams } from '../../../hooks';
 import OrgTeamsList from '../components/OrgTeamsList';
 import { FETCH_ORG_TEAMS } from '../graphql';
 
-export default function OrgTeams() {
+interface Props {
+  isAdminView?: boolean;
+}
+
+export default function OrgTeams({ isAdminView = false }: Props) {
   const { orgId } = useCustomParams();
   const [searchParams] = useSearchParams();
   const includeInactive = Number(searchParams.get(TAB_TYPES.ORG_TEAMS) ?? 0) === 1;
@@ -17,7 +21,11 @@ export default function OrgTeams() {
   });
 
   const renderContent = () => {
-    return !loading ? <OrgTeamsList teams={data?.teams || []} /> : <Spinner />;
+    return !loading ? (
+      <OrgTeamsList teams={data?.teams || []} isAdminView={isAdminView} />
+    ) : (
+      <Spinner />
+    );
   };
 
   return error ? <DataError error={error} /> : renderContent();

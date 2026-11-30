@@ -3,12 +3,12 @@
     "PLAYER": "Jugador",
     "ADD_PLAYER": "Agregar Jugador",
     "EDIT_PLAYER": "Editar Jugador",
-    "EDIT_PLAYER_PHOTO": "Editar Foto del Jugador"
+    "EDIT_PLAYER_PHOTO": "Cambiar Foto"
   },
   "LINKS": {
     "ADD_PLAYER": "Agregar Jugador",
     "EDIT_PLAYER": "Editar Jugador",
-    "EDIT_PLAYER_PHOTO": "Editar Foto del Jugador"
+    "EDIT_PLAYER_PHOTO": "Cambiar Foto"
   },
   "SECTIONS": {
     "SQUAD": "Plantilla",

@@ -1,8 +1,6 @@
 import { useMutation } from '@apollo/client/react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
@@ -34,7 +32,6 @@ export default function AddGoalscorers({
   const { t } = useTranslation('results');
   const { resultId, orgSeasonId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
-  const [open, setOpen] = useState(false);
 
   const { playerOptions, playersLoading } = useGoalscorerOptions(teamId!, orgSeasonId!);
 
@@ -51,10 +48,9 @@ export default function AddGoalscorers({
 
   const [addGoalscorers, { loading, error }] = useMutation(ADD_GOALSCORERS, {
     refetchQueries: [{ query: FETCH_RESULT, variables: { resultId } }],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.ADD_GOALSCORERS.ERROR'), type: 'error' })),
   });
 
-  const onSubmit = async (formData: AddGoalscorersFormData) => {
+  const onSubmit = async (formData: AddGoalscorersFormData, close: () => void) => {
     try {
       await addGoalscorers({
         variables: {
@@ -63,7 +59,7 @@ export default function AddGoalscorers({
         },
       });
       dispatch(showAlert({ text: t('ALERTS.ADD_GOALSCORERS.SUCCESS'), type: 'success' }));
-      setOpen(false);
+      close();
     } catch {
       dispatch(showAlert({ text: t('ALERTS.ADD_GOALSCORERS.ERROR'), type: 'error' }));
     }
@@ -74,20 +70,19 @@ export default function AddGoalscorers({
     : t('BUTTONS.ADD_GOALSCORERS');
 
   return (
-    <>
-      <div onClick={() => setOpen(true)} style={{ cursor: 'pointer', margin: '8px ' }}>
-        <CustomButton variant="contained">{title}</CustomButton>
-      </div>
-      <FormModal open={open} onClose={() => setOpen(false)} title={title}>
-        <AddGoalscorersForm
-          onSubmit={onSubmit}
-          defaultValues={defaultValues}
-          playerOptions={playerOptions}
-          teamGoals={teamGoals}
-          loading={playersLoading || loading}
-          error={error}
-        />
+    <div style={{ margin: '8px' }}>
+      <FormModal title={title}>
+        {close => (
+          <AddGoalscorersForm
+            onSubmit={data => onSubmit(data, close)}
+            defaultValues={defaultValues}
+            playerOptions={playerOptions}
+            teamGoals={teamGoals}
+            loading={playersLoading || loading}
+            error={error}
+          />
+        )}
       </FormModal>
-    </>
+    </div>
   );
 }

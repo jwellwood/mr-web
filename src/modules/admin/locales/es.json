@@ -1,6 +1,6 @@
 {
   "PAGES": {
-    "TEAM_ADMIN": "Admin del equipo"
+    "TEAM_ADMIN": "Admin del Equipo"
   },
   "HEADERS": {
     "REQUEST_TEAM_ADMIN_ACCESS": "Solicitar acceso de admin del equipo",
@@ -57,6 +57,7 @@
     "COPIED": "Copiado"
   },
   "ERRORS": {
+    "MISSING_TEAM_ID": "Se requiere el ID del equipo",
     "INVALID_TEAM_ADMIN_ACCESS_CODE": "Código de acceso de admin del equipo inválido",
     "INVALID_ORG_ADMIN_ACCESS_CODE": "Código de acceso de admin de la liga inválido",
     "ORG_ADMIN_ACCESS_DISABLED": "El acceso de admin de la liga está deshabilitado",

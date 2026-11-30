@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CustomButton, SectionContainer } from '../../../components';
+import { SectionContainer } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { TApolloError } from '../../../types/apollo';
 import RequestAccessForm from '../forms/request-admin-access/RequestAccessForm';
@@ -37,12 +37,10 @@ export default function RequestAdminModal({
   onSubmit,
 }: Props) {
   const { t } = useTranslation('admin');
-  const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [selected, setSelected] = useState<RequestAdminEntity | null>(null);
 
   const handleClose = () => {
-    setOpen(false);
     setSelected(null);
     setSearchTerm('');
   };
@@ -52,24 +50,20 @@ export default function RequestAdminModal({
     onSearch(teamName.trim());
   };
 
-  const handleSubmit = async ({ accessCode }: RequestAccessData) => {
+  const handleSubmit = async ({ accessCode }: RequestAccessData, close: () => void) => {
     if (selected && (await onSubmit(selected.id, accessCode))) {
-      handleClose();
+      close();
     }
   };
 
   return (
-    <>
-      <CustomButton variant="contained" color="primary" onClick={() => setOpen(true)}>
-        {t(type === 'org' ? 'BUTTONS.JOIN_ORG' : 'BUTTONS.JOIN_TEAM')}
-      </CustomButton>
-      <FormModal
-        open={open}
-        onClose={handleClose}
-        title={t(
-          type === 'org' ? 'HEADERS.REQUEST_ORG_ADMIN_ACCESS' : 'HEADERS.REQUEST_TEAM_ADMIN_ACCESS'
-        )}
-      >
+    <FormModal
+      onClose={handleClose}
+      title={t(
+        type === 'org' ? 'HEADERS.REQUEST_ORG_ADMIN_ACCESS' : 'HEADERS.REQUEST_TEAM_ADMIN_ACCESS'
+      )}
+    >
+      {close => (
         <SectionContainer>
           {selected ? (
             <>
@@ -87,7 +81,7 @@ export default function RequestAdminModal({
                 <RequestAccessForm
                   type={type}
                   defaultValues={{ accessCode: '' }}
-                  onSubmit={handleSubmit}
+                  onSubmit={data => handleSubmit(data, close)}
                   loading={submitLoading}
                 />
               </SectionContainer>
@@ -108,7 +102,7 @@ export default function RequestAdminModal({
             </SectionContainer>
           )}
         </SectionContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

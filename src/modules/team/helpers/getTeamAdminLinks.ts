@@ -9,19 +9,4 @@ export const getTeamAdminLinks = (t: TFunction<'team'>) => [
     type: LINK_TYPE.ADD,
     link: `add_trophy`,
   },
-  {
-    label: t('LINKS.EDIT_TEAM'),
-    type: LINK_TYPE.EDIT,
-    link: `edit`,
-  },
-  {
-    label: t('LINKS.EDIT_TEAM_BADGE'),
-    type: LINK_TYPE.EDIT,
-    link: `edit_badge`,
-  },
-  {
-    label: t('LINKS.TEAM_ADMIN'),
-    type: LINK_TYPE.EDIT,
-    link: `admin`,
-  },
 ];

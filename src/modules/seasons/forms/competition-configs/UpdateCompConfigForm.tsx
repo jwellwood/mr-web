@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { CustomButton, ISelectOptions, SectionContainer } from '../../../../components';
@@ -19,7 +18,7 @@ import {
 
 interface Props {
   competitionName?: string;
-  onSubmit: (formData: UpdateCompConfigFormData) => void;
+  onSubmit: (formData: UpdateCompConfigFormData, close: () => void) => void;
   defaultValues: UpdateCompConfigFormData;
   loading: boolean;
   numberOfTeams: number;
@@ -40,7 +39,6 @@ export default function UpdateCompConfigForm({
   teamOptions,
   tiebreakerOptions,
 }: Props) {
-  const [open, setOpen] = useState(false);
   const { t } = useTranslation('seasons');
   const isCup = isCupCompetitionType(competitionType);
 
@@ -58,23 +56,11 @@ export default function UpdateCompConfigForm({
   const { fields, append, remove } = useFieldArray({ control, name: 'teams' });
   const selectedTeamIds = (useWatch({ control, name: 'teams' }) ?? []).map(t => t.teamId);
 
-  const submitHandler = (data: UpdateCompConfigFormData) => {
-    onSubmit(data);
-    setOpen(false);
-  };
-
   return (
-    <>
-      <CustomButton onClick={() => setOpen(true)} variant="contained" color="tertiary">
-        {t('CONFIG.EDIT')}
-      </CustomButton>
-      <FormModal
-        open={open}
-        onClose={() => setOpen(false)}
-        title={`${t('CONFIG.EDIT')} ${competitionName}`}
-      >
+    <FormModal title={`${t('CONFIG.EDIT')} ${competitionName}`}>
+      {close => (
         <FormContainer
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(data => onSubmit(data, close))}
           loading={loading}
           submitBtn={{
             disabled: !isValid || !isDirty,
@@ -178,7 +164,7 @@ export default function UpdateCompConfigForm({
             )}
           </SectionContainer>
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

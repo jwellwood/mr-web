@@ -355,30 +355,6 @@ export default function AppRoutes() {
               </RouteGuard>
             }
           />
-          <Route
-            path={TEAM.TEAM_PATHS.ADMIN}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TEAM.AdminTeam />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.EDIT_BADGE}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TEAM.EditBadge />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.EDIT}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TEAM.EditTeam />
-              </RouteGuard>
-            }
-          />
           {PLAYER_ROUTES()}
           {MATCH_ROUTES()}
         </Route>

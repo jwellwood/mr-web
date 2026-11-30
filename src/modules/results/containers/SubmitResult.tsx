@@ -22,24 +22,23 @@ export default function SubmitResult({ homeTeamName, awayTeamName, homeGoals, aw
   const dispatch: AppDispatch = useDispatch();
   const [submitResult, { loading }] = useMutation(SUBMIT_RESULT, {
     refetchQueries: [{ query: FETCH_RESULT, variables: { resultId } }],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.SUBMIT_RESULT.ERROR'), type: 'error' })),
   });
   const [defaultValues] = useState<SubmitResultFormData>({
     ...submitResultInitialFormState,
     homeGoals: homeGoals ?? 0,
     awayGoals: awayGoals ?? 0,
   });
-  const onSubmit = async (formData: SubmitResultFormData) => {
+  const onSubmit = async (formData: SubmitResultFormData, close: () => void) => {
     try {
       const variables = {
         resultId,
         ...formData,
       };
-      return submitResult({
+      await submitResult({
         variables,
-      }).then(() => {
-        dispatch(showAlert({ text: t('ALERTS.SUBMIT_RESULT.SUCCESS'), type: 'success' }));
       });
+      dispatch(showAlert({ text: t('ALERTS.SUBMIT_RESULT.SUCCESS'), type: 'success' }));
+      close();
     } catch (error) {
       console.error(error);
       dispatch(showAlert({ text: t('ALERTS.SUBMIT_RESULT.ERROR'), type: 'error' }));

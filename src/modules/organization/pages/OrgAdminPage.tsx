@@ -16,7 +16,7 @@ export default function OrgAdmin() {
 
   const tabs: ITab[] = [
     { label: t('TABS.SEASONS'), component: <OrgSeasons isAdminView={true} /> },
-    { label: t('TABS.TEAMS'), component: <OrgTeams /> },
+    { label: t('TABS.TEAMS'), component: <OrgTeams isAdminView /> },
     { label: t('TABS.COMPETITIONS'), component: <AdminCompetitions /> },
     { label: t('TABS.USERS'), component: <OrgAdminUsers /> },
   ];

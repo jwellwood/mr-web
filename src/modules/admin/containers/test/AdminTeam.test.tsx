@@ -24,8 +24,8 @@ vi.mock('../../../../components/loaders', () => ({
 }));
 
 vi.mock('../../components/TeamAdminView', () => ({
-  default: ({ team }: { team?: { teamName?: string } }) => (
-    <div>TeamAdminView:{team?.teamName || 'none'}</div>
+  default: ({ data }: { data?: { team?: { teamName?: string } } }) => (
+    <div>TeamAdminView:{data?.team?.teamName || 'none'}</div>
   ),
 }));
 

@@ -6,9 +6,10 @@ import { FETCH_RESULT } from '../../graphql';
 import { CONFIRM_RESULT } from '../../graphql/CONFIRM_RESULT';
 import ConfirmResult from '../ConfirmResult';
 
-const { mockUseMutation, mockConfirmResult } = vi.hoisted(() => ({
+const { mockUseMutation, mockConfirmResult, mockClose } = vi.hoisted(() => ({
   mockUseMutation: vi.fn(),
   mockConfirmResult: vi.fn(),
+  mockClose: vi.fn(),
 }));
 
 vi.mock('@apollo/client/react', () => ({
@@ -20,10 +21,16 @@ vi.mock('../../../../hooks', () => ({
 }));
 
 vi.mock('../../components/ConfirmResultView', () => ({
-  default: ({ onConfirm, onDispute }: { onConfirm: () => void; onDispute: () => void }) => (
+  default: ({
+    onConfirm,
+    onDispute,
+  }: {
+    onConfirm: (close: () => void) => void;
+    onDispute: (close: () => void) => void;
+  }) => (
     <>
-      <button data-testid="confirm-action" onClick={onConfirm} />
-      <button data-testid="dispute-action" onClick={onDispute} />
+      <button data-testid="confirm-action" onClick={() => onConfirm(mockClose)} />
+      <button data-testid="dispute-action" onClick={() => onDispute(mockClose)} />
     </>
   ),
 }));
@@ -38,6 +45,7 @@ const renderConfirmResult = () =>
 describe('ConfirmResult', () => {
   beforeEach(() => {
     mockConfirmResult.mockReset().mockResolvedValue({});
+    mockClose.mockReset();
     mockUseMutation
       .mockReset()
       .mockReturnValue([mockConfirmResult, { loading: false, error: undefined }]);
@@ -54,10 +62,8 @@ describe('ConfirmResult', () => {
         refetchQueries: [{ query: FETCH_RESULT, variables: { resultId: 'result-1' } }],
       })
     );
-    expect(mockUseMutation).toHaveBeenCalledWith(
-      CONFIRM_RESULT,
-      expect.objectContaining({ onError: expect.any(Function) })
-    );
+    expect(mockUseMutation).toHaveBeenCalledWith(CONFIRM_RESULT);
+    await waitFor(() => expect(mockClose).toHaveBeenCalledOnce());
   });
 
   it('marks the result disputed and refetches it', async () => {
@@ -71,5 +77,21 @@ describe('ConfirmResult', () => {
         refetchQueries: [{ query: FETCH_RESULT, variables: { resultId: 'result-1' } }],
       })
     );
+    await waitFor(() => expect(mockClose).toHaveBeenCalledOnce());
   });
+
+  it.each(['confirm-action', 'dispute-action'])(
+    'keeps the modal open when %s fails',
+    async action => {
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      mockConfirmResult.mockRejectedValue(new Error('Mutation failed'));
+      renderConfirmResult();
+
+      fireEvent.click(screen.getByTestId(action));
+
+      await waitFor(() => expect(consoleError).toHaveBeenCalled());
+      expect(mockClose).not.toHaveBeenCalled();
+      consoleError.mockRestore();
+    }
+  );
 });

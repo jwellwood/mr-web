@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
@@ -27,7 +26,6 @@ export default function StatsFiltersForm({
   defaultValues,
 }: Props) {
   const { t } = useTranslation('squad');
-  const [open, setOpen] = useState(false);
   const { handleSubmit, control, reset } = useForm<TFilters>({ defaultValues });
 
   const resetForm = () => {
@@ -35,22 +33,24 @@ export default function StatsFiltersForm({
     onReset();
   };
 
-  const submitHandler = (values: { seasons: string; competitions: string }) => {
+  const submitHandler = (values: { seasons: string; competitions: string }, close: () => void) => {
     onSubmit(values);
-    setOpen(false);
+    close();
   };
 
   return (
-    <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
+    <FormModal
+      title={t('FILTERS.TITLE')}
+      opener={
         <StatsFiltersDisplay
           seasonOptions={seasonOptions}
           competitionOptions={competitionOptions}
         />
-      </span>
-      <FormModal title={t('FILTERS.TITLE')} open={open} onClose={() => setOpen(false)}>
+      }
+    >
+      {close => (
         <FormContainer
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(values => submitHandler(values, close))}
           loading={false}
           submitBtn={{ text: t('FILTERS.APPLY'), confirm: { show: false } }}
           onReset={resetForm}
@@ -74,7 +74,7 @@ export default function StatsFiltersForm({
             control={control}
           />
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

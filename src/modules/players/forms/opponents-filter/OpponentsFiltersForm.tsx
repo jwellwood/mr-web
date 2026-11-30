@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { FormContainer, ControlledSwitchInput } from '../../../../components';
@@ -14,7 +13,6 @@ interface Props {
 
 export default function OpponentsFiltersForm({ onSubmit, onReset, defaultValues }: Props) {
   const { t } = useTranslation('players');
-  const [open, setOpen] = useState(false);
   const { handleSubmit, control, reset } = useForm<TPlayerOpponentFilters>({ defaultValues });
 
   const resetForm = () => {
@@ -22,20 +20,17 @@ export default function OpponentsFiltersForm({ onSubmit, onReset, defaultValues 
     onReset();
   };
 
-  const submitHandler = (values: TPlayerOpponentFilters) => {
+  const submitHandler = (values: TPlayerOpponentFilters, close: () => void) => {
     onSubmit(values);
-    setOpen(false);
+    close();
   };
 
   return (
-    <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
-        <OpponentFiltersDisplay />
-      </span>
-      <FormModal title={t('FILTERS.TITLE')} open={open} onClose={() => setOpen(false)}>
+    <FormModal title={t('FILTERS.TITLE')} opener={<OpponentFiltersDisplay />}>
+      {close => (
         <FormContainer
           loading={false}
-          onSubmit={handleSubmit(submitHandler)}
+          onSubmit={handleSubmit(values => submitHandler(values, close))}
           submitBtn={{ text: t('FILTERS.APPLY'), confirm: { show: false } }}
           onReset={resetForm}
         >
@@ -50,7 +45,7 @@ export default function OpponentsFiltersForm({ onSubmit, onReset, defaultValues 
             control={control}
           />
         </FormContainer>
-      </FormModal>
-    </>
+      )}
+    </FormModal>
   );
 }

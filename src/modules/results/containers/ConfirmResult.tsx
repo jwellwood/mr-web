@@ -11,31 +11,31 @@ export default function ConfirmResult() {
   const { t } = useTranslation('results');
   const { resultId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
-  const [confirmResult, { loading, error }] = useMutation(CONFIRM_RESULT, {
-    onError: () => dispatch(showAlert({ text: t('ALERTS.CONFIRM_RESULT.ERROR'), type: 'error' })),
-  });
+  const [confirmResult, { loading, error }] = useMutation(CONFIRM_RESULT);
 
-  const onConfirm = () => {
-    confirmResult({
-      variables: { resultId, isConfirmed: true },
-      refetchQueries: [{ query: FETCH_RESULT, variables: { resultId } }],
-    }).then(() => {
-      dispatch(showAlert({ text: t('ALERTS.CONFIRM_RESULT.SUCCESS'), type: 'success' }));
-    });
-  };
-  const onDispute = () => {
-    confirmResult({
-      variables: { resultId, isConfirmed: false },
-      refetchQueries: [{ query: FETCH_RESULT, variables: { resultId } }],
-    }).then(() => {
-      dispatch(showAlert({ text: t('ALERTS.DISPUTE_RESULT.SUCCESS'), type: 'success' }));
-    });
+  const updateConfirmation = async (isConfirmed: boolean, close: () => void) => {
+    try {
+      await confirmResult({
+        variables: { resultId, isConfirmed },
+        refetchQueries: [{ query: FETCH_RESULT, variables: { resultId } }],
+      });
+      dispatch(
+        showAlert({
+          text: t(isConfirmed ? 'ALERTS.CONFIRM_RESULT.SUCCESS' : 'ALERTS.DISPUTE_RESULT.SUCCESS'),
+          type: 'success',
+        })
+      );
+      close();
+    } catch (error) {
+      console.error(error);
+      dispatch(showAlert({ text: t('ALERTS.CONFIRM_RESULT.ERROR'), type: 'error' }));
+    }
   };
 
   return (
     <ConfirmResultView
-      onConfirm={onConfirm}
-      onDispute={onDispute}
+      onConfirm={close => updateConfirmation(true, close)}
+      onDispute={close => updateConfirmation(false, close)}
       loading={loading}
       error={error}
     />

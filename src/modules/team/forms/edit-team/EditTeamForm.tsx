@@ -9,6 +9,7 @@ import {
   ControlledColorInput,
   ControlledSwitchInput,
 } from '../../../../components';
+import { CustomGridContainer, CustomGridItem } from '../../../../components/grids';
 import { useNationality } from '../../../../hooks';
 import { TApolloError } from '../../../../types/apollo';
 import { surfaceOptions } from '../../constants';
@@ -44,7 +45,6 @@ export default function EditTeamForm({ onSubmit, defaultValues, loading, error }
       loading={loading}
       error={error}
     >
-      <ControlledSwitchInput name="isActive" label={t('FORM.LABELS.IS_ACTIVE')} control={control} />
       <ControlledTextInput
         control={control}
         name="teamName"
@@ -84,55 +84,62 @@ export default function EditTeamForm({ onSubmit, defaultValues, loading, error }
         required={requiredFields.stadiumLocation}
         multiline
       />
-      <ControlledSelectInput
-        control={control}
-        options={surfaceOptions}
-        name="stadiumSurface"
-        label={t('FORM.LABELS.STADIUM.SURFACE')}
-        required={requiredFields.stadiumSurface}
-      />
-      <ControlledTextInput
-        control={control}
-        name="stadiumCapacity"
-        label={t('FORM.LABELS.STADIUM.CAPACITY')}
-        required={requiredFields.stadiumCapacity}
-      />
-      <ControlledColorInput
-        control={control}
-        name="homeShirt"
-        label={t('FORM.LABELS.KIT.HOME.SHIRT')}
-        required={requiredFields.homeShirt}
-      />
-      <ControlledColorInput
-        control={control}
-        name="homeShorts"
-        label={t('FORM.LABELS.KIT.HOME.SHORTS')}
-        required={requiredFields.homeShorts}
-      />
-      <ControlledColorInput
-        control={control}
-        name="homeSocks"
-        label={t('FORM.LABELS.KIT.HOME.SOCKS')}
-        required={requiredFields.homeSocks}
-      />
-      <ControlledColorInput
-        control={control}
-        name="awayShirt"
-        label={t('FORM.LABELS.KIT.AWAY.SHIRT')}
-        required={requiredFields.awayShirt}
-      />
-      <ControlledColorInput
-        control={control}
-        name="awayShorts"
-        label={t('FORM.LABELS.KIT.AWAY.SHORTS')}
-        required={requiredFields.awayShorts}
-      />
-      <ControlledColorInput
-        control={control}
-        name="awaySocks"
-        label={t('FORM.LABELS.KIT.AWAY.SOCKS')}
-        required={requiredFields.awaySocks}
-      />
+      <CustomGridContainer>
+        <CustomGridItem>
+          <ControlledSelectInput
+            control={control}
+            options={surfaceOptions}
+            name="stadiumSurface"
+            label={t('FORM.LABELS.STADIUM.SURFACE')}
+            required={requiredFields.stadiumSurface}
+          />
+        </CustomGridItem>
+        <CustomGridItem>
+          <ControlledTextInput
+            control={control}
+            name="stadiumCapacity"
+            label={t('FORM.LABELS.STADIUM.CAPACITY')}
+            required={requiredFields.stadiumCapacity}
+          />
+        </CustomGridItem>
+      </CustomGridContainer>
+      <CustomGridContainer>
+        <CustomGridItem>
+          <ControlledColorInput
+            control={control}
+            name="homeShirt"
+            label={t('FORM.LABELS.KIT.HOME.SHIRT')}
+            required={requiredFields.homeShirt}
+          />
+        </CustomGridItem>
+        <CustomGridItem>
+          <ControlledColorInput
+            control={control}
+            name="homeShorts"
+            label={t('FORM.LABELS.KIT.HOME.SHORTS')}
+            required={requiredFields.homeShorts}
+          />
+        </CustomGridItem>
+      </CustomGridContainer>
+      <CustomGridContainer>
+        <CustomGridItem>
+          <ControlledColorInput
+            control={control}
+            name="awayShirt"
+            label={t('FORM.LABELS.KIT.AWAY.SHIRT')}
+            required={requiredFields.awayShirt}
+          />
+        </CustomGridItem>
+        <CustomGridItem>
+          <ControlledColorInput
+            control={control}
+            name="awayShorts"
+            label={t('FORM.LABELS.KIT.AWAY.SHORTS')}
+            required={requiredFields.awayShorts}
+          />
+        </CustomGridItem>
+      </CustomGridContainer>
+
       <ControlledColorInput
         control={control}
         name="kitsBackground"
@@ -140,6 +147,7 @@ export default function EditTeamForm({ onSubmit, defaultValues, loading, error }
         required={requiredFields.kitsBackground}
         helperText={t('FORM.HELPERS.KIT.BACKGROUND')}
       />
+      <ControlledSwitchInput name="isActive" label={t('FORM.LABELS.IS_ACTIVE')} control={control} />
     </FormContainer>
   );
 }

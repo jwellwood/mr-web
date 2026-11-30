@@ -1,17 +1,19 @@
 import { useTranslation } from 'react-i18next';
-import { NoDataText, SectionContainer } from '../../../components';
+import { CustomButton, NoDataText, SectionContainer } from '../../../components';
 import { ImageAvatar } from '../../../components/avatars';
-import { LinksList, type IListItem } from '../../../components/lists';
+import { LinksList, TextList, type IListItem } from '../../../components/lists';
 import { CustomTabs, ITab } from '../../../components/tabs';
 import { IMAGE_TYPE, TAB_TYPES } from '../../../constants';
+import AdminTeam from '../../admin/containers/AdminTeam';
 import { T_FETCH_ORG_TEAMS } from '../graphql';
 import KitDisplay from './KitDisplay';
 
 interface Props {
   teams: T_FETCH_ORG_TEAMS['teams'];
+  isAdminView?: boolean;
 }
 
-export default function OrgTeamsList({ teams }: Props) {
+export default function OrgTeamsList({ teams, isAdminView = false }: Props) {
   const { t } = useTranslation('organization');
   const activeTeams = teams.filter(team => team.isActive);
   const inactiveTeams = teams.filter(team => !team.isActive);
@@ -19,7 +21,14 @@ export default function OrgTeamsList({ teams }: Props) {
   const activeLinks: IListItem[] = activeTeams.map(team => {
     return {
       avatar: <ImageAvatar imageUrl={team.teamBadge?.url} fallbackIcon={IMAGE_TYPE.BADGE} />,
-      label: team.teamName,
+      label: isAdminView ? (
+        <AdminTeam
+          teamId={team._id}
+          opener={<CustomButton variant="text">{team.teamName}</CustomButton>}
+        />
+      ) : (
+        team.teamName
+      ),
       link: `team/${team._id}`,
       value: (
         <div>
@@ -31,7 +40,14 @@ export default function OrgTeamsList({ teams }: Props) {
 
   const inactiveLinks: IListItem[] = inactiveTeams.map(team => {
     return {
-      label: team.teamName,
+      label: isAdminView ? (
+        <AdminTeam
+          teamId={team._id}
+          opener={<CustomButton variant="text">{team.teamName}</CustomButton>}
+        />
+      ) : (
+        team.teamName
+      ),
       link: `team/${team._id}`,
     };
   });
@@ -39,7 +55,11 @@ export default function OrgTeamsList({ teams }: Props) {
     {
       label: t('TABS.ACTIVE'),
       component: activeLinks.length ? (
-        <LinksList links={activeLinks} />
+        isAdminView ? (
+          <TextList data={activeLinks} />
+        ) : (
+          <LinksList links={activeLinks} />
+        )
       ) : (
         <NoDataText>{t('MESSAGES.NO_ACTIVE_TEAMS')}</NoDataText>
       ),
@@ -47,7 +67,11 @@ export default function OrgTeamsList({ teams }: Props) {
     {
       label: t('TABS.INACTIVE'),
       component: inactiveLinks.length ? (
-        <LinksList links={inactiveLinks} />
+        isAdminView ? (
+          <TextList data={inactiveLinks} />
+        ) : (
+          <LinksList links={inactiveLinks} />
+        )
       ) : (
         <NoDataText>{t('MESSAGES.NO_INACTIVE_TEAMS')}</NoDataText>
       ),

@@ -14,14 +14,6 @@ export const PLAYER_ROUTES = () => (
           </RouteGuard>
         }
       />
-      <Route
-        path={PLAYER.PLAYER_PATHS.EDIT_PHOTO}
-        element={
-          <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-            <PLAYER.EditPlayerPhoto />
-          </RouteGuard>
-        }
-      />
     </Route>
   </>
 );

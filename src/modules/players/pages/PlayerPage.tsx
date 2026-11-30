@@ -5,7 +5,6 @@ import { CustomTabs, ITab } from '../../../components/tabs';
 import { TAB_TYPES } from '../../../constants';
 import { useAuth, useCustomParams } from '../../../hooks';
 import EditPlayer from '../containers/EditPlayer';
-import { getPlayerAdminLinks } from '../helpers/getPlayerAdminLinks';
 
 const Player = lazy(() => import('../containers/Player'));
 const PlayerTrophies = lazy(() => import('../containers/PlayerTrophies'));
@@ -53,10 +52,7 @@ export default function PlayerTabs() {
   ];
 
   return (
-    <PageContainer
-      title={t('PAGES.PLAYER')}
-      links={isTeamAuth ? getPlayerAdminLinks(t) : undefined}
-    >
+    <PageContainer title={t('PAGES.PLAYER')}>
       <>
         <Player />
         {isTeamAuth && playerId && <EditPlayer playerId={playerId} />}

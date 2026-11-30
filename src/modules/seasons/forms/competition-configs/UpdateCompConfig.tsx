@@ -76,7 +76,6 @@ export default function UpdateCompConfig({
         variables: { orgId: orgId!, orgSeasonId: orgSeasonId!, compId: competitionId },
       },
     ],
-    onError: err => dispatch(showAlert({ text: err.message, type: 'error' })),
   });
 
   const defaultValues: UpdateCompConfigFormData | null = useMemo(() => {
@@ -84,7 +83,7 @@ export default function UpdateCompConfig({
     return mapCompConfigToForm(existingConfig, competitionType);
   }, [existingConfig, competitionType]);
 
-  const onSubmit = async (formData: UpdateCompConfigFormData) => {
+  const onSubmit = async (formData: UpdateCompConfigFormData, close: () => void) => {
     try {
       const competitionConfigs = seasonCompetitionConfigs.map(config => {
         if (config.competitionId._id === competitionId) {
@@ -103,12 +102,17 @@ export default function UpdateCompConfig({
         competitionConfigs,
       };
 
-      return updateCompConfigs({ variables }).then(() => {
-        dispatch(showAlert({ text: t('ALERTS.UPDATE_COMP_CONFIG.SUCCESS'), type: 'success' }));
-      });
+      await updateCompConfigs({ variables });
+      dispatch(showAlert({ text: t('ALERTS.UPDATE_COMP_CONFIG.SUCCESS'), type: 'success' }));
+      close();
     } catch (error) {
       console.error(error);
-      dispatch(showAlert({ text: t('ALERTS.UPDATE_COMP_CONFIG.ERROR'), type: 'error' }));
+      dispatch(
+        showAlert({
+          text: error instanceof Error ? error.message : t('ALERTS.UPDATE_COMP_CONFIG.ERROR'),
+          type: 'error',
+        })
+      );
     }
   };
 
