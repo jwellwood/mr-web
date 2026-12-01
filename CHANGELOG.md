@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.53.0](https://github.com/jwellwood/mr-web/compare/v0.52.0...v0.53.0) (2026-12-01)
+
+### Features
+
+* updates to org and profile forms ([42e00c6](https://github.com/jwellwood/mr-web/commit/42e00c6b6f4480356011b196c942f1ef0344269d))
+
 ## [0.52.0](https://github.com/jwellwood/mr-web/compare/v0.51.0...v0.52.0) (2026-12-01)
 
 ### Features
