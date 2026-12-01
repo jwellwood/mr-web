@@ -3,13 +3,13 @@
     "TEAM": "Equipo",
     "ADD_TEAM": "Agregar Equipo",
     "EDIT_TEAM": "Editar Equipo",
-    "EDIT_TEAM_BADGE": "Editar Insignia"
+    "EDIT_TEAM_BADGE": "Editar Escudo"
   },
   "LINKS": {
     "ADD_MATCH": "Agregar Partido",
     "ADD_SEASON": "Agregar Temporada",
     "EDIT_TEAM": "Editar Equipo",
-    "EDIT_TEAM_BADGE": "Editar Insignia",
+    "EDIT_TEAM_BADGE": "Editar Escudo",
     "ADD_TROPHY": "Agregar Trofeo",
     "TEAM_ADMIN": "Administrador del Equipo"
   },

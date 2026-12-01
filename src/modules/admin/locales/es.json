@@ -1,10 +1,10 @@
 {
   "PAGES": {
-    "TEAM_ADMIN": "Admin del Equipo"
+    "TEAM_ADMIN": "Admin"
   },
   "HEADERS": {
-    "REQUEST_TEAM_ADMIN_ACCESS": "Solicitar acceso de admin del equipo",
-    "REQUEST_ORG_ADMIN_ACCESS": "Solicitar acceso de admin de la organización",
+    "REQUEST_TEAM_ADMIN_ACCESS": "Unirse al equipo",
+    "REQUEST_ORG_ADMIN_ACCESS": "Unirse a la liga",
     "ADMIN_CODE": "Código de administrador",
     "ADMIN_USERS": "Usuarios administradores"
   },

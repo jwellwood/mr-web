@@ -3,10 +3,4 @@ import { LINK_TYPE } from '../../../constants';
 
 export const getTeamAdminLinks = (t: TFunction<'team'>) => [
   { label: t('LINKS.ADD_MATCH'), type: LINK_TYPE.ADD, link: 'add_match' },
-  { label: t('LINKS.ADD_SEASON'), type: LINK_TYPE.ADD, link: `add_season` },
-  {
-    label: t('LINKS.ADD_TROPHY'),
-    type: LINK_TYPE.ADD,
-    link: `add_trophy`,
-  },
 ];

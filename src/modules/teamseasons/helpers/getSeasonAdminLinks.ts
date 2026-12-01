@@ -7,9 +7,4 @@ export const getSeasonAdminLinks = (t: TFunction<'teamseasons'>) => [
     type: LINK_TYPE.ADD,
     link: 'add_award',
   },
-  {
-    label: t('LINKS.EDIT_SEASON'),
-    type: LINK_TYPE.EDIT,
-    link: 'edit',
-  },
 ];

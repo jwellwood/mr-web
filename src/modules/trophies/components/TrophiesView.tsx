@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText } from '../../../components';
+import { DataError, NoDataText, SectionContainer } from '../../../components';
+import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
+import AddTrophy from '../containers/AddTrophy';
 import { T_FETCH_TROPHIES } from '../graphql';
 import TrophiesOrderBy from './TrophiesOrderBy';
 import TrophiesTotals from './TrophiesTotals';
@@ -13,6 +15,8 @@ interface Props {
 
 export default function TrophiesView({ data, loading, error }: Props) {
   const { t } = useTranslation('trophies');
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
   const totalsData = {
     total: data?.trophies.length || 0,
     winner: data?.trophies.filter(trophy => trophy.isWinner).length || 0,
@@ -33,5 +37,14 @@ export default function TrophiesView({ data, loading, error }: Props) {
     );
   };
 
-  return error ? <DataError error={error} /> : renderContent();
+  return error ? (
+    <DataError error={error} />
+  ) : (
+    <SectionContainer
+      title={t('HEADERS.TROPHIES')}
+      secondaryAction={isTeamAuth ? <AddTrophy /> : null}
+    >
+      {renderContent()}
+    </SectionContainer>
+  );
 }

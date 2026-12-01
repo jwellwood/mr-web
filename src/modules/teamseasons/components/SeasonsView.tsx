@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { DataError, NoDataText, SectionContainer } from '../../../components';
+import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
+import AddSeason from '../containers/AddSeason';
 import { T_FETCH_SEASONS_POSITION } from '../graphql';
 import SeasonAccordionItem from './SeasonAccordionItem';
 
@@ -12,6 +14,8 @@ interface Props {
 
 export default function SeasonsView({ data, loading, error }: Props) {
   const { t } = useTranslation('teamseasons');
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
 
   const renderContent = () => {
     if (data?.position && data.position.length === 0) {
@@ -38,6 +42,11 @@ export default function SeasonsView({ data, loading, error }: Props) {
     });
   };
   return (
-    <SectionContainer>{error ? <DataError error={error} /> : renderContent()}</SectionContainer>
+    <SectionContainer
+      title={t('HEADERS.SEASONS')}
+      secondaryAction={isTeamAuth ? <AddSeason /> : null}
+    >
+      {error ? <DataError error={error} /> : renderContent()}
+    </SectionContainer>
   );
 }

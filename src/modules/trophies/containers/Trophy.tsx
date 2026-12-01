@@ -1,14 +1,38 @@
 import { useQuery } from '@apollo/client/react';
-import { useCustomParams } from '../../../hooks';
+import type { ReactElement } from 'react';
+import { DataError } from '../../../components';
+import { Spinner } from '../../../components/loaders';
+import { PresentationModal } from '../../../components/modals';
+import { useAuth, useCustomParams } from '../../../hooks';
+import TrophyView from '../components/TrophyView';
 import { FETCH_TROPHY } from '../graphql';
-import TrophyPage from '../pages/TrophyPage';
+import EditTrophy from './EditTrophy';
 
-export default function Trophy() {
-  const { trophyId } = useCustomParams();
+interface Props {
+  trophyId: string;
+  buttonElement: ReactElement;
+}
 
-  const { data, loading, error } = useQuery(FETCH_TROPHY, {
-    variables: { trophyId: trophyId! },
-  });
+export default function Trophy({ trophyId, buttonElement }: Props) {
+  return (
+    <PresentationModal buttonElement={buttonElement}>
+      {close => <TrophyContent trophyId={trophyId} onDeleted={close} />}
+    </PresentationModal>
+  );
+}
 
-  return <TrophyPage data={data} loading={loading} error={error} />;
+function TrophyContent({ trophyId, onDeleted }: { trophyId: string; onDeleted: () => void }) {
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
+  const { data, loading, error } = useQuery(FETCH_TROPHY, { variables: { trophyId } });
+
+  if (error) return <DataError error={error} />;
+  if (loading && !data) return <Spinner />;
+
+  return (
+    <>
+      <TrophyView data={data} loading={loading} />
+      {isTeamAuth && data?.trophy && <EditTrophy trophy={data.trophy} onDeleted={onDeleted} />}
+    </>
+  );
 }

@@ -11,7 +11,7 @@ export const getTrophyListItemTeam = (trophy: T_FETCH_TROPHIES['trophies'][numbe
         icon={trophy.isWinner ? APP_ICONS.TROPHY : APP_ICONS.MEDAL}
       />
     ),
-    link: `trophy/${trophy._id}`,
+    id: trophy._id,
     label: (
       <CustomTypography size="sm" bold color="data">
         {trophy.name}

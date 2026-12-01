@@ -9,7 +9,7 @@ import { SectionContainer } from '../../containers';
 import { CustomTypography } from '../../typography';
 
 interface Props {
-  children: ReactNode;
+  children: ReactNode | ((close: () => void) => ReactNode);
   title?: string | ReactNode;
   buttonElement: React.ReactElement;
   fullScreen?: boolean;
@@ -34,17 +34,27 @@ export default function PresentationModal({
 
   return (
     <div>
-      <span
+      <div
         role="button"
+        tabIndex={0}
         style={{
           cursor: 'pointer',
           display: 'flex',
           justifyContent: 'center',
         }}
         onClick={handleClickOpen}
+        onKeyDown={event => {
+          if (
+            event.target === event.currentTarget &&
+            (event.key === 'Enter' || event.key === ' ')
+          ) {
+            event.preventDefault();
+            handleClickOpen();
+          }
+        }}
       >
         {buttonElement}
-      </span>
+      </div>
       <Dialog
         fullWidth
         fullScreen={fullScreen}
@@ -60,7 +70,9 @@ export default function PresentationModal({
           </DialogTitle>
         ) : null}
         <DialogContent sx={{ root: { style: { padding: '0px 0px' } } }}>
-          <SectionContainer>{children}</SectionContainer>
+          <SectionContainer>
+            {typeof children === 'function' ? children(handleClose) : children}
+          </SectionContainer>
         </DialogContent>
         <DialogActions>
           <CustomButton onClick={handleClose} variant="text" color="tertiary">

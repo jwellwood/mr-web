@@ -1,28 +1,34 @@
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
 import { DeleteModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
+import { FETCH_PLAYER_TROPHIES } from '../../players/graphql';
 import { DELETE_TROPHY, FETCH_TROPHIES } from '../graphql';
 
-export default function DeleteTrophy() {
+interface Props {
+  trophyId: string;
+  onDeleted: () => void;
+}
+
+export default function DeleteTrophy({ trophyId, onDeleted }: Props) {
   const { t } = useTranslation('trophies');
-  const { teamId, trophyId } = useCustomParams();
-  const navigate = useNavigate();
+  const { teamId, playerId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
 
   const [deleteTrophy, { error, loading }] = useMutation(DELETE_TROPHY, {
-    refetchQueries: [{ query: FETCH_TROPHIES, variables: { teamId: teamId! } }],
+    refetchQueries: [
+      { query: FETCH_TROPHIES, variables: { teamId: teamId! } },
+      ...(playerId ? [{ query: FETCH_PLAYER_TROPHIES, variables: { playerId } }] : []),
+    ],
   });
 
   const onDelete = async () => {
     try {
-      return deleteTrophy({ variables: { teamId: teamId!, trophyId: trophyId! } }).then(() => {
-        dispatch(showAlert({ text: t('ALERTS.DELETE_TROPHY.SUCCESS'), type: 'success' }));
-        navigate(-2);
-      });
+      await deleteTrophy({ variables: { teamId: teamId!, trophyId } });
+      dispatch(showAlert({ text: t('ALERTS.DELETE_TROPHY.SUCCESS'), type: 'success' }));
+      onDeleted();
     } catch (error) {
       console.error(error);
       dispatch(showAlert({ text: t('ALERTS.DELETE_TROPHY.ERROR'), type: 'error' }));

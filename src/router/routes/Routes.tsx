@@ -8,7 +8,6 @@ import * as ORG from '../../modules/organization/router';
 import * as PROFILE from '../../modules/profile/router';
 import * as TEAM from '../../modules/team/router';
 import * as TEAMSEASONS from '../../modules/teamseasons/router';
-import * as TROPHIES from '../../modules/trophies/router';
 import NotFound from '../NotFound';
 import RouteGuard from '../RouteGuard';
 import { PLAYER_ROUTES, MATCH_ROUTES } from './';
@@ -307,46 +306,6 @@ export default function AppRoutes() {
             {PLAYER_ROUTES()}
             {MATCH_ROUTES()}
           </Route>
-          <Route
-            path={TEAM.TEAM_PATHS.ADD_SEASON}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TEAMSEASONS.AddTeamSeason />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.EDIT_SEASON}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TEAMSEASONS.EditTeamSeason />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.TROPHY}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.PUBLIC}>
-                <TROPHIES.Trophy />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.ADD_TROPHY}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TROPHIES.AddTrophy />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={TEAM.TEAM_PATHS.EDIT_TROPHY}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <TROPHIES.EditTrophy />
-              </RouteGuard>
-            }
-          />
           <Route
             path={MATCH.MATCH_PATHS.ADD_MATCH}
             element={

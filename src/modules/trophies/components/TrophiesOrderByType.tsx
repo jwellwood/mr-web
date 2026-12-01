@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { SectionContainer } from '../../../components';
-import { LinksList, type IListItem } from '../../../components/lists';
 import { T_FETCH_TROPHIES } from '../graphql';
 import { getTrophyListItemTeam } from '../helpers/getTrophyListItemTeam';
+import TrophyList from './TrophyList';
 
 interface Props {
   trophies?: T_FETCH_TROPHIES['trophies'];
@@ -10,19 +10,19 @@ interface Props {
 
 export default function TrophiesOrderByType({ trophies }: Props) {
   const { t } = useTranslation('trophies');
-  const winner: IListItem[] = (trophies || [])
+  const winner = (trophies || [])
     .filter(trophy => trophy.isWinner)
     .map(trophy => getTrophyListItemTeam(trophy));
-  const runnerUp: IListItem[] = (trophies || [])
+  const runnerUp = (trophies || [])
     .filter(trophy => !trophy.isWinner)
     .map(trophy => getTrophyListItemTeam(trophy));
   return (
     <>
       <SectionContainer subtitle={t('TYPE.WINNER')}>
-        <LinksList links={winner} />
+        <TrophyList items={winner} />
       </SectionContainer>
       <SectionContainer subtitle={t('TYPE.RUNNER_UP')}>
-        <LinksList links={runnerUp} />
+        <TrophyList items={runnerUp} />
       </SectionContainer>
     </>
   );

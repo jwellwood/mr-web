@@ -1,7 +1,7 @@
 import { SectionContainer } from '../../../components';
-import { LinksList } from '../../../components/lists';
 import { T_FETCH_TROPHIES } from '../graphql';
 import { getTrophyListItemTeam } from '../helpers/getTrophyListItemTeam';
+import TrophyList from './TrophyList';
 
 interface Props {
   trophies?: T_FETCH_TROPHIES['trophies'];
@@ -28,7 +28,7 @@ export default function TrophiesOrderByCompetition({ trophies }: Props) {
     const compList = comp[1]?.map(value => getTrophyListItemTeam(value));
     return (
       <SectionContainer key={comp[0]} subtitle={comp[0]}>
-        <LinksList links={compList || []} />
+        <TrophyList items={compList} />
       </SectionContainer>
     );
   });

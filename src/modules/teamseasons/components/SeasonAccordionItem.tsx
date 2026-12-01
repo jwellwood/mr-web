@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CustomButton } from '../../../components';
 import { CustomAccordion } from '../../../components/accordion';
+import { useAuth, useCustomParams } from '../../../hooks';
+import EditSeason from '../containers/EditSeason';
 import SeasonAccordionTitle from './SeasonAccordionTitle';
 import SeasonAwards from './SeasonAwards';
 import SeasonSummary from './SeasonSummary';
@@ -24,6 +26,8 @@ export default function SeasonAccordionItem({
   loading,
 }: Props) {
   const { t } = useTranslation('teamseasons');
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
   const [hasOpened, setHasOpened] = useState(false);
 
   return (
@@ -53,6 +57,7 @@ export default function SeasonAccordionItem({
             <CustomButton variant="text" link={`season/${seasonId}`}>
               {t('BUTTONS.SEE_MORE')}
             </CustomButton>
+            {isTeamAuth && seasonId && <EditSeason seasonId={seasonId} />}
             <SeasonAwards seasonId={seasonId} loading={loading} />
           </>
         )}

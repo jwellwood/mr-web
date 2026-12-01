@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionContainer, SelectInput } from '../../../components';
 import type { ISelectOptions } from '../../../components';
-import { LinksList } from '../../../components/lists';
 import { T_FETCH_TROPHIES } from '../graphql';
 import { getTrophyListItemTeam } from '../helpers/getTrophyListItemTeam';
 import TrophiesOrderByCompetition from './TrophiesOrderByCompetition';
 import TrophiesOrderByType from './TrophiesOrderByType';
+import TrophyList from './TrophyList';
 
 interface Props {
   trophies?: T_FETCH_TROPHIES['trophies'];
@@ -34,8 +34,8 @@ export default function TrophiesOrderBy({ trophies, loading }: Props) {
         return <TrophiesOrderByType trophies={trophies} />;
       default:
         return (
-          <LinksList
-            links={trophies?.map(item => getTrophyListItemTeam(item))}
+          <TrophyList
+            items={trophies?.map(item => getTrophyListItemTeam(item))}
             loading={loading}
             rows={15}
           />

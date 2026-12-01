@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { NoDataText } from '../../../components';
 import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
-import { Spinner } from '../../../components/loaders';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams, useNationality, useSeasons } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
@@ -38,7 +37,6 @@ export default function AddPlayer() {
   const isLoading = loading || addLoading;
 
   const renderContent = (close: () => void) => {
-    if (loading) return <Spinner />;
     if (!seasonOptions.length)
       return <NoDataText>{t('MESSAGES.ADD_SEASON_BEFORE_PLAYERS')}</NoDataText>;
     return (

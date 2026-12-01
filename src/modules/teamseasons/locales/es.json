@@ -5,8 +5,7 @@
     "EDIT_SEASON": "Editar Temporada"
   },
   "LINKS": {
-    "ADD_AWARD": "Agregar Premio",
-    "EDIT_SEASON": "Editar Temporada"
+    "ADD_AWARD": "Agregar Premio"
   },
   "FORM": {
     "SUMMARY": "Las temporadas generalmente se crean a nivel de organización y se vinculan automáticamente a los equipos. Solo debe agregar su propia temporada si es una temporada histórica que no está en el sistema. Aún puede editar la temporada como desee, pero debe estar vinculada a una temporada de la organización si es posible.",
@@ -31,6 +30,7 @@
     "SEE_MORE": "Ver más"
   },
   "HEADERS": {
+    "SEASONS": "Temporadas",
     "SUMMARY": "Resumen"
   },
   "TABS": {

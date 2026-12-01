@@ -2,31 +2,45 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { DataError } from '../../../components';
+import { Spinner } from '../../../components/loaders';
+import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
 import type { SeasonFormData } from '../forms/schema';
+import SeasonForm from '../forms/SeasonForm';
 import { EDIT_SEASON, FETCH_SEASONS_POSITION, FETCH_SEASON, FETCH_SEASONS } from '../graphql';
 import { mapSeasonForm } from '../helpers/mapSeasonForm';
 import { useSeasonInput } from '../hooks/useSeasonInput';
-import EditSeasonPage from '../pages/EditSeasonPage';
+import DeleteSeason from './DeleteSeason';
 
-export default function EditSeason() {
+interface Props {
+  seasonId: string;
+}
+
+export default function EditSeason({ seasonId }: Props) {
   const { t } = useTranslation('teamseasons');
-  const { teamId, seasonId, orgId } = useCustomParams();
-  const navigate = useNavigate();
+
+  return (
+    <FormModal title={t('PAGES.EDIT_SEASON')}>
+      {close => <EditSeasonContent seasonId={seasonId} close={close} />}
+    </FormModal>
+  );
+}
+
+function EditSeasonContent({ seasonId, close }: Props & { close: () => void }) {
+  const { t } = useTranslation('teamseasons');
+  const { teamId, orgId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
 
-  const { loading, error, data, refetch } = useQuery(FETCH_SEASON, {
-    variables: { seasonId: seasonId! },
-  });
+  const { loading, error, data } = useQuery(FETCH_SEASON, { variables: { seasonId } });
 
-  const [editSeason, { loading: editLoading }] = useMutation(EDIT_SEASON, {
+  const [editSeason, { loading: editLoading, error: editError }] = useMutation(EDIT_SEASON, {
     refetchQueries: [
       { query: FETCH_SEASONS, variables: { teamId: teamId! } },
       { query: FETCH_SEASONS_POSITION, variables: { teamId: teamId! } },
+      { query: FETCH_SEASON, variables: { seasonId } },
     ],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.EDIT_SEASON.ERROR'), type: 'error' })),
   });
 
   const { competitionOptions, orgSeasonOptions, orgError, orgLoading } = useSeasonInput(orgId);
@@ -38,28 +52,35 @@ export default function EditSeason() {
 
   const onSubmit = async (formData: SeasonFormData) => {
     try {
-      const variables = mapSeasonForm.toVariables(formData);
-      return editSeason({ variables: { teamId: teamId!, seasonId: seasonId!, ...variables } }).then(
-        () => {
-          refetch();
-          dispatch(showAlert({ text: t('ALERTS.EDIT_SEASON.SUCCESS'), type: 'success' }));
-          navigate(-2);
-        }
-      );
+      await editSeason({
+        variables: {
+          teamId: teamId!,
+          seasonId,
+          ...mapSeasonForm.toVariables(formData),
+        },
+      });
+      dispatch(showAlert({ text: t('ALERTS.EDIT_SEASON.SUCCESS'), type: 'success' }));
+      close();
     } catch (error) {
       console.error(error);
       dispatch(showAlert({ text: t('ALERTS.EDIT_SEASON.ERROR'), type: 'error' }));
     }
   };
 
+  if (error) return <DataError error={error} />;
+  if (!defaultValues) return <Spinner />;
+
   return (
-    <EditSeasonPage
-      onSubmit={onSubmit}
-      defaultValues={defaultValues}
-      competitionOptions={competitionOptions}
-      orgSeasonOptions={orgSeasonOptions}
-      loading={loading || orgLoading || editLoading}
-      error={error || orgError}
-    />
+    <>
+      <SeasonForm
+        competitionOptions={competitionOptions}
+        orgSeasonOptions={orgSeasonOptions}
+        defaultValues={defaultValues}
+        onSubmit={onSubmit}
+        loading={loading || orgLoading || editLoading}
+        error={orgError || editError}
+      />
+      <DeleteSeason seasonId={seasonId} onDeleted={close} />
+    </>
   );
 }

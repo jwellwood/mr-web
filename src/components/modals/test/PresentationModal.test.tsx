@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import '@testing-library/jest-dom';
@@ -74,5 +74,23 @@ describe('PresentationModal', () => {
 
     await user.click(screen.getByRole('button', { name: /close/i }));
     expect(screen.queryByText('Details')).not.toBeVisible();
+  });
+
+  it('opens with the keyboard and lets content close the dialog', async () => {
+    const user = userEvent.setup();
+    render(
+      <TestWrapper>
+        <PresentationModal buttonElement={<span>Open</span>} title="Details">
+          {close => <button onClick={close}>Done</button>}
+        </PresentationModal>
+      </TestWrapper>
+    );
+
+    await user.tab();
+    await user.keyboard('{Enter}');
+    expect(screen.getByText('Details')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

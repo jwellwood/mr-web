@@ -3,8 +3,8 @@
     "TEAM_ADMIN": "Team Admin"
   },
   "HEADERS": {
-    "REQUEST_TEAM_ADMIN_ACCESS": "Request Team Admin Access",
-    "REQUEST_ORG_ADMIN_ACCESS": "Request League Admin Access",
+    "REQUEST_TEAM_ADMIN_ACCESS": "Join Team",
+    "REQUEST_ORG_ADMIN_ACCESS": "Join League",
     "ADMIN_CODE": "Admin Code",
     "ADMIN_USERS": "Admin Users"
   },
