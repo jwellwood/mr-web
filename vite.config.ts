@@ -4,6 +4,8 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, loadEnv } from 'vite';
 import pkg from './package.json';
 
+const COVERAGE_THRESHOLD = 35;
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -39,10 +41,10 @@ export default defineConfig(({ mode }) => {
           'src/main.tsx',
         ],
         thresholds: {
-          statements: 32,
-          branches: 31,
-          functions: 29,
-          lines: 33,
+          statements: COVERAGE_THRESHOLD,
+          branches: COVERAGE_THRESHOLD,
+          functions: COVERAGE_THRESHOLD,
+          lines: COVERAGE_THRESHOLD,
           autoUpdate: false,
         },
       },

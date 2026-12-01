@@ -28,11 +28,13 @@ vi.mock('../../../../hooks', () => ({
 
 const DEFAULT_FILTERS: TGoalscorersFilters = { competitionId: 'all', teamId: 'all' };
 
-function renderWithContext(setFilters = vi.fn()) {
+function renderWithContext(setFilters = vi.fn(), competitionId = 'all') {
   return render(
     <TestWrapper>
-      <GoalscorersContext.Provider value={{ filters: DEFAULT_FILTERS, setFilters }}>
-        <GoalscorersFilters competitionId="all" />
+      <GoalscorersContext.Provider
+        value={{ filters: { competitionId, teamId: 'all' }, setFilters }}
+      >
+        <GoalscorersFilters competitionId={competitionId} />
       </GoalscorersContext.Provider>
     </TestWrapper>
   );
@@ -54,6 +56,17 @@ describe('GoalscorersFilters', () => {
     await user.click(screen.getByTestId('reset-icon'));
 
     expect(setFilters).toHaveBeenCalledWith(DEFAULT_FILTERS);
+  });
+
+  it('resets to the supplied competition rather than all competitions', async () => {
+    const setFilters = vi.fn();
+    const user = userEvent.setup();
+    renderWithContext(setFilters, 'comp-1');
+
+    await user.click(screen.getByText('League A'));
+    await user.click(screen.getByTestId('reset-icon'));
+
+    expect(setFilters).toHaveBeenCalledWith({ competitionId: 'comp-1', teamId: 'all' });
   });
 
   it('calls setFilters with current form values when Apply is clicked', async () => {

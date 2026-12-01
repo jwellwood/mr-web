@@ -7,7 +7,7 @@ interface Props {
 
 export default function AdminButton({ title, onClick }: Props) {
   return (
-    <CustomButton variant="text" color="info" onClick={onClick}>
+    <CustomButton variant="text" color="primary" onClick={onClick}>
       {title.toUpperCase()}
     </CustomButton>
   );

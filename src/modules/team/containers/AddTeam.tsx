@@ -56,7 +56,8 @@ export default function AddTeam() {
   return (
     <AddTeamPage
       onSubmit={onSubmit}
-      loading={loading || initLoading}
+      initializing={initLoading}
+      loading={loading}
       defaultValues={initialTeamDetailsState}
       error={initError}
     />

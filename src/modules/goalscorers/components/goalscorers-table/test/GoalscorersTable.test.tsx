@@ -1,28 +1,16 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
+import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
 import GoalScorersTable from '../GoalscorersTable';
 
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
-
-vi.mock('../../../../../hooks', () => ({
-  useCustomParams: () => ({ orgId: 'org-1' }),
-}));
-
-vi.mock('../../../../../components', () => ({
-  CustomTable: ({ rows, loading }: { rows: unknown[]; loading?: boolean }) => (
-    <div data-testid="custom-table" data-loading={String(loading)}>
-      {rows.length} rows
-    </div>
-  ),
-  DataError: ({ error }: { error: Error }) => <div data-testid="data-error">{error.message}</div>,
-  NoDataText: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="no-data-text">{children}</div>
-  ),
-  SectionContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
+vi.mock('react-i18next', async importOriginal => {
+  const actual = await importOriginal<typeof import('react-i18next')>();
+  return { ...actual, useTranslation: () => ({ t: (key: string) => key }) };
+});
 
 const mockData = {
   entries: [
@@ -42,63 +30,89 @@ const mockData = {
   totalPages: 1,
 };
 
-const tableProps = { page: 1, pageSize: 10, totalPages: 1, onPageChange: vi.fn() };
+const emptyData = { entries: [], total: 0, page: 1, totalPages: 0 };
+
+function renderTable(props: Partial<ComponentProps<typeof GoalScorersTable>> = {}) {
+  return render(
+    <TestWrapper>
+      <MemoryRouter initialEntries={['/org/org-1']}>
+        <Routes>
+          <Route
+            path="/org/:orgId"
+            element={
+              <GoalScorersTable
+                page={1}
+                pageSize={10}
+                totalPages={1}
+                onPageChange={vi.fn()}
+                {...props}
+              />
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    </TestWrapper>
+  );
+}
 
 describe('GoalScorersTable', () => {
-  it('renders the table with correct row count when data is provided', () => {
-    render(<GoalScorersTable {...tableProps} data={mockData} loading={false} />);
+  it('displays scorer rankings, goals, and player and team links', () => {
+    renderTable({ data: mockData, page: 2 });
 
-    expect(screen.getByTestId('custom-table')).toBeInTheDocument();
-    expect(screen.getByText('2 rows')).toBeInTheDocument();
+    const aliceLink = screen.getByRole('link', { name: 'Alice' });
+    expect(aliceLink).toHaveAttribute('href', '/org/org-1/team/t1/player/p1');
+    expect(screen.getByRole('link', { name: 'Team A' })).toHaveAttribute(
+      'href',
+      '/org/org-1/team/t1'
+    );
+    const aliceRow = aliceLink.closest('tr');
+    if (!aliceRow) throw new Error('Alice row not found');
+    expect(within(aliceRow).getByRole('cell', { name: '11' })).toBeInTheDocument();
+    expect(within(aliceRow).getByRole('cell', { name: '5' })).toBeInTheDocument();
+
+    const bobLink = screen.getByRole('link', { name: 'Bob' });
+    expect(bobLink).toHaveAttribute('href', '/org/org-1/team/t2/player/p2');
+    expect(screen.getByRole('link', { name: 'Team B' })).toHaveAttribute(
+      'href',
+      '/org/org-1/team/t2'
+    );
+    const bobRow = bobLink.closest('tr');
+    if (!bobRow) throw new Error('Bob row not found');
+    expect(within(bobRow).getByRole('cell', { name: '12' })).toBeInTheDocument();
+    expect(within(bobRow).getByRole('cell', { name: '3' })).toBeInTheDocument();
   });
 
-  it('shows no data text when data is an empty array and not loading', () => {
-    render(
-      <GoalScorersTable
-        {...tableProps}
-        data={{ entries: [], total: 0, page: 1, totalPages: 0 }}
-        loading={false}
-      />
-    );
+  it('calls onPageChange when another page is selected', async () => {
+    const user = userEvent.setup();
+    const onPageChange = vi.fn();
+    renderTable({ data: mockData, page: 2, totalPages: 3, onPageChange });
 
-    expect(screen.getByTestId('no-data-text')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Go to page 3' }));
+
+    expect(onPageChange).toHaveBeenCalledWith(3);
+  });
+
+  it('shows no data when there are no entries and loading has finished', () => {
+    renderTable({ data: emptyData, loading: false });
+
     expect(screen.getByText('NO_DATA.GOALSCORERS')).toBeInTheDocument();
-    expect(screen.queryByTestId('custom-table')).not.toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
-  it('shows the table while loading even when data is undefined', () => {
-    render(<GoalScorersTable {...tableProps} data={undefined} loading={true} />);
+  it.each([
+    { name: 'undefined', data: undefined },
+    { name: 'empty', data: emptyData },
+  ])('shows the table while loading with $name data', ({ data }) => {
+    renderTable({ data, loading: true });
 
-    expect(screen.getByTestId('custom-table')).toBeInTheDocument();
-    expect(screen.queryByTestId('no-data-text')).not.toBeInTheDocument();
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.queryByText('NO_DATA.GOALSCORERS')).not.toBeInTheDocument();
   });
 
-  it('shows the table while loading even when data is empty', () => {
-    render(
-      <GoalScorersTable
-        {...tableProps}
-        data={{ entries: [], total: 0, page: 1, totalPages: 0 }}
-        loading={true}
-      />
-    );
+  it('shows a query error', () => {
+    renderTable({ data: emptyData, error: { message: 'Network error' } });
 
-    expect(screen.getByTestId('custom-table')).toBeInTheDocument();
-    expect(screen.queryByTestId('no-data-text')).not.toBeInTheDocument();
-  });
-
-  it('renders a data error when an error is provided', () => {
-    const error = new Error('Network error') as never;
-
-    render(
-      <GoalScorersTable
-        {...tableProps}
-        data={{ entries: [], total: 0, page: 1, totalPages: 0 }}
-        loading={false}
-        error={error}
-      />
-    );
-
-    expect(screen.getByTestId('data-error')).toBeInTheDocument();
     expect(screen.getByText('Network error')).toBeInTheDocument();
   });
 });

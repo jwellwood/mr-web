@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
@@ -16,7 +16,10 @@ const competitionOptions = [
   { label: 'League A', value: 'comp-1' },
 ];
 
-const teamOptions = [{ label: 'All Teams', value: 'all' }];
+const teamOptions = [
+  { label: 'All Teams', value: 'all' },
+  { label: 'Team A', value: 'team-1' },
+];
 
 const defaultValues: TGoalscorersFilters = { competitionId: 'all', teamId: 'all' };
 
@@ -61,41 +64,40 @@ describe('GoalscorersFiltersForm', () => {
     expect(screen.getByText('FILTERS.COMPETITIONS')).toBeInTheDocument();
   });
 
-  it('calls onSubmit with the current filter values when Apply is clicked', async () => {
+  it('applies the selected filters and closes the modal', async () => {
     const onSubmit = vi.fn();
     const user = userEvent.setup();
     renderForm({ onSubmit });
 
     await user.click(screen.getByText('FILTERS.ALL_COMPETITIONS'));
+    await user.click(screen.getByRole('combobox', { name: 'FILTERS.COMPETITIONS' }));
+    await user.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'League A' }));
+    await user.click(screen.getByRole('combobox', { name: 'FILTERS.TEAMS' }));
+    await user.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Team A' }));
     await user.click(screen.getByText('FILTERS.APPLY'));
 
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith({ competitionId: 'all', teamId: 'all' });
-    });
-  });
-
-  it('closes the modal after a successful submission', async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await user.click(screen.getByText('FILTERS.ALL_COMPETITIONS'));
-    expect(screen.getByText('FILTERS.TITLE')).toBeInTheDocument();
-
-    await user.click(screen.getByText('FILTERS.APPLY'));
-
-    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith({ competitionId: 'comp-1', teamId: 'team-1' });
       expect(screen.queryByText('FILTERS.TITLE')).not.toBeInTheDocument();
     });
   });
 
-  it('calls onReset when the reset icon is clicked', async () => {
+  it('resets edited selections to their defaults and calls onReset', async () => {
     const onReset = vi.fn();
     const user = userEvent.setup();
     renderForm({ onReset });
 
     await user.click(screen.getByText('FILTERS.ALL_COMPETITIONS'));
+    await user.click(screen.getByRole('combobox', { name: 'FILTERS.COMPETITIONS' }));
+    await user.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'League A' }));
+    await user.click(screen.getByRole('combobox', { name: 'FILTERS.TEAMS' }));
+    await user.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Team A' }));
     await user.click(screen.getByTestId('reset-icon'));
 
-    expect(onReset).toHaveBeenCalled();
+    expect(onReset).toHaveBeenCalledOnce();
+    expect(screen.getByRole('combobox', { name: 'FILTERS.COMPETITIONS' })).toHaveTextContent(
+      'All Competitions'
+    );
+    expect(screen.getByRole('combobox', { name: 'FILTERS.TEAMS' })).toHaveTextContent('All Teams');
   });
 });
