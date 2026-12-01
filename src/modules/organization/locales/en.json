@@ -1,11 +1,11 @@
 {
   "PAGES": {
-    "ORG": "Organization",
+    "ORG": "League",
     "ADMIN": "Admin",
-    "ADD": "Add New Organization",
-    "EDIT": "Edit Organization",
-    "EDIT_BADGE": "Edit Organization Badge",
-    "DELETE": "Delete Organization"
+    "ADD": "Add League",
+    "EDIT": "Edit League",
+    "EDIT_BADGE": "Edit Badge",
+    "DELETE": "Delete League"
   },
   "TABS": {
     "TEAMS": "Teams",

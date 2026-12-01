@@ -3,7 +3,6 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import { ReactElement, SyntheticEvent, useState } from 'react';
 import { CustomTypography } from '../..';
-import { theme } from '../../../theme';
 import { APP_ICONS, AppIcon } from '../../icons';
 
 interface Props {
@@ -28,14 +27,14 @@ export default function CustomAccordion({ title, children, isExpanded, onToggle 
         onChange={handleChange}
         elevation={0}
         sx={{
-          bgcolor: theme.palette.dark.main,
+          bgcolor: 'transparent',
           '&:before': { display: 'none' },
         }}
       >
         <AccordionSummary
           component="div"
           expandIcon={<AppIcon icon={APP_ICONS.ARROW_DOWN} color="label" />}
-          sx={{ bgcolor: theme.palette.dark.main, border: 'none', cursor: 'pointer' }}
+          sx={{ bgcolor: 'transparent', border: 'none', cursor: 'pointer' }}
         >
           {typeof title === 'string' ? (
             <CustomTypography color="error" bold size="xs">
@@ -45,7 +44,7 @@ export default function CustomAccordion({ title, children, isExpanded, onToggle 
             title
           )}
         </AccordionSummary>
-        <AccordionDetails sx={{ bgcolor: theme.palette.dark.main, border: 'none', py: 1, px: 0 }}>
+        <AccordionDetails sx={{ bgcolor: 'transparent', border: 'none', py: 1, px: 0 }}>
           {children}
         </AccordionDetails>
       </Accordion>

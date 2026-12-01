@@ -15,6 +15,4 @@ export const getOrgAdminLinks = (t: TFunction): IListItem[] => [
     type: LINK_TYPE.ADD,
     link: ORG_PATHS.ADD_ORG_SEASON,
   },
-  { label: t('LINKS.EDIT_ORGANIZATION'), type: LINK_TYPE.EDIT, link: ORG_PATHS.EDIT },
-  { label: t('LINKS.EDIT_ORG_BADGE'), type: LINK_TYPE.EDIT, link: ORG_PATHS.EDIT_BADGE },
 ];

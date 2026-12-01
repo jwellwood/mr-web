@@ -1,10 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { DataError, SectionContainer, ModuleHeader } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { TextList } from '../../../components/lists';
 import { IMAGE_TYPE } from '../../../constants';
-import { useDateOfBirth } from '../../../hooks';
+import { useAuth, useDateOfBirth } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
 import { parseDate } from '../../../utils';
+import AddOrg from '../../organization/containers/AddOrg';
+import EditPassword from '../containers/EditPassword';
+import EditProfile from '../containers/EditProfile';
+import EditProfileImage from '../containers/EditProfileImage';
 import { T_FETCH_USER_QUERY } from '../graphql';
 import GettingStarted from './GettingStarted';
 
@@ -18,6 +23,7 @@ export default function ProfileView({ data, loading, error }: Props) {
   const { t } = useTranslation('profile');
   const { image, username, dateOfBirth, nationality, email, createdAt, updatedAt } =
     data?.user || {};
+  const { isAuth } = useAuth();
   const { age } = useDateOfBirth(dateOfBirth as string);
 
   const details = [
@@ -32,6 +38,13 @@ export default function ProfileView({ data, loading, error }: Props) {
         <DataError error={error} />
       ) : (
         <>
+          {isAuth && (
+            <AdminButtonWrapper>
+              <EditProfile />
+              <EditProfileImage />
+              <EditPassword />
+            </AdminButtonWrapper>
+          )}
           <ModuleHeader
             loading={loading}
             title={username}
@@ -47,6 +60,11 @@ export default function ProfileView({ data, loading, error }: Props) {
             <TextList data={details} loading={loading} />
           </SectionContainer>
           <GettingStarted profile={data?.user} />
+          {isAuth && (
+            <AdminButtonWrapper>
+              <AddOrg />
+            </AdminButtonWrapper>
+          )}
         </>
       )}
     </>

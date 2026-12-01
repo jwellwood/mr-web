@@ -1,10 +1,6 @@
 import { lazy } from 'react';
 
 export const Org = lazy(() => import('../main'));
-export const AddOrg = lazy(() => import('../containers/AddOrg'));
-export const EditOrg = lazy(() => import('../containers/EditOrg'));
-export const EditOrgBadge = lazy(() => import('../containers/UpdateOrgBadge'));
-
 // Comp
 export const AddCompetition = lazy(() => import('../../competitions/containers/AddCompetition'));
 export const EditCompetition = lazy(() => import('../../competitions/containers/EditCompetition'));

@@ -2,9 +2,9 @@
   "PAGES": {
     "ORG": "Organización",
     "ADMIN": "Admin",
-    "ADD": "Agregar nueva organización",
+    "ADD": "Agregar organización",
     "EDIT": "Editar organización",
-    "EDIT_BADGE": "Editar distintivo de la organización",
+    "EDIT_BADGE": "Editar escudo",
     "DELETE": "Eliminar organización"
   },
   "TABS": {

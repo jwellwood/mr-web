@@ -1,96 +1,67 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-const mockDispatch = vi.fn();
-vi.mock('react-redux', async () => {
-  const actual = await vi.importActual<typeof import('react-redux')>('react-redux');
-  return {
-    ...actual,
-    useDispatch: () => mockDispatch,
-  };
-});
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { setUseMutationImpl, resetUseMutationImpl } from '../../../../test/utils/mockUseMutation';
-import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { EDIT_PASSWORD } from '../../graphql';
 import EditPassword from '../EditPassword';
+import { renderProfileComponent } from './profileTestUtils';
 
-// ensure default impl at test load
-resetUseMutationImpl();
+vi.unmock('@apollo/client/react');
 
-const mockNavigate = vi.fn();
-vi.mock('react-router-dom', () => ({
-  useNavigate: () => mockNavigate,
-}));
+async function submitPassword(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: /edit password/i }));
+  await user.type(screen.getByLabelText(/current password/i), 'oldpass');
+  await user.type(screen.getByLabelText(/^new password/i), 'newpass');
+  await user.type(screen.getByLabelText(/confirm new password/i), 'newpass');
+  await user.click(screen.getByRole('button', { name: /submit/i }));
+}
 
-describe('ChangePasswordContainer', () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-    resetUseMutationImpl();
-    mockDispatch.mockClear();
-  });
+afterEach(() => vi.restoreAllMocks());
 
-  it('dispatches showAlert with backend error message', () => {
-    // set mutationImpl to trigger onError
-    setUseMutationImpl(
-      (_gql: unknown, options?: { onError?: (err: { message?: string }) => void }) => {
-        options?.onError?.({ message: 'Incorrect current password' });
-        return [async () => undefined, { loading: false }];
-      }
-    );
-
-    render(
-      <TestWrapper>
-        <EditPassword />
-      </TestWrapper>
-    );
-
-    expect(mockDispatch).toHaveBeenCalled();
-    expect(mockDispatch).toHaveBeenCalledWith(
-      expect.objectContaining({
-        type: 'alert/showAlert',
-        payload: {
-          text: 'There was an error changing your password. Please try again.',
-          type: 'error',
-        },
-      })
-    );
-  });
-
-  it('happy path: dispatches success alert and navigates on success', async () => {
-    // set mutationImpl to return a mutation function that resolves
-    const mutationFn = vi.fn(() => Promise.resolve({}));
-    setUseMutationImpl(() => [
-      mutationFn as unknown as (...args: unknown[]) => Promise<unknown>,
-      { loading: false },
-    ]);
-
-    render(
-      <TestWrapper>
-        <EditPassword />
-      </TestWrapper>
-    );
-
+describe('EditPassword modal', () => {
+  it('submits the passwords and closes without navigating on success', async () => {
     const user = userEvent.setup();
-    const password = screen.getByLabelText(/current password/i);
-    const newPassword = screen.getByLabelText(/^new password/i);
-    const confirm = screen.getByLabelText(/Confirm New Password/i);
-    const submit = screen.getByRole('button', { name: /submit/i });
-
-    await user.type(password, 'oldpass');
-    await user.type(newPassword, 'abcdef');
-    await user.type(confirm, 'abcdef');
-
-    await waitFor(() => expect(submit).toBeEnabled());
-
-    await user.click(submit);
-
-    await waitFor(() => {
-      expect(mockDispatch).toHaveBeenCalledWith(
-        expect.objectContaining({
-          payload: expect.objectContaining({ text: 'Password changed!' }),
-        })
-      );
-      expect(mockNavigate).toHaveBeenCalledWith('/profile');
+    const result = vi.fn(() => ({ data: { EDIT_PASSWORD: { _id: 'user-1' } } }));
+    const store = renderProfileComponent(<EditPassword />, {
+      mocks: [
+        {
+          request: {
+            query: EDIT_PASSWORD,
+            variables: { password: 'oldpass', newPassword: 'newpass' },
+          },
+          result,
+        },
+      ],
     });
+
+    expect(screen.queryByLabelText(/current password/i)).not.toBeInTheDocument();
+    await submitPassword(user);
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(result).toHaveBeenCalledOnce();
+    expect(store.getState().alertsReducer.type).toBe('success');
+    expect(screen.getByTestId('location')).toHaveTextContent('/profile');
+  });
+
+  it('keeps the form open and shows an error when saving fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const user = userEvent.setup();
+    const store = renderProfileComponent(<EditPassword />, {
+      mocks: [
+        {
+          request: {
+            query: EDIT_PASSWORD,
+            variables: { password: 'oldpass', newPassword: 'newpass' },
+          },
+          error: new Error('Incorrect password'),
+        },
+      ],
+    });
+
+    await submitPassword(user);
+
+    await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByLabelText(/^new password/i)).toHaveValue('newpass');
+    expect(screen.getByTestId('location')).toHaveTextContent('/profile');
   });
 });

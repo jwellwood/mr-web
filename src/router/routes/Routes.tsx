@@ -54,16 +54,6 @@ export default function AppRoutes() {
       />
       <Route path={AUTH.AUTH_PATHS.VERIFY} element={<AUTH.ValidatedEmail />} />
 
-      {/* Protected: Authenticated Users */}
-      <Route
-        path={ORG.ORG_PATHS.ADD}
-        element={
-          <RouteGuard authorization={AUTH_ROLES.USER}>
-            <ORG.AddOrg />
-          </RouteGuard>
-        }
-      />
-
       {/* Profile Routes - User only */}
       <Route path={PROFILE.PROFILE_PATHS.PROFILE}>
         <Route
@@ -71,30 +61,6 @@ export default function AppRoutes() {
           element={
             <RouteGuard authorization={AUTH_ROLES.USER}>
               <PROFILE.Profile />
-            </RouteGuard>
-          }
-        />
-        <Route
-          path={PROFILE.PROFILE_PATHS.EDIT}
-          element={
-            <RouteGuard authorization={AUTH_ROLES.USER}>
-              <PROFILE.EditProfile />
-            </RouteGuard>
-          }
-        />
-        <Route
-          path={PROFILE.PROFILE_PATHS.EDIT_IMAGE}
-          element={
-            <RouteGuard authorization={AUTH_ROLES.USER}>
-              <PROFILE.EditUserImage />
-            </RouteGuard>
-          }
-        />
-        <Route
-          path={PROFILE.PROFILE_PATHS.CHANGE_PASSWORD}
-          element={
-            <RouteGuard authorization={AUTH_ROLES.USER}>
-              <PROFILE.EditPassword />
             </RouteGuard>
           }
         />
@@ -147,14 +113,6 @@ export default function AppRoutes() {
             element={
               <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
                 <ORG.OrgAdmin />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={ORG.ORG_PATHS.EDIT}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.EditOrg />
               </RouteGuard>
             }
           />
@@ -250,14 +208,6 @@ export default function AppRoutes() {
               }
             />
           </Route>
-          <Route
-            path={ORG.ORG_PATHS.EDIT_BADGE}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.EditOrgBadge />
-              </RouteGuard>
-            }
-          />
         </Route>
 
         {/* Team Routes - TEAM_ADMIN only for forms */}

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
+import { renderProfileComponent } from '../../containers/test/profileTestUtils';
 import ProfileView from '../ProfileView';
 
 vi.mock('../../../../hooks', async () => {
@@ -35,6 +36,32 @@ const baseData = {
 };
 
 describe('ProfileView', () => {
+  it('places authenticated edit buttons above the profile and Add League below Getting Started', () => {
+    renderProfileComponent(<ProfileView data={baseData} loading={false} />);
+
+    const header = screen.getByText('jdoe');
+    const gettingStarted = screen.getByTestId('getting-started');
+    for (const name of [/^edit$/i, /edit image/i, /edit password/i]) {
+      expect(screen.getByRole('button', { name }).compareDocumentPosition(header)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING
+      );
+    }
+    expect(
+      gettingStarted.compareDocumentPosition(screen.getByRole('button', { name: /add league/i }))
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('does not show profile or organization actions to an unauthenticated user', () => {
+    renderProfileComponent(<ProfileView data={baseData} loading={false} />, {
+      authenticated: false,
+    });
+
+    expect(screen.queryByRole('button', { name: /^edit$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /edit image/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /edit password/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /add league/i })).not.toBeInTheDocument();
+  });
+
   it('renders the username', () => {
     render(
       <MemoryRouter>

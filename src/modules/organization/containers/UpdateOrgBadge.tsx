@@ -1,18 +1,27 @@
 import { useMutation, useQuery } from '@apollo/client/react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { DataError } from '../../../components';
+import ImageForm from '../../../components/forms/image-form/ImageForm';
+import { Spinner } from '../../../components/loaders';
+import { FormModal } from '../../../components/modals';
 import { IMAGE_TYPE } from '../../../constants';
 import { useCustomParams, useUpload } from '../../../hooks';
 import { removeOrgBadge, uploadOrgBadge } from '../../../services/images';
-import { AppDispatch, showAlert } from '../../../store';
 import { EDIT_ORG_BADGE, FETCH_ORG } from '../graphql';
-import UpdateOrgBadgePage from '../pages/UpdateOrgBadgePage';
 
 export default function UpdateOrgBadge() {
   const { t } = useTranslation('organization');
+
+  return (
+    <FormModal title={t('PAGES.EDIT_BADGE')}>
+      {close => <UpdateOrgBadgeContent close={close} />}
+    </FormModal>
+  );
+}
+
+function UpdateOrgBadgeContent({ close }: { close: () => void }) {
   const { orgId } = useCustomParams();
-  const dispatch: AppDispatch = useDispatch();
   const {
     data,
     error,
@@ -21,37 +30,37 @@ export default function UpdateOrgBadge() {
   } = useQuery(FETCH_ORG, {
     variables: { orgId: orgId! },
   });
-  const [editOrgBadge, { loading: editLoading }] = useMutation(EDIT_ORG_BADGE, {
+  const [editOrgBadge, { loading: editLoading, error: editError }] = useMutation(EDIT_ORG_BADGE, {
     variables: { orgId: orgId! },
-    onError: err => {
-      console.error(err);
-      dispatch(showAlert({ text: t('ALERTS.EDIT_BADGE.ERROR'), type: 'error' }));
-    },
   });
   const { loading, onSubmit, removeImage, imageUrl, setImageUrl } = useUpload({
     uploadFunc: uploadOrgBadge,
     removeFunc: removeOrgBadge,
     graphQLMutation: editOrgBadge,
     refetchFunc: refetch,
-    url: data?.org?.badge?.url as string,
+    url: data?.org?.badge?.url,
     public_id: data?.org?.badge?.public_id,
+    onSuccess: close,
   });
 
   useEffect(() => {
     if (data) {
-      setImageUrl(data?.org?.badge?.url as string);
+      setImageUrl(data.org.badge?.url ?? null);
     }
   }, [data, setImageUrl]);
 
+  if (error && !data) return <DataError error={error} />;
+  if (loadingOrg && !data) return <Spinner />;
+
   return (
-    <UpdateOrgBadgePage
+    <ImageForm
       loading={loading || loadingOrg || editLoading}
-      imageUrl={imageUrl}
+      imageUrl={imageUrl || 'default'}
       setImageUrl={setImageUrl}
       onSubmit={onSubmit}
-      currentUrl={data?.org?.badge?.url as string}
+      currentUrl={data?.org?.badge?.url}
       removeImage={removeImage}
-      error={error}
+      error={error || editError}
       fallbackIcon={IMAGE_TYPE.BADGE}
     />
   );

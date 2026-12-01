@@ -1,6 +1,6 @@
 {
   "PAGES": {
-    "TEAM_ADMIN": "Team Admin"
+    "TEAM_ADMIN": "Admin Users"
   },
   "HEADERS": {
     "REQUEST_TEAM_ADMIN_ACCESS": "Join Team",

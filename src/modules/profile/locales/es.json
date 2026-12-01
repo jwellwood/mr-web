@@ -3,8 +3,8 @@
     "PROFILE": "Perfil",
     "SETTINGS": "Configuración",
     "CHANGE_PASSWORD": "Cambiar contraseña",
-    "EDIT_PROFILE": "Editar perfil",
-    "EDIT_PROFILE_IMAGE": "Editar imagen de perfil"
+    "EDIT_PROFILE": "Editar",
+    "EDIT_PROFILE_IMAGE": "Editar imagen"
   },
   "LINKS": {
     "ADD_NEW_ORGANIZATION": "Agregar nueva organización",

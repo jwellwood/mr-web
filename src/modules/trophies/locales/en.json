@@ -1,10 +1,10 @@
 {
   "PAGES": {
     "TROPHY": "Trophy",
-    "ADD_TROPHY": "Add New Trophy",
-    "ADD_ORG_TROPHY": "Add",
+    "ADD_TROPHY": "Add Trophy",
+    "ADD_ORG_TROPHY": "Add Trophy",
     "EDIT_TROPHY": "Edit Trophy",
-    "EDIT_ORG_TROPHY": "Edit"
+    "EDIT_ORG_TROPHY": "Edit Trophy"
   },
   "LINKS": {
     "EDIT_TROPHY": "Edit",

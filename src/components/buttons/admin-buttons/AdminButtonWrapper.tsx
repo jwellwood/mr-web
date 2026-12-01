@@ -8,9 +8,7 @@ interface Props {
 export default function AdminButtonWrapper({ children }: Props) {
   return (
     <SectionContainer>
-      <CustomStack direction="row" divider>
-        {children}
-      </CustomStack>
+      <CustomStack direction="row">{children}</CustomStack>
     </SectionContainer>
   );
 }

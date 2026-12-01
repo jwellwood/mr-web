@@ -1,9 +1,6 @@
 export const ORG_PATHS = {
   ORG: '/org/:orgId',
-  ADD: '/add_org',
   ADD_TEAM: 'add_team',
-  EDIT: 'edit',
-  EDIT_BADGE: 'edit_badge',
   ADD_ORG_SEASON: 'add_org_season',
   ADD_GAME_WEEK: 'add_game_week',
   EDIT_GAME_WEEK: 'edit_game_week/:gameWeek',

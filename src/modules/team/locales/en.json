@@ -3,15 +3,15 @@
     "TEAM": "Team",
     "ADD_TEAM": "Add Team",
     "EDIT_TEAM": "Edit Team",
-    "EDIT_TEAM_BADGE": "Edit Team Badge"
+    "EDIT_TEAM_BADGE": "Edit Badge"
   },
   "LINKS": {
     "ADD_MATCH": "Add Match",
     "ADD_SEASON": "Add Season",
     "EDIT_TEAM": "Edit Team",
-    "EDIT_TEAM_BADGE": "Edit Team Badge",
+    "EDIT_TEAM_BADGE": "Edit Badge",
     "ADD_TROPHY": "Add Trophy",
-    "TEAM_ADMIN": "Team Admin"
+    "TEAM_ADMIN": "Admin Users"
   },
   "TABS": {
     "OVERVIEW": "Overview",

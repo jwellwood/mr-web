@@ -74,18 +74,17 @@ describe('DeleteAccount', () => {
 
     expect(mutationFn).toHaveBeenCalled();
     expect(mockDispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'alert/showAlert' }));
+    expect(mockNavigate).toHaveBeenCalledWith('/sign_in');
   });
 
   it('dispatches an error alert when deletion fails', async () => {
-    setUseMutationImpl((_gql, options?: { onError?: (err: { message?: string }) => void }) => {
-      return [
-        async () => {
-          options?.onError?.({ message: 'Delete failed' });
-          return undefined;
-        },
-        { loading: false },
-      ];
-    });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    setUseMutationImpl(() => [
+      async () => {
+        throw new Error('Delete failed');
+      },
+      { loading: false },
+    ]);
 
     renderComponent();
 
@@ -99,5 +98,10 @@ describe('DeleteAccount', () => {
         payload: expect.objectContaining({ type: 'error' }),
       })
     );
+    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockDispatch).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'auth/resetState' })
+    );
+    vi.restoreAllMocks();
   });
 });

@@ -2,9 +2,9 @@
   "PAGES": {
     "PROFILE": "Profile",
     "SETTINGS": "Settings",
-    "CHANGE_PASSWORD": "Change Password",
-    "EDIT_PROFILE": "Edit Profile",
-    "EDIT_PROFILE_IMAGE": "Edit Profile Image"
+    "CHANGE_PASSWORD": "Edit Password",
+    "EDIT_PROFILE": "Edit",
+    "EDIT_PROFILE_IMAGE": "Edit Image"
   },
   "LINKS": {
     "ADD_NEW_ORGANIZATION": "Create Organization",
