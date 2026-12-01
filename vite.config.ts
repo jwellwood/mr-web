@@ -4,7 +4,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, loadEnv } from 'vite';
 import pkg from './package.json';
 
-const COVERAGE_THRESHOLD = 35;
+const COVERAGE_THRESHOLD = 43;
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');

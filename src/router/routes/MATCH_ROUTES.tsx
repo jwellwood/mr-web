@@ -14,22 +14,6 @@ export const MATCH_ROUTES = () => (
           </RouteGuard>
         }
       />
-      <Route
-        path={MATCH.MATCH_PATHS.ADD_MATCH}
-        element={
-          <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-            <MATCH.AddMatch />
-          </RouteGuard>
-        }
-      />
-      <Route
-        path={MATCH.MATCH_PATHS.EDIT_MATCH}
-        element={
-          <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-            <MATCH.EditMatch />
-          </RouteGuard>
-        }
-      />
     </Route>
   </>
 );

@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, MatchList, NoDataText, SectionContainer } from '../../../../components';
+import { DataError, MatchList, NoDataText } from '../../../../components';
+import AdminButtonWrapper from '../../../../components/buttons/admin-buttons/AdminButtonWrapper';
+import { useAuth, useCustomParams } from '../../../../hooks';
 import { TApolloError } from '../../../../types/apollo';
+import AddMatch from '../../containers/AddMatch';
 import { T_FETCH_MATCHES } from '../../graphql';
 import { mapMatchesToMatchesList } from './mappers';
 
@@ -13,6 +16,8 @@ interface Props {
 
 export default function MatchesView({ data, loading, error, seasonReady }: Props) {
   const { t } = useTranslation('matches');
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
   const renderContent = () => {
     const hasNoMatches =
       (seasonReady && data?.matches && data.matches.length === 0) ||
@@ -26,6 +31,14 @@ export default function MatchesView({ data, loading, error, seasonReady }: Props
   };
 
   return (
-    <SectionContainer>{error ? <DataError error={error} /> : renderContent()}</SectionContainer>
+    <>
+      {isTeamAuth ? (
+        <AdminButtonWrapper>
+          <AddMatch />
+        </AdminButtonWrapper>
+      ) : null}
+
+      {error ? <DataError error={error} /> : renderContent()}
+    </>
   );
 }

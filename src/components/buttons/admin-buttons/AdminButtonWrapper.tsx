@@ -1,4 +1,4 @@
-import { SectionContainer } from '../../containers';
+import { Box } from '@mui/material';
 import { CustomStack } from '../../grids';
 
 interface Props {
@@ -7,8 +7,8 @@ interface Props {
 
 export default function AdminButtonWrapper({ children }: Props) {
   return (
-    <SectionContainer>
+    <Box mt={1}>
       <CustomStack direction="row">{children}</CustomStack>
-    </SectionContainer>
+    </Box>
   );
 }

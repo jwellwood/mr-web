@@ -19,7 +19,9 @@ interface Props {
   disabled?: boolean;
   error?: TApolloError;
   children?: React.ReactNode;
-  btn: ReactElement;
+  btn?: ReactElement;
+  open?: boolean;
+  onClose?: () => void;
 }
 
 export default function ConfirmationModal({
@@ -30,24 +32,31 @@ export default function ConfirmationModal({
   error,
   children,
   btn,
+  open,
+  onClose,
 }: Props) {
   const { t } = useTranslation('components');
-  const [open, setOpen] = React.useState(false);
+  const [internalOpen, setInternalOpen] = React.useState(false);
 
   const handleClickOpen = () => {
     if (!disabled && !loading) {
-      setOpen(true);
+      setInternalOpen(true);
     }
   };
 
   const handleClose = () => {
-    setOpen(false);
+    setInternalOpen(false);
+    onClose?.();
   };
 
   return (
     <>
-      <div onClick={handleClickOpen}>{btn}</div>
-      <Dialog open={open} onClose={handleClose} sx={{ background: 'rgba(0,0,0,0.7)' }}>
+      {btn && <div onClick={handleClickOpen}>{btn}</div>}
+      <Dialog
+        open={open ?? internalOpen}
+        onClose={handleClose}
+        sx={{ background: 'rgba(0,0,0,0.7)' }}
+      >
         <SectionContainer>
           <DialogTitle id="form-dialog-title">
             <Stack spacing={1} sx={{ justifyContent: 'center', alignItems: 'center' }}>

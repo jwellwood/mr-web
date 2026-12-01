@@ -13,9 +13,19 @@ interface Props {
   onSubmit: () => void;
   loading: boolean;
   error?: TApolloError;
+  onDeleted?: () => void;
+  setSubmitting?: (submitting: boolean) => void;
+  originalSeasonId?: string;
 }
 
-export default function MatchFormStepper({ onSubmit, loading, error }: Props) {
+export default function MatchFormStepper({
+  onSubmit,
+  loading,
+  error,
+  onDeleted,
+  setSubmitting,
+  originalSeasonId,
+}: Props) {
   const { matchId } = useCustomParams();
   const [activeStep, setActiveStep] = useState(0);
 
@@ -39,7 +49,13 @@ export default function MatchFormStepper({ onSubmit, loading, error }: Props) {
       <>
         {activeStep !== 0 && activeStep !== 3 && <MatchOverview />}
         {steps[activeStep]}
-        {activeStep === 0 && matchId && <DeleteMatch />}
+        {activeStep === 0 && matchId && onDeleted && setSubmitting && originalSeasonId && (
+          <DeleteMatch
+            onDeleted={onDeleted}
+            setSubmitting={setSubmitting}
+            seasonId={originalSeasonId}
+          />
+        )}
       </>
     </FormStepper>
   );

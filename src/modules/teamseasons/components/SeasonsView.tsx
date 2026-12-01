@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText, SectionContainer } from '../../../components';
+import { DataError, NoDataText } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
 import AddSeason from '../containers/AddSeason';
@@ -42,11 +43,13 @@ export default function SeasonsView({ data, loading, error }: Props) {
     });
   };
   return (
-    <SectionContainer
-      title={t('HEADERS.SEASONS')}
-      secondaryAction={isTeamAuth ? <AddSeason /> : null}
-    >
+    <>
+      {isTeamAuth ? (
+        <AdminButtonWrapper>
+          <AddSeason />
+        </AdminButtonWrapper>
+      ) : null}
       {error ? <DataError error={error} /> : renderContent()}
-    </SectionContainer>
+    </>
   );
 }

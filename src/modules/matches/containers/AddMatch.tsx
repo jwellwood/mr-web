@@ -1,78 +1,70 @@
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
 import { useCustomParams } from '../../../hooks/useCustomParams';
-import {
-  AppDispatch,
-  getTempMatch,
-  getTempPlayers,
-  resetTmpMatch,
-  resetTmpPlayers,
-  showAlert,
-} from '../../../store';
+import { AppDispatch, getTempMatch, getTempPlayers, showAlert } from '../../../store';
 import { FETCH_SQUAD_LIST_BY_SEASON } from '../../squad/graphql';
+import MatchFormModal from '../forms/components/MatchFormModal';
+import MatchFormStepper from '../forms/components/MatchFormStepper';
 import { mapTempMatchToMutation } from '../forms/mappers';
-import { ADD_MATCH, FETCH_MATCHES, FETCH_MATCHES_STATS } from '../graphql';
-import AddMatchPage from '../pages/AddMatchPage';
+import { ADD_MATCH, FETCH_MATCHES } from '../graphql';
+import { invalidateMatchStats } from '../helpers/invalidateMatchStats';
 
 export default function AddMatch() {
   const { t } = useTranslation('matches');
+
+  return (
+    <MatchFormModal title={t('PAGES.ADD_MATCH')}>
+      {(close, setSubmitting) => <AddMatchContent close={close} setSubmitting={setSubmitting} />}
+    </MatchFormModal>
+  );
+}
+
+function AddMatchContent({
+  close,
+  setSubmitting,
+}: {
+  close: () => void;
+  setSubmitting: (submitting: boolean) => void;
+}) {
+  const { t } = useTranslation('matches');
   const { teamId } = useCustomParams();
-  const navigate = useNavigate();
   const currentTempMatch = useSelector(getTempMatch);
   const currentTempPlayers = useSelector(getTempPlayers);
-
   const dispatch: AppDispatch = useDispatch();
 
   const [addMatch, { error, loading }] = useMutation(ADD_MATCH, {
+    update: invalidateMatchStats,
     refetchQueries: [
-      {
-        query: FETCH_MATCHES,
-        variables: {
-          limit: 5,
-          offset: 0,
-          teamId,
-          seasonId: currentTempMatch.seasonId,
-        },
-      },
+      { query: FETCH_MATCHES, variables: { teamId, seasonId: currentTempMatch.seasonId } },
       {
         query: FETCH_SQUAD_LIST_BY_SEASON,
         variables: { teamId, seasonId: currentTempMatch.seasonId },
       },
-      {
-        query: FETCH_MATCHES_STATS,
-        variables: { teamId, seasonId: currentTempMatch.seasonId },
-      },
     ],
-    onError: err => {
-      dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.ERROR'), type: 'error' }));
-      console.error('Add match error', err);
-    },
   });
 
-  const onSubmit = () => {
+  const onSubmit = async () => {
     if (!teamId) {
       console.error('Missing team id');
+      dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.ERROR'), type: 'error' }));
       return;
     }
 
-    addMatch({
-      variables: { ...mapTempMatchToMutation(teamId, currentTempMatch, currentTempPlayers) },
-    })
-      .then(() => {
-        dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.SUCCESS'), type: 'success' }));
-        dispatch(resetTmpMatch());
-        dispatch(resetTmpPlayers());
-        navigate(-1);
-      })
-      .catch(err => {
-        dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.ERROR'), type: 'error' }));
-        console.error('Add match error', err);
+    setSubmitting(true);
+    try {
+      await addMatch({
+        variables: mapTempMatchToMutation(teamId, currentTempMatch, currentTempPlayers),
       });
+      dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.SUCCESS'), type: 'success' }));
+      close();
+    } catch (err) {
+      console.error('Add match error', err);
+      dispatch(showAlert({ text: t('ALERTS.ADD_MATCH.ERROR'), type: 'error' }));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  return (
-    <AddMatchPage onSubmit={onSubmit} ready={!!currentTempMatch} loading={loading} error={error} />
-  );
+  return <MatchFormStepper onSubmit={onSubmit} loading={loading} error={error} />;
 }

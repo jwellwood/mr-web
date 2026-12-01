@@ -43,6 +43,10 @@
     "HEAD_TO_HEAD": "Head to Head"
   },
   "FORM": {
+    "DISCARD": {
+      "TITLE": "Discard match changes?",
+      "MESSAGE": "Your unsaved match details and player statistics will be lost."
+    },
     "SUMMARY": "Click on the players in the list to add their stats for this match",
     "LABELS": {
       "DATE": "Date",

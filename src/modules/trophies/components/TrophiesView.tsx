@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText, SectionContainer } from '../../../components';
+import { DataError, NoDataText } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
 import AddTrophy from '../containers/AddTrophy';
@@ -40,11 +41,14 @@ export default function TrophiesView({ data, loading, error }: Props) {
   return error ? (
     <DataError error={error} />
   ) : (
-    <SectionContainer
-      title={t('HEADERS.TROPHIES')}
-      secondaryAction={isTeamAuth ? <AddTrophy /> : null}
-    >
+    <>
+      {isTeamAuth ? (
+        <AdminButtonWrapper>
+          <AddTrophy />
+        </AdminButtonWrapper>
+      ) : null}
+
       {renderContent()}
-    </SectionContainer>
+    </>
   );
 }

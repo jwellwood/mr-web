@@ -3,7 +3,6 @@ import { AUTH_ROLES } from '../../constants';
 import * as AUTH from '../../modules/auth/router';
 import * as HISTORY from '../../modules/awards/router';
 import * as HOME from '../../modules/home/router';
-import * as MATCH from '../../modules/matches/router';
 import * as ORG from '../../modules/organization/router';
 import * as PROFILE from '../../modules/profile/router';
 import * as TEAM from '../../modules/team/router';
@@ -256,14 +255,6 @@ export default function AppRoutes() {
             {PLAYER_ROUTES()}
             {MATCH_ROUTES()}
           </Route>
-          <Route
-            path={MATCH.MATCH_PATHS.ADD_MATCH}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.TEAM_ADMIN}>
-                <MATCH.AddMatch />
-              </RouteGuard>
-            }
-          />
           {PLAYER_ROUTES()}
           {MATCH_ROUTES()}
         </Route>

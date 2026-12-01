@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import TestWrapper from '../../../utils/test-helpers/TestWrapper';
@@ -86,5 +86,36 @@ describe('ConfirmationModal', () => {
 
     await user.click(screen.getByRole('button', { name: /open/i }));
     expect(screen.queryByText('Confirm action')).not.toBeInTheDocument();
+  });
+
+  it('supports a controlled dialog without a trigger', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <TestWrapper>
+        <ConfirmationModal
+          title="Discard draft"
+          open
+          loading={false}
+          onConfirm={vi.fn()}
+          onClose={onClose}
+        />
+      </TestWrapper>
+    );
+    expect(screen.getByText('Discard draft')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /cancel/i }));
+    expect(onClose).toHaveBeenCalledOnce();
+    rerender(
+      <TestWrapper>
+        <ConfirmationModal
+          title="Discard draft"
+          open={false}
+          loading={false}
+          onConfirm={vi.fn()}
+          onClose={onClose}
+        />
+      </TestWrapper>
+    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

@@ -8,10 +8,19 @@ interface Props {
   children: ReactNode | ((close: () => void) => ReactNode);
   title: string;
   opener?: ReactNode;
+  onOpen?: () => void;
   onClose?: () => void;
+  onRequestClose?: (close: () => void) => void;
 }
 
-export default function FormModal({ children, title, opener, onClose }: Props) {
+export default function FormModal({
+  children,
+  title,
+  opener,
+  onOpen,
+  onClose,
+  onRequestClose,
+}: Props) {
   const [open, setOpen] = useState(false);
 
   const handleClose = () => {
@@ -19,15 +28,26 @@ export default function FormModal({ children, title, opener, onClose }: Props) {
     onClose?.();
   };
 
+  const requestClose = () => {
+    if (onRequestClose) onRequestClose(handleClose);
+    else handleClose();
+  };
+
   return (
     <>
-      <span onClick={() => setOpen(true)} style={{ cursor: 'pointer' }}>
+      <span
+        onClick={() => {
+          onOpen?.();
+          setOpen(true);
+        }}
+        style={{ cursor: 'pointer' }}
+      >
         {opener || <AdminButton title={title} />}
       </span>
       <Drawer
         anchor="bottom"
         open={open}
-        onClose={handleClose}
+        onClose={requestClose}
         sx={{ zIndex: 1300 }}
         slotProps={{
           paper: {
@@ -43,7 +63,7 @@ export default function FormModal({ children, title, opener, onClose }: Props) {
           },
         }}
       >
-        <DrawerHeader title={title} handleClose={handleClose} />
+        <DrawerHeader title={title} handleClose={requestClose} />
         {typeof children === 'function' ? children(handleClose) : children}
       </Drawer>
     </>

@@ -24,6 +24,7 @@ export default function Step1MatchDetails({ onNextClick, loading, error }: Props
     opponentOptions,
     competitionOptions,
     loading: inputLoading,
+    error: inputError,
     dataFetched,
   } = useMatchDetailsInput();
   const dispatch: AppDispatch = useDispatch();
@@ -78,7 +79,7 @@ export default function Step1MatchDetails({ onNextClick, loading, error }: Props
       opponentOptions={opponentOptions}
       competitionOptions={competitionOptions}
       loading={isLoading}
-      error={error}
+      error={inputError || error}
     />
   );
 }
