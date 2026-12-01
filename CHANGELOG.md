@@ -3,6 +3,13 @@
 All notable changes to this project will be documented here.
 
 
+## [0.52.0](https://github.com/jwellwood/mr-web/compare/v0.51.0...v0.52.0) (2026-12-01)
+
+### Features
+
+* form modal updates for trophy and season ([fd300e4](https://github.com/jwellwood/mr-web/commit/fd300e4cb2b23d317ab31eec7a5295008ed5ca11))
+* improve form drawers ([5eebd9d](https://github.com/jwellwood/mr-web/commit/5eebd9dc12c0e2118694f2c58eb444e2f9096d76))
+
 ## [0.51.0](https://github.com/jwellwood/mr-web/compare/v0.50.0...v0.51.0) (2026-11-17)
 
 ### Features
