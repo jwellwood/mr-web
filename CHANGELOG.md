@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.54.0](https://github.com/jwellwood/mr-web/compare/v0.53.0...v0.54.0) (2026-12-02)
+
+### Features
+
+* move match forms to form modal ([1ffe5ff](https://github.com/jwellwood/mr-web/commit/1ffe5ff31af81de11ab7c59af21a902adfa7cf29))
+
 ## [0.53.0](https://github.com/jwellwood/mr-web/compare/v0.52.0...v0.53.0) (2026-12-01)
 
 ### Features
