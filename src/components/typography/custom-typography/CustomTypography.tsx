@@ -12,6 +12,7 @@ interface Props {
   bold?: boolean;
   link?: string;
   align?: 'left' | 'center' | 'right';
+  role?: string;
 }
 
 export default function CustomTypography({
@@ -21,6 +22,7 @@ export default function CustomTypography({
   bold = false,
   link,
   align = 'left',
+  role,
 }: Props) {
   const {
     typography: { fontFamily },
@@ -41,7 +43,7 @@ export default function CustomTypography({
   };
 
   return (
-    <Typography sx={sx} {...(componentProps as TypographyProps)}>
+    <Typography sx={sx} {...(componentProps as TypographyProps)} role={role}>
       {children}
     </Typography>
   );

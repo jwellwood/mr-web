@@ -1,12 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { SectionContainer } from '../../../components';
-import { CustomTabs } from '../../../components/tabs';
-import { TAB_TYPES } from '../../../constants';
 import { TApolloError } from '../../../types/apollo';
-import Competitions from '../../results/containers/Competitions';
 import { T_FETCH_ORG_SEASON } from '../graphql';
 import SeasonAdminOverview from './SeasonAdminOverview';
-import SeasonConfig from './SeasonConfig';
 
 interface Props {
   season?: T_FETCH_ORG_SEASON['orgSeason'];
@@ -15,28 +9,5 @@ interface Props {
 }
 
 export default function SeasonAdminView({ season, loading, error }: Props) {
-  const { t } = useTranslation('seasons');
-  const tabs = [
-    {
-      label: t('TABS.RESULTS'),
-      component: <Competitions isAdminView={true} />,
-    },
-    {
-      label: t('TABS.CONFIGURATION'),
-      component: (
-        <>
-          <SectionContainer>
-            <SeasonConfig season={season} loading={loading} error={error} />
-          </SectionContainer>
-        </>
-      ),
-    },
-  ];
-
-  return (
-    <>
-      <SeasonAdminOverview season={season} loading={loading} error={error} />
-      <CustomTabs type={TAB_TYPES.ORG_SEASON_ADMIN} tabs={tabs} level={'primary'} />
-    </>
-  );
+  return <SeasonAdminOverview season={season} loading={loading} error={error} />;
 }

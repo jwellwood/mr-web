@@ -4,7 +4,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, loadEnv } from 'vite';
 import pkg from './package.json';
 
-const COVERAGE_THRESHOLD = 43;
+const COVERAGE_THRESHOLD = 50;
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -25,6 +25,9 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       setupFiles: './vitest.setup.ts',
       css: true,
+      // Worker start has a fixed 60s timeout; fewer workers avoids CPU starvation during coverage runs
+      maxWorkers: '50%',
+      testTimeout: 20000,
       coverage: {
         provider: 'v8',
         reporter: ['text', 'json', 'html', 'clover'],

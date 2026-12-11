@@ -95,92 +95,12 @@ export default function AppRoutes() {
                 </RouteGuard>
               }
             />
-            <Route
-              path={ORG.ORG_PATHS.EDIT_RESULT}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.EditResult />
-                </RouteGuard>
-              }
-            />
           </Route>
         </Route>
 
         <Route path={ORG.ORG_PATHS.ORG_ADMIN}>
-          <Route
-            index={true}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.OrgAdmin />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={ORG.ORG_PATHS.ADD_TEAM}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <TEAM.AddTeam />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={ORG.ORG_PATHS.ADD_COMPETITION}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.AddCompetition />
-              </RouteGuard>
-            }
-          />
-          <Route
-            path={ORG.ORG_PATHS.ADD_ORG_SEASON}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.AddOrgSeason />
-              </RouteGuard>
-            }
-          />
-          <Route path={ORG.ORG_PATHS.ADMIN_ORG_SEASON}>
-            <Route
-              index={true}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.AdminOrgSeason />
-                </RouteGuard>
-              }
-            />
-            <Route
-              path={ORG.ORG_PATHS.ADD_RESULT}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.AddResult />
-                </RouteGuard>
-              }
-            />
-            <Route
-              path={ORG.ORG_PATHS.ADD_GAME_WEEK}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.AddGameWeek />
-                </RouteGuard>
-              }
-            />
-            <Route
-              path={ORG.ORG_PATHS.EDIT_GAME_WEEK}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.EditGameWeek />
-                </RouteGuard>
-              }
-            />
-            <Route
-              path={ORG.ORG_PATHS.EDIT_ORG_SEASON}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.EditOrgSeason />
-                </RouteGuard>
-              }
-            />
-          </Route>
+          <Route index element={<NotFound />} />
+          {/* TODO - remove route */}
           <Route
             path={ORG.ORG_PATHS.ADMIN_TEAM}
             element={
@@ -189,24 +109,6 @@ export default function AppRoutes() {
               </RouteGuard>
             }
           />
-          <Route
-            path={ORG.ORG_PATHS.ADMIN_COMPETITION}
-            element={
-              <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                <ORG.AdminCompetition />
-              </RouteGuard>
-            }
-          />
-          <Route path={ORG.ORG_PATHS.COMPETITION}>
-            <Route
-              path={ORG.ORG_PATHS.EDIT_COMPETITION}
-              element={
-                <RouteGuard authorization={AUTH_ROLES.ORG_ADMIN}>
-                  <ORG.EditCompetition />
-                </RouteGuard>
-              }
-            />
-          </Route>
         </Route>
 
         {/* Team Routes - TEAM_ADMIN only for forms */}
@@ -228,6 +130,7 @@ export default function AppRoutes() {
                 </RouteGuard>
               }
             />
+            {/* TODO - make this a presentation modal - remove route */}
             <Route
               path={HISTORY.AWARD_PATHS.AWARD}
               element={
@@ -236,6 +139,7 @@ export default function AppRoutes() {
                 </RouteGuard>
               }
             />
+            {/* TODO - make this a formmodal - remove route */}
             <Route
               path={HISTORY.AWARD_PATHS.ADD_AWARD}
               element={
@@ -244,6 +148,7 @@ export default function AppRoutes() {
                 </RouteGuard>
               }
             />
+            {/* TODO - make this a formmodal - remove route */}
             <Route
               path={HISTORY.AWARD_PATHS.EDIT_AWARD}
               element={

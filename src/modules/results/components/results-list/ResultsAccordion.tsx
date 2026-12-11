@@ -13,17 +13,11 @@ import TeamResults from './TeamResults';
 
 interface Props {
   results: T_FETCH_RESULTS['results'];
-  isAdminView?: boolean;
   loading?: boolean;
   isCurrentSeason?: boolean;
 }
 
-export default function ResultsAccordion({
-  results,
-  isAdminView,
-  loading,
-  isCurrentSeason = true,
-}: Props) {
+export default function ResultsAccordion({ results, loading, isCurrentSeason = true }: Props) {
   const { t } = useTranslation('results');
   const [searchParams, setSearchParams] = useSearchParams();
   const { control } = useForm<FilterForm>({
@@ -81,7 +75,6 @@ export default function ResultsAccordion({
             gameWeek={gameWeek}
             gwResults={gwResults}
             isExpanded={gameWeek === defaultExpanded}
-            isAdminView={isAdminView}
           />
         ) : (
           <TeamResults key={gameWeek} results={gwResults} selectedTeam={selectedTeam} />

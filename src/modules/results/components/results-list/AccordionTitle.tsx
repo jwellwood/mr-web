@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CustomTypography, SectionContainer } from '../../../../components';
-import { CustomButton } from '../../../../components/buttons';
 import { CustomStack } from '../../../../components/grids';
-import { APP_ICONS, AppIcon } from '../../../../components/icons';
+import { AppIcon } from '../../../../components/icons';
 import { useAuth, useCustomParams } from '../../../../hooks';
 import BatchConfirmResults from '../../containers/BatchConfirmResults';
+import EditGameweekResults from '../../containers/EditGameweekResults';
 import { T_FETCH_RESULTS } from '../../graphql';
 import { getCupRoundLabel } from '../../helpers/getCupRoundLabel';
 import { getResultStatusInGameweek } from '../../helpers/getResultStatusInGameweek';
@@ -16,10 +16,9 @@ interface Props {
   gameWeek: string;
   gwResults: T_FETCH_RESULTS['results'];
   isExpanded: boolean;
-  isAdminView?: boolean;
 }
 
-export default function AccordionTitle({ gameWeek, gwResults, isExpanded, isAdminView }: Props) {
+export default function AccordionTitle({ gameWeek, gwResults, isExpanded }: Props) {
   const { t } = useTranslation('results');
   const { orgId, orgSeasonId } = useCustomParams();
   const { isOrgAuth } = useAuth('', orgId);
@@ -38,9 +37,6 @@ export default function AccordionTitle({ gameWeek, gwResults, isExpanded, isAdmi
   ).length;
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const competitionId = gwResults[0].competitionId._id;
-  const editGameweekLink = `/org/${orgId}/org_admin/org_season/${orgSeasonId}/edit_game_week/${gameWeek}?competitionId=${competitionId}`;
-
   useEffect(() => {
     if (isExpanded && scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -52,8 +48,6 @@ export default function AccordionTitle({ gameWeek, gwResults, isExpanded, isAdmi
     { label: <AppIcon icon="disputed" color="error" />, value: counts.disputed },
     { label: <AppIcon icon="submitted" color="info" />, value: counts.submitted },
   ].filter(item => item.value > 0);
-
-  const showAuthAdminControls = isOrgAuth && orgSeasonId;
 
   return (
     <CustomStack direction="row" justify="space-between">
@@ -69,7 +63,7 @@ export default function AccordionTitle({ gameWeek, gwResults, isExpanded, isAdmi
         </CustomTypography>
       </div>
 
-      {isAdminView && (
+      {isOrgAuth && (
         <CustomStack direction="row" spacing={1} justify="flex-end">
           {listData.map((item, index) => (
             <SectionContainer key={index}>
@@ -78,15 +72,18 @@ export default function AccordionTitle({ gameWeek, gwResults, isExpanded, isAdmi
               </CustomTypography>
             </SectionContainer>
           ))}
-          {showAuthAdminControls &&
-            (counts.submitted > 0 || counts.disputed > 0 || pastPendingCount > 0) && (
+          {(counts.submitted > 0 || counts.disputed > 0 || pastPendingCount > 0) && (
+            <span
+              onClick={event => event.stopPropagation()}
+              onKeyDown={event => event.stopPropagation()}
+            >
               <BatchConfirmResults results={gwResults} />
-            )}
-          {showAuthAdminControls && (
-            <CustomButton link={editGameweekLink} variant="text" color="secondary">
-              <AppIcon icon={APP_ICONS.EDIT} size="16px" color="warning" />
-            </CustomButton>
+            </span>
           )}
+          <EditGameweekResults
+            gameweekResults={gwResults}
+            seasonQueryId={orgSeasonId || 'default'}
+          />
         </CustomStack>
       )}
     </CustomStack>

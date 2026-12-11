@@ -10,7 +10,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { alertsReducer, authReducer, matchesReducer, playersReducer } from '../../../../store';
 import { theme } from '../../../../theme';
-import { FETCH_ORG } from '../../../organization/graphql';
+import { FETCH_ORG, FETCH_ORG_TEAMS } from '../../../organization/graphql';
+import { FETCH_TEAMS_BY_USER } from '../../../profile/graphql';
 import { ADD_TEAM } from '../../graphql';
 import AddTeam from '../AddTeam';
 
@@ -52,10 +53,17 @@ function renderAddTeam(mocks: ComponentProps<typeof MockedProvider>['mocks']) {
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <MockedProvider mocks={mocks}>
-          <MemoryRouter initialEntries={['/org/org-1', '/org/org-1/add_team']} initialIndex={1}>
+          <MemoryRouter initialEntries={['/org/org-1']}>
             <Routes>
-              <Route path="/org/:orgId" element={<p>Previous page</p>} />
-              <Route path="/org/:orgId/add_team" element={<AddTeam />} />
+              <Route
+                path="/org/:orgId"
+                element={
+                  <>
+                    <p>Organization page</p>
+                    <AddTeam />
+                  </>
+                }
+              />
             </Routes>
           </MemoryRouter>
         </MockedProvider>
@@ -80,19 +88,37 @@ afterEach(() => {
 });
 
 describe('AddTeam', () => {
-  it('initializes the form from the organization and navigates after a successful mutation', async () => {
+  it('initializes on opening, refreshes the team lists and closes after creation', async () => {
     const user = userEvent.setup();
     const variables = vi.fn(matchTeamVariables);
+    const activeTeams = vi.fn(() => ({ data: { teams: [] } }));
+    const allTeams = vi.fn(() => ({ data: { teams: [] } }));
+    const userTeams = vi.fn(() => ({ data: { teams: [] } }));
+    const fetchOrg = vi.fn(() => orgMock.result);
     const store = renderAddTeam([
-      orgMock,
+      { ...orgMock, result: fetchOrg },
       {
         request: { query: ADD_TEAM, variables },
         result: {
           data: { team: { teamName: 'United', location: 'London', country: 'GB', isActive: true } },
         },
       },
+      {
+        request: { query: FETCH_ORG_TEAMS, variables: { orgId: 'org-1', includeInactive: false } },
+        delay: 500,
+        result: activeTeams,
+      },
+      {
+        request: { query: FETCH_ORG_TEAMS, variables: { orgId: 'org-1', includeInactive: true } },
+        result: allTeams,
+      },
+      { request: { query: FETCH_TEAMS_BY_USER }, result: userTeams },
     ]);
 
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/FORM\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
+    expect(fetchOrg).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
     expect(screen.queryByLabelText(/FORM\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
     const name = await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/);
@@ -106,7 +132,14 @@ describe('AddTeam', () => {
     await waitFor(() => expect(submit).toBeEnabled());
     await user.click(submit);
 
-    expect(await screen.findByText('Previous page')).toBeInTheDocument();
+    await waitFor(() => expect(allTeams).toHaveBeenCalledOnce());
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByText('Organization page')).toBeInTheDocument();
+    expect(activeTeams).toHaveBeenCalledOnce();
+    expect(allTeams).toHaveBeenCalledOnce();
+    expect(userTeams).toHaveBeenCalledOnce();
+    expect(fetchOrg).toHaveBeenCalledOnce();
     expect(variables).toHaveBeenCalledWith(
       expect.objectContaining({
         orgId: 'org-1',
@@ -133,6 +166,7 @@ describe('AddTeam', () => {
       },
     ]);
 
+    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
     await user.type(await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/), 'United');
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     await waitFor(() => expect(submit).toBeEnabled());
@@ -145,13 +179,54 @@ describe('AddTeam', () => {
       })
     );
     expect(await screen.findByDisplayValue('United')).toBeInTheDocument();
-    expect(screen.queryByText('Previous page')).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText('Save failed')).toBeInTheDocument();
   });
 
   it('shows an organization query error after initialization', async () => {
+    const user = userEvent.setup();
     renderAddTeam([{ request: orgRequest, error: new Error('Organization unavailable') }]);
 
+    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
     expect(await screen.findByText('Organization unavailable')).toBeInTheDocument();
     expect(screen.getByLabelText(/FORM\.LABELS\.TEAM_NAME/)).toBeInTheDocument();
+  });
+
+  it('keeps the form open and shows an error when a list refresh fails', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = renderAddTeam([
+      orgMock,
+      {
+        request: { query: ADD_TEAM, variables: matchTeamVariables },
+        result: {
+          data: { team: { teamName: 'United', location: 'London', country: 'GB', isActive: true } },
+        },
+      },
+      {
+        request: { query: FETCH_ORG_TEAMS, variables: { orgId: 'org-1', includeInactive: false } },
+        error: new Error('Refresh failed'),
+      },
+      {
+        request: { query: FETCH_ORG_TEAMS, variables: { orgId: 'org-1', includeInactive: true } },
+        result: { data: { teams: [] } },
+      },
+      { request: { query: FETCH_TEAMS_BY_USER }, result: { data: { teams: [] } } },
+    ]);
+
+    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
+    await user.type(await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/), 'United');
+    const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
+    await waitFor(() => expect(submit).toBeEnabled());
+    await user.click(submit);
+
+    await waitFor(() =>
+      expect(store.getState().alertsReducer).toEqual({
+        text: 'ALERTS.ADD_TEAM.ERROR',
+        type: 'error',
+      })
+    );
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('United')).toBeInTheDocument();
   });
 });

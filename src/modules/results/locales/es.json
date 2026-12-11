@@ -23,26 +23,33 @@
     "COMPETITIONS": "Competiciones"
   },
   "ALERTS": {
+    "SAVED_REFRESH_ERROR": "Los resultados se guardaron, pero no se pudo actualizar la lista. Recarga la página antes de agregarlos de nuevo.",
+    "REFRESH_ERROR": "No se pudo actualizar la lista de resultados.",
     "ADD": {
       "SUCCESS": "Resultado agregado correctamente",
-      "ERROR": "Error al agregar el resultado. Por favor, inténtelo de nuevo."
+      "ERROR": "No se pudo confirmar el resultado. Comprueba la lista de resultados antes de reintentar."
     },
     "EDIT": {
       "SUCCESS": "Resultado actualizado correctamente",
-      "ERROR": "Error al actualizar el resultado. Por favor, inténtelo de nuevo."
+      "ERROR": "Error al actualizar el resultado. Por favor, inténtelo de nuevo.",
+      "REFRESH_ERROR": "El resultado se actualizó, pero no se pudieron actualizar los datos. Recarga la página."
     },
     "ADD_GAMEWEEK": {
       "SUCCESS": "Resultados de la jornada agregados correctamente",
       "ADDED": "Se agregaron {{count}} resultados",
+      "PARTIAL": "Se guardaron {{saved}} resultados y no se pudieron confirmar {{failed}}. Solo quedan los partidos sin confirmar; comprueba la lista antes de reintentar.",
       "ERROR": "Error al agregar los resultados de la jornada. Por favor, inténtelo de nuevo."
     },
     "EDIT_GAMEWEEK": {
       "SUCCESS": "Resultados de la jornada actualizados correctamente",
-      "ERROR": "Error al actualizar los resultados de la jornada. Por favor, inténtelo de nuevo."
+      "ERROR": "Error al actualizar los resultados de la jornada. Por favor, inténtelo de nuevo.",
+      "PARTIAL": "Se guardaron {{saved}} cambios y no se pudieron confirmar {{failed}}. Comprueba los resultados antes de reintentar.",
+      "REFRESH_ERROR": "No se pudieron confirmar o actualizar todos los cambios de la jornada. Recarga la página y comprueba los resultados antes de reintentar."
     },
     "DELETE": {
       "SUCCESS": "Resultado eliminado correctamente",
-      "ERROR": "Error al eliminar el resultado. Por favor, inténtelo de nuevo."
+      "ERROR": "Error al eliminar el resultado. Por favor, inténtelo de nuevo.",
+      "REFRESH_ERROR": "El resultado se eliminó, pero no se pudieron actualizar los datos. Recarga la página."
     },
     "CONFIRM_RESULT": {
       "SUCCESS": "Resultado confirmado correctamente",

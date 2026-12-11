@@ -6,7 +6,6 @@ import {
   SectionContainer,
 } from '../../../components';
 import { CustomGridContainer, CustomGridItem } from '../../../components/grids';
-import { Spinner } from '../../../components/loaders';
 import { FormModal } from '../../../components/modals';
 import ConfirmationModal from '../../../components/modals/confirmation-modal/ConfirmationModal';
 import { TApolloError } from '../../../types/apollo';
@@ -21,18 +20,7 @@ interface Props {
 export default function ConfirmResultView({ onConfirm, onDispute, loading, error }: Props) {
   const { t } = useTranslation('results');
   return (
-    <FormModal
-      title={t('BUTTONS.CONFIRM')}
-      opener={
-        loading ? (
-          <span onClick={event => event.stopPropagation()}>
-            <Spinner />
-          </span>
-        ) : (
-          <CustomButton color="tertiary">{t('BUTTONS.CONFIRM')}</CustomButton>
-        )
-      }
-    >
+    <FormModal title={t('BUTTONS.CONFIRM')}>
       {close => (
         <SectionContainer>
           {error ? (

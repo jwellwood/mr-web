@@ -7,6 +7,9 @@
     "EDIT_BADGE": "Editar escudo",
     "DELETE": "Eliminar organización"
   },
+  "BUTTONS": {
+    "ADMIN": "ADMIN"
+  },
   "TABS": {
     "TEAMS": "Equipos",
     "MATCHES": "Partidos",
@@ -15,6 +18,7 @@
     "SEASONS": "Temporadas",
     "COMPETITIONS": "Competiciones",
     "GOALSCORERS": "Goleadores",
+    "DETAILS": "Detalles",
     "USERS": "Usuarios",
     "ACTIVE": "Activos",
     "INACTIVE": "Inactivos"

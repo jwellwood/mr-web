@@ -11,10 +11,9 @@ interface Props {
   gameWeek: string;
   gwResults: T_FETCH_RESULTS['results'];
   isExpanded: boolean;
-  isAdminView?: boolean;
 }
 
-export default function AccordionSection({ gameWeek, gwResults, isExpanded, isAdminView }: Props) {
+export default function AccordionSection({ gameWeek, gwResults, isExpanded }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [byeGames, nonByeGames] = gwResults.reduce(
     (acc, result) => {
@@ -39,14 +38,7 @@ export default function AccordionSection({ gameWeek, gwResults, isExpanded, isAd
       <CustomAccordion
         key={gameWeek}
         isExpanded={isExpanded}
-        title={
-          <AccordionTitle
-            gameWeek={gameWeek}
-            gwResults={gwResults}
-            isExpanded={isExpanded}
-            isAdminView={isAdminView}
-          />
-        }
+        title={<AccordionTitle gameWeek={gameWeek} gwResults={gwResults} isExpanded={isExpanded} />}
       >
         <>
           {Object.entries(

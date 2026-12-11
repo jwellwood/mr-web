@@ -2,7 +2,7 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { AdminButton, DataError } from '../../../components';
+import { DataError } from '../../../components';
 import ImageForm from '../../../components/forms/image-form/ImageForm';
 import { Spinner } from '../../../components/loaders';
 import { FormModal } from '../../../components/modals';
@@ -20,10 +20,7 @@ export default function EditPlayerImage({ playerId }: Props) {
   const { t } = useTranslation('players');
 
   return (
-    <FormModal
-      opener={<AdminButton title={t('LINKS.EDIT_PLAYER_PHOTO')} />}
-      title={t('PAGES.EDIT_PLAYER_PHOTO')}
-    >
+    <FormModal title={t('PAGES.EDIT_PLAYER_PHOTO')}>
       {close => <EditPlayerImageContent playerId={playerId} close={close} />}
     </FormModal>
   );

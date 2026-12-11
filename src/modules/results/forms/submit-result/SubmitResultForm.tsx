@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import {
   ControlledSelectInput,
   ControlledSwitchInput,
-  CustomButton,
   FormContainer,
 } from '../../../../components';
 import { FormModal } from '../../../../components/modals';
@@ -44,10 +43,7 @@ export default function SubmitResultForm({
   });
 
   return (
-    <FormModal
-      title={t('BUTTONS.SUBMIT_RESULT')}
-      opener={<CustomButton>{t('BUTTONS.SUBMIT_RESULT')}</CustomButton>}
-    >
+    <FormModal title={t('BUTTONS.SUBMIT_RESULT')}>
       {close => (
         <FormContainer
           onSubmit={handleSubmit(data => onSubmit(data, close))}

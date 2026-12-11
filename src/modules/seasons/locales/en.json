@@ -19,7 +19,7 @@
     "SEE_MORE": "Full Season View"
   },
   "FORM": {
-    "SUMMARY": "Add the teams and competitions that will be part of this season. You can can then configure them in the Season Admin > Configuration tab.",
+    "SUMMARY": "Add the teams and competitions that will be part of this season. Configure each competition in its Details tab.",
     "LABELS": {
       "YEAR_STARTED": "Year Started",
       "YEAR_ENDED": "Year Ended",

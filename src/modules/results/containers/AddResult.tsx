@@ -1,59 +1,104 @@
-import { useMutation } from '@apollo/client/react';
+import { useApolloClient, useMutation } from '@apollo/client/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
-import { initialResultState, ResultFormData } from '../forms/result/schema';
+import ResultForm from '../forms/result/ResultForm';
+import { initialResultState, type ResultFormData } from '../forms/result/schema';
 import { ADD_RESULT, FETCH_RESULTS } from '../graphql';
 import { mapFormToAddResult } from '../helpers/mapResultForm';
-import AddResultPage from '../pages/AddResultPage';
 
-export default function AddResult() {
+interface Props {
+  seasonId: string;
+  seasonQueryId: string;
+  competitionId: string;
+}
+
+export default function AddResult(props: Props) {
   const { t } = useTranslation('results');
-  const { orgId, orgSeasonId } = useCustomParams();
-  const { orgSeasonOptions, loading: orgSeasonsLoading } = useOrgSeasonOptions();
+  const [submitting, setSubmitting] = useState(false);
 
-  const navigate = useNavigate();
+  return (
+    <FormModal
+      title={t('PAGES.ADD')}
+      onRequestClose={close => {
+        if (!submitting) close();
+      }}
+    >
+      {close => (
+        <AddResultContent
+          {...props}
+          close={close}
+          submitting={submitting}
+          setSubmitting={setSubmitting}
+        />
+      )}
+    </FormModal>
+  );
+}
+
+function AddResultContent({
+  seasonId,
+  seasonQueryId,
+  competitionId,
+  close,
+  submitting,
+  setSubmitting,
+}: Props & { close: () => void; submitting: boolean; setSubmitting: (value: boolean) => void }) {
+  const { t } = useTranslation('results');
+  const { orgId } = useCustomParams();
+  const client = useApolloClient();
   const dispatch: AppDispatch = useDispatch();
-
+  const {
+    orgSeasonOptions,
+    loading: orgSeasonsLoading,
+    error: orgSeasonsError,
+  } = useOrgSeasonOptions();
+  const [addResult, { error }] = useMutation(ADD_RESULT);
   const [defaultValues] = useState<ResultFormData>({
     ...initialResultState,
-    orgSeasonId: orgSeasonId || initialResultState.orgSeasonId,
-  });
-
-  const [addResult, { loading }] = useMutation(ADD_RESULT, {
-    refetchQueries: [
-      { query: FETCH_RESULTS, variables: { orgId, orgSeasonId: orgSeasonId || 'default' } },
-    ],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.ADD.ERROR'), type: 'error' })),
+    orgSeasonId: seasonId,
+    competitionId,
   });
 
   const onSubmit = async (formData: ResultFormData) => {
+    setSubmitting(true);
     try {
-      const variables = mapFormToAddResult(formData, orgId!, orgSeasonId);
-      return addResult({
-        variables,
-      }).then(() => {
-        dispatch(showAlert({ text: t('ALERTS.ADD.SUCCESS'), type: 'success' }));
-        navigate(-1);
-      });
-    } catch (error) {
-      console.error(error);
+      await addResult({ variables: mapFormToAddResult(formData, orgId!, seasonId) });
+    } catch (saveError) {
+      console.error(saveError);
       dispatch(showAlert({ text: t('ALERTS.ADD.ERROR'), type: 'error' }));
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      await client.query({
+        query: FETCH_RESULTS,
+        variables: { orgId: orgId!, orgSeasonId: seasonQueryId, competitionId },
+        fetchPolicy: 'network-only',
+      });
+      dispatch(showAlert({ text: t('ALERTS.ADD.SUCCESS'), type: 'success' }));
+    } catch (refreshError) {
+      console.error(refreshError);
+      dispatch(showAlert({ text: t('ALERTS.SAVED_REFRESH_ERROR'), type: 'error' }));
+    } finally {
+      setSubmitting(false);
+      close();
     }
   };
 
-  const isLoading = loading || orgSeasonsLoading;
-
   return (
-    <AddResultPage
+    <ResultForm
       onSubmit={onSubmit}
       defaultValues={defaultValues}
-      loading={isLoading}
+      loading={submitting || orgSeasonsLoading}
+      error={orgSeasonsError || error}
       orgSeasonOptions={orgSeasonOptions}
+      fixedSeasonQueryId={seasonQueryId}
     />
   );
 }

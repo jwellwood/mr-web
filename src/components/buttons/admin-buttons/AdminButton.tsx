@@ -9,7 +9,7 @@ interface Props {
 export default function AdminButton({ title, onClick }: Props) {
   return (
     <CustomButton variant="contained" color="secondary" onClick={onClick}>
-      <CustomTypography bold color="primary" size="xs">
+      <CustomTypography bold color="info" size="xs">
         {title.toUpperCase()}
       </CustomTypography>
     </CustomButton>

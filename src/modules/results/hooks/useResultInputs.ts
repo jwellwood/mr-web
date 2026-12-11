@@ -4,10 +4,10 @@ import { getNumberOptions } from '../../../utils';
 import { getCupRoundLabel } from '../helpers/getCupRoundLabel';
 import useCompetitionConfig from './useCompetitionConfig';
 
-export const useResultInputs = (currentCompetitionId: string) => {
+export const useResultInputs = (currentCompetitionId: string, seasonId?: string) => {
   const { t } = useTranslation('results');
   const { orgSeasonId } = useCustomParams();
-  const { competitionConfig, loading } = useCompetitionConfig(orgSeasonId);
+  const { competitionConfig, loading, error } = useCompetitionConfig(seasonId || orgSeasonId);
 
   const currentCompetitionConfig = competitionConfig?.find(
     config => config.id === currentCompetitionId
@@ -48,6 +48,7 @@ export const useResultInputs = (currentCompetitionId: string) => {
 
   return {
     loading,
+    error,
     competitionOptions,
     teamOptions,
     roundOptions,

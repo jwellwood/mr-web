@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { ControlledTextInput, CustomButton, FormContainer } from '../../../../components';
+import { ControlledTextInput, FormContainer } from '../../../../components';
 import { CustomStack } from '../../../../components/grids';
 import { FormModal } from '../../../../components/modals';
 import { requiredFields, SetAdminAccessCodeData, SetAdminAccessCodeSchema } from './schema';
@@ -27,10 +27,7 @@ export default function SetAdminAccessCodeForm({ onSubmit, defaultValues, loadin
 
   return (
     <CustomStack>
-      <FormModal
-        title={t('BUTTONS.SET_ADMIN_ACCESS_CODE')}
-        opener={<CustomButton color="tertiary">{t('BUTTONS.SET_ADMIN_ACCESS_CODE')}</CustomButton>}
-      >
+      <FormModal title={t('BUTTONS.SET_ADMIN_ACCESS_CODE')}>
         {close => (
           <FormContainer
             onSubmit={handleSubmit(data => onSubmit(data, close))}

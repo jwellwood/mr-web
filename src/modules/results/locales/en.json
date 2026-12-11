@@ -23,26 +23,33 @@
     "COMPETITIONS": "Competitions"
   },
   "ALERTS": {
+    "SAVED_REFRESH_ERROR": "Results were saved, but the list could not be refreshed. Reload the page before adding them again.",
+    "REFRESH_ERROR": "The results list could not be refreshed.",
     "ADD": {
       "SUCCESS": "Result added successfully",
-      "ERROR": "Error adding result. Please try again."
+      "ERROR": "The result could not be confirmed. Check the results list before retrying."
     },
     "EDIT": {
       "SUCCESS": "Result updated successfully",
-      "ERROR": "Error updating result. Please try again."
+      "ERROR": "Error updating result. Please try again.",
+      "REFRESH_ERROR": "The result was updated, but the data could not be refreshed. Reload the page."
     },
     "ADD_GAMEWEEK": {
       "SUCCESS": "Round results added successfully",
       "ADDED": "Added {{count}} results",
+      "PARTIAL": "{{saved}} results were saved and {{failed}} could not be confirmed. Only unconfirmed matches remain; check the results list before retrying.",
       "ERROR": "Error adding round results. Please try again."
     },
     "EDIT_GAMEWEEK": {
       "SUCCESS": "Round results updated successfully",
-      "ERROR": "Error updating round results. Please try again."
+      "ERROR": "Error updating round results. Please try again.",
+      "PARTIAL": "{{saved}} changes were saved and {{failed}} could not be confirmed. Check the results before retrying.",
+      "REFRESH_ERROR": "The round changes could not be fully confirmed or refreshed. Reload the page and check the results before retrying."
     },
     "DELETE": {
       "SUCCESS": "Result deleted successfully",
-      "ERROR": "Error deleting result. Please try again."
+      "ERROR": "Error deleting result. Please try again.",
+      "REFRESH_ERROR": "The result was deleted, but the data could not be refreshed. Reload the page."
     },
     "CONFIRM_RESULT": {
       "SUCCESS": "Result confirmed successfully",

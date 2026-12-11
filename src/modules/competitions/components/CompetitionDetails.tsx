@@ -19,16 +19,8 @@ export default function CompetitionDetails({ competition }: Props) {
   }
   const data: IListItem[] = [
     {
-      label: t('LIST.NAME'),
-      value: competition?.name,
-    },
-    {
       label: t('LIST.TYPE'),
       value: competition?.competitionType,
-    },
-    {
-      label: t('LIST.ACTIVE'),
-      value: competition?.isActive ? t('LIST.YES') : t('LIST.NO'),
     },
     {
       label: t('LIST.PLAYERS_PER_TEAM'),
@@ -41,7 +33,7 @@ export default function CompetitionDetails({ competition }: Props) {
   ];
 
   return (
-    <SectionContainer title={t('SECTIONS.SUMMARY')}>
+    <SectionContainer>
       <TextList data={data} />
     </SectionContainer>
   );

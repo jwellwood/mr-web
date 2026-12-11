@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Suspense } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { clearAlert } from '../../../../store';
+import { store } from '../../../../store/store';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
 import { useOrgSeasonOptions } from '../../../seasons/hooks/useOrgSeasonOptions';
 import { FETCH_LEAGUE_TABLES } from '../../../tables/graphql';
@@ -15,18 +16,27 @@ import {
 } from '../../graphql';
 import EditGameweekResults from '../EditGameweekResults';
 
-const { mockUseMutation, mockUseQuery, mockAddResult, mockEditResult, mockDeleteResult } =
-  vi.hoisted(() => ({
-    mockUseMutation: vi.fn(),
-    mockUseQuery: vi.fn(),
-    mockAddResult: vi.fn(),
-    mockEditResult: vi.fn(),
-    mockDeleteResult: vi.fn(),
-  }));
+const {
+  mockUseMutation,
+  mockQuery,
+  mockEvict,
+  mockAddResult,
+  mockEditResult,
+  mockDeleteResult,
+  selection,
+} = vi.hoisted(() => ({
+  mockUseMutation: vi.fn(),
+  mockQuery: vi.fn(),
+  mockEvict: vi.fn(),
+  mockAddResult: vi.fn(),
+  mockEditResult: vi.fn(),
+  mockDeleteResult: vi.fn(),
+  selection: vi.fn(),
+}));
 
 vi.mock('@apollo/client/react', () => ({
   useMutation: (...args: unknown[]) => mockUseMutation(...args),
-  useQuery: (...args: unknown[]) => mockUseQuery(...args),
+  useApolloClient: () => ({ query: mockQuery, cache: { evict: mockEvict } }),
 }));
 
 vi.mock('../../../../hooks', () => ({
@@ -37,7 +47,7 @@ vi.mock('../../../seasons/hooks/useOrgSeasonOptions', () => ({
   useOrgSeasonOptions: vi.fn(),
 }));
 
-vi.mock('../../pages/EditRoundPage', () => ({
+vi.mock('../../forms/batch-result/BatchResultForm', () => ({
   default: ({
     defaultValues,
     originalCount,
@@ -72,8 +82,8 @@ vi.mock('../../pages/EditRoundPage', () => ({
           void onSubmit({
             date: new Date('2026-02-03T14:00:00.000Z'),
             gameWeek: 4,
-            competitionId: 'competition-1',
-            orgSeasonId: 'season-1',
+            competitionId: selection().competitionId,
+            orgSeasonId: selection().orgSeasonId,
             matches: [
               {
                 _id: 'result-update',
@@ -124,20 +134,15 @@ const CurrentLocation = () => {
 
 describe('EditGameweekResults', () => {
   beforeEach(() => {
+    store.dispatch(clearAlert());
     mockAddResult.mockReset().mockResolvedValue({});
     mockEditResult.mockReset().mockResolvedValue({});
     mockDeleteResult.mockReset().mockResolvedValue({});
-    mockUseQuery.mockReset().mockReturnValue({
-      loading: false,
-      error: undefined,
-      data: {
-        results: [
-          makeResult('result-update', 4, { decision: 'PENALTIES', winnerSide: 'HOME' }),
-          makeResult('result-delete', 4),
-          makeResult('other-round', 5),
-        ],
-      },
-    });
+    mockQuery.mockReset().mockResolvedValue({});
+    mockEvict.mockReset();
+    selection
+      .mockReset()
+      .mockReturnValue({ competitionId: 'competition-1', orgSeasonId: 'season-1' });
     mockUseMutation.mockReset().mockImplementation((mutation: unknown) => {
       if (mutation === ADD_RESULT) return [mockAddResult, { loading: false }];
       if (mutation === EDIT_RESULT) return [mockEditResult, { loading: false }];
@@ -150,31 +155,28 @@ describe('EditGameweekResults', () => {
     } as never);
   });
 
-  it('adds, updates, and deletes gameweek results before returning', async () => {
+  it('adds, updates, and deletes gameweek results and closes without navigating', async () => {
     render(
-      <MemoryRouter
-        initialEntries={['/results?filter=team-1', '/edit?competitionId=competition-1']}
-        initialIndex={1}
-      >
+      <MemoryRouter initialEntries={['/results?filter=team-1']}>
         <TestWrapper>
-          <Suspense fallback={<div>Loading</div>}>
-            <EditGameweekResults />
-          </Suspense>
+          <EditGameweekResults
+            seasonQueryId="default"
+            gameweekResults={[
+              makeResult('result-update', 4, { decision: 'PENALTIES', winnerSide: 'HOME' }),
+              makeResult('result-delete', 4),
+            ]}
+          />
           <CurrentLocation />
         </TestWrapper>
       </MemoryRouter>
     );
 
+    fireEvent.click(screen.getByRole('button', { name: /edit round/i }));
     expect(await screen.findByTestId('edit-round-defaults')).toHaveAttribute(
       'data-match-count',
       '2'
     );
     expect(screen.getByTestId('edit-round-defaults')).toHaveAttribute('data-original-count', '2');
-    expect(mockUseQuery).toHaveBeenCalledWith(FETCH_RESULTS, {
-      variables: { orgId: 'org-1', orgSeasonId: 'season-1', competitionId: 'competition-1' },
-      skip: false,
-    });
-
     fireEvent.click(screen.getByTestId('save-gameweek'));
 
     await waitFor(() => expect(mockAddResult).toHaveBeenCalledTimes(1));
@@ -218,29 +220,85 @@ describe('EditGameweekResults', () => {
     expect(mockDeleteResult).toHaveBeenCalledWith({
       variables: { orgId: 'org-1', resultId: 'result-delete' },
     });
-    expect(mockUseMutation).toHaveBeenCalledWith(
-      DELETE_RESULT,
-      expect.objectContaining({
-        refetchQueries: [
-          {
-            query: FETCH_RESULTS,
-            variables: {
-              orgId: 'org-1',
-              orgSeasonId: 'season-1',
-              competitionId: 'competition-1',
-            },
-          },
-          {
-            query: FETCH_LEAGUE_TABLES,
-            variables: { orgId: 'org-1', orgSeasonId: 'season-1', compId: 'competition-1' },
-          },
-        ],
-        awaitRefetchQueries: true,
-        onError: expect.any(Function),
+    await waitFor(() => expect(screen.queryByTestId('save-gameweek')).not.toBeInTheDocument());
+    expect(mockQuery).toHaveBeenCalledWith({
+      query: FETCH_RESULTS,
+      variables: { orgId: 'org-1', orgSeasonId: 'default', competitionId: 'competition-1' },
+      fetchPolicy: 'network-only',
+    });
+    expect(mockQuery).toHaveBeenCalledWith({
+      query: FETCH_LEAGUE_TABLES,
+      variables: { orgId: 'org-1', orgSeasonId: 'default', compId: 'competition-1' },
+      fetchPolicy: 'network-only',
+    });
+    expect(mockEvict).toHaveBeenCalledWith({
+      id: 'ROOT_QUERY',
+      fieldName: 'RESULTS',
+      args: { orgId: 'org-1', orgSeasonId: 'season-1', competitionId: 'competition-1' },
+    });
+    expect(screen.getByTestId('current-location')).toHaveTextContent('/results?filter=team-1');
+  });
+
+  it('waits for all changes, refreshes, and reports partial failures', async () => {
+    let finishUpdate: (() => void) | undefined;
+    mockAddResult.mockRejectedValue(new Error('save failed'));
+    mockEditResult.mockReturnValue(
+      new Promise(resolve => {
+        finishUpdate = () => resolve({});
       })
     );
-    await waitFor(() =>
-      expect(screen.getByTestId('current-location')).toHaveTextContent('/results?filter=team-1')
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <MemoryRouter>
+        <TestWrapper>
+          <EditGameweekResults
+            seasonQueryId="season-1"
+            gameweekResults={[makeResult('result-update', 4), makeResult('result-delete', 4)]}
+          />
+        </TestWrapper>
+      </MemoryRouter>
     );
+    fireEvent.click(screen.getByRole('button', { name: /edit round/i }));
+    fireEvent.click(await screen.findByTestId('save-gameweek'));
+    await waitFor(() => expect(mockDeleteResult).toHaveBeenCalled());
+    expect(mockQuery).not.toHaveBeenCalled();
+    finishUpdate?.();
+    await waitFor(() => expect(mockQuery).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByTestId('save-gameweek')).not.toBeInTheDocument());
+    expect(store.getState().alertsReducer.text).toContain('2 changes were saved and 1');
+    consoleError.mockRestore();
+  });
+
+  it('refreshes both original and destination competitions when moving a round', async () => {
+    selection.mockReturnValue({ competitionId: 'competition-2', orgSeasonId: 'season-2' });
+    render(
+      <MemoryRouter>
+        <TestWrapper>
+          <EditGameweekResults
+            seasonQueryId="season-1"
+            gameweekResults={[makeResult('result-update', 4), makeResult('result-delete', 4)]}
+          />
+        </TestWrapper>
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /edit round/i }));
+    fireEvent.click(await screen.findByTestId('save-gameweek'));
+    await waitFor(() => expect(mockQuery).toHaveBeenCalledTimes(4));
+    expect(mockQuery).toHaveBeenCalledWith({
+      query: FETCH_RESULTS,
+      variables: { orgId: 'org-1', orgSeasonId: 'season-1', competitionId: 'competition-1' },
+      fetchPolicy: 'network-only',
+    });
+    expect(mockQuery).toHaveBeenCalledWith({
+      query: FETCH_RESULTS,
+      variables: { orgId: 'org-1', orgSeasonId: 'season-2', competitionId: 'competition-2' },
+      fetchPolicy: 'network-only',
+    });
+    expect(mockAddResult).toHaveBeenCalledWith({
+      variables: expect.objectContaining({
+        orgSeasonId: 'season-2',
+        competitionId: 'competition-2',
+      }),
+    });
   });
 });

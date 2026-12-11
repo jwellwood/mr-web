@@ -25,6 +25,7 @@ interface Props {
   defaultValues: ResultFormData;
   loading: boolean;
   error?: TApolloError;
+  fixedSeasonQueryId?: string;
 }
 
 export default function ResultForm({
@@ -33,6 +34,7 @@ export default function ResultForm({
   orgSeasonOptions,
   loading,
   error,
+  fixedSeasonQueryId,
 }: Props) {
   const { t } = useTranslation('results');
 
@@ -56,13 +58,14 @@ export default function ResultForm({
   const currentGameweek = useWatch({ control, name: 'gameWeek' });
   const {
     loading: inputsLoading,
+    error: inputsError,
     competitionOptions,
     teamOptions,
     roundOptions,
     decisionOptions,
     winnerSideOptions,
     isCup,
-  } = useResultInputs(currentCompetitionId);
+  } = useResultInputs(currentCompetitionId, fixedSeasonQueryId || currentSeasonId);
   // Cup specific
   const isBye = useWatch({ control, name: 'isBye' });
   const currentValues = useWatch({ control });
@@ -95,7 +98,7 @@ export default function ResultForm({
         },
       }}
       loading={loading || inputsLoading}
-      error={error}
+      error={error || inputsError}
     >
       <SectionContainer title={t('FORM.HEADERS.MATCH')} type="form">
         <ControlledDateInput
@@ -118,6 +121,7 @@ export default function ResultForm({
           label={t('FORM.LABELS.SEASON')}
           options={orgSeasonOptions}
           required={requiredFields.orgSeasonId}
+          disabled={!!fixedSeasonQueryId}
         />
         <SectionContainer title={t('FORM.HEADERS.COMPETITION')} type="info">
           <ControlledSelectInput
@@ -126,6 +130,7 @@ export default function ResultForm({
             label={t('FORM.LABELS.COMPETITION')}
             options={competitionOptions || []}
             required={requiredFields.competitionId}
+            disabled={!!fixedSeasonQueryId}
           />
 
           {showGameWeek ? (

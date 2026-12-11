@@ -18,7 +18,7 @@ export default function OrgSeasonPage({ data, loading, error }: Props) {
   const { t } = useTranslation('seasons');
 
   const renderContent = () =>
-    loading ? (
+    loading && !data?.orgSeason ? (
       <Spinner />
     ) : (
       <SectionContainer title={data?.orgSeason?.name || t('LABELS.DETAILS')}>
@@ -28,7 +28,10 @@ export default function OrgSeasonPage({ data, loading, error }: Props) {
 
   return (
     <PageHeader title={t('PAGES.SEASON')}>
-      {error ? <DataError error={error} /> : renderContent()}
+      <>
+        {error && <DataError error={error} />}
+        {(data?.orgSeason || !error) && renderContent()}
+      </>
     </PageHeader>
   );
 }

@@ -5,9 +5,10 @@ import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
 import { BATCH_CONFIRM_RESULTS, FETCH_RESULTS, T_FETCH_RESULTS } from '../../graphql';
 import BatchConfirmResults from '../BatchConfirmResults';
 
-const { mockUseMutation, mockConfirmResults } = vi.hoisted(() => ({
+const { mockUseMutation, mockConfirmResults, mockUseCustomParams } = vi.hoisted(() => ({
   mockUseMutation: vi.fn(),
   mockConfirmResults: vi.fn(),
+  mockUseCustomParams: vi.fn(),
 }));
 
 vi.mock('@apollo/client/react', () => ({
@@ -15,7 +16,7 @@ vi.mock('@apollo/client/react', () => ({
 }));
 
 vi.mock('../../../../hooks', () => ({
-  useCustomParams: () => ({ orgId: 'org-1', orgSeasonId: 'season-1' }),
+  useCustomParams: () => mockUseCustomParams(),
 }));
 
 vi.mock('../../../../components/modals/confirmation-modal/ConfirmationModal', () => ({
@@ -40,6 +41,7 @@ const makeResult = (id: string) =>
 describe('BatchConfirmResults', () => {
   beforeEach(() => {
     mockConfirmResults.mockReset().mockResolvedValue({});
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1', orgSeasonId: 'season-1' });
     mockUseMutation
       .mockReset()
       .mockReturnValue([mockConfirmResults, { loading: false, error: undefined }]);
@@ -70,6 +72,27 @@ describe('BatchConfirmResults', () => {
           },
         ],
         onError: expect.any(Function),
+      })
+    );
+  });
+
+  it('refreshes the default-season results on the organization page', () => {
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1' });
+    render(
+      <TestWrapper>
+        <BatchConfirmResults results={[makeResult('result-1')]} />
+      </TestWrapper>
+    );
+
+    expect(mockUseMutation).toHaveBeenCalledWith(
+      BATCH_CONFIRM_RESULTS,
+      expect.objectContaining({
+        refetchQueries: [
+          {
+            query: FETCH_RESULTS,
+            variables: { orgId: 'org-1', orgSeasonId: 'default', competitionId: 'competition-1' },
+          },
+        ],
       })
     );
   });

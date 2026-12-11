@@ -3,6 +3,8 @@ import { DataError, ModuleHeader } from '../../../components';
 import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { IMAGE_TYPE } from '../../../constants';
 import { useAuth, useCustomParams } from '../../../hooks';
+import OrgAdminUsers from '../../admin/containers/OrgAdmin';
+import OrgSetupCheckList from '../components/OrgSetupCheckList';
 import { FETCH_ORG } from '../graphql';
 import EditOrg from './EditOrg';
 import UpdateOrgBadge from './UpdateOrgBadge';
@@ -16,10 +18,14 @@ export default function Org() {
     return (
       <>
         {isOrgAuth && (
-          <AdminButtonWrapper>
-            <EditOrg />
-            <UpdateOrgBadge />
-          </AdminButtonWrapper>
+          <>
+            <OrgSetupCheckList />
+            <AdminButtonWrapper>
+              <EditOrg />
+              <UpdateOrgBadge />
+              <OrgAdminUsers />
+            </AdminButtonWrapper>
+          </>
         )}
         <ModuleHeader
           loading={loading}

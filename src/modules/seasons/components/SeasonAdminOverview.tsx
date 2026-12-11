@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CustomTypography, DataError, SectionContainer } from '../../../components';
+import { DataError, SectionContainer } from '../../../components';
 import { TextList } from '../../../components/lists';
 import { CustomSkeleton } from '../../../components/loaders';
 import { TApolloError } from '../../../types/apollo';
@@ -30,25 +30,8 @@ export default function SeasonAdminOverview({ season, loading, error }: Props) {
   ];
 
   return (
-    <SectionContainer
-      title={loading ? <CustomSkeleton width="90px" /> : season?.name}
-      subtitle={
-        loading ? (
-          <CustomSkeleton width="70px" />
-        ) : (
-          <CustomTypography bold color={season?.isCurrent ? 'primary' : 'label'}>
-            {t(season?.isCurrent ? 'LIST.CURRENT_SEASON' : 'LIST.PAST_SEASON')}
-          </CustomTypography>
-        )
-      }
-    >
-      {error ? (
-        <DataError error={error} />
-      ) : (
-        <>
-          <TextList data={listItems} />
-        </>
-      )}
+    <SectionContainer>
+      {error ? <DataError error={error} /> : <TextList data={listItems} />}
     </SectionContainer>
   );
 }

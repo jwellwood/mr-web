@@ -1,45 +1,78 @@
-import { useMutation } from '@apollo/client/react';
+import { useApolloClient, useMutation } from '@apollo/client/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
-import { MatchRow } from '../forms/batch-result/BatchResultForm';
+import BatchResultForm from '../forms/batch-result/BatchResultForm';
 import { initialBatchResultState, type BatchResultFormData } from '../forms/batch-result/schema';
-import { ResultFormData } from '../forms/result/schema';
+import type { ResultFormData } from '../forms/result/schema';
 import { ADD_RESULT, FETCH_RESULTS } from '../graphql';
 import { mapFormToAddResult } from '../helpers/mapResultForm';
-import AddRoundPage from '../pages/AddRoundPage';
 
-export default function AddRoundResults() {
+interface Props {
+  seasonId: string;
+  seasonQueryId: string;
+  competitionId: string;
+}
+
+export default function AddGameweekResults(props: Props) {
   const { t } = useTranslation('results');
-  const { orgId, orgSeasonId } = useCustomParams();
-  const { orgSeasonOptions, loading: orgSeasonsLoading } = useOrgSeasonOptions();
-  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
+
+  return (
+    <FormModal
+      title={t('PAGES.ADD_ROUND')}
+      onRequestClose={close => {
+        if (!submitting) close();
+      }}
+    >
+      {close => (
+        <AddGameweekContent
+          {...props}
+          close={close}
+          submitting={submitting}
+          setSubmitting={setSubmitting}
+        />
+      )}
+    </FormModal>
+  );
+}
+
+function AddGameweekContent({
+  seasonId,
+  seasonQueryId,
+  competitionId,
+  close,
+  submitting,
+  setSubmitting,
+}: Props & { close: () => void; submitting: boolean; setSubmitting: (value: boolean) => void }) {
+  const { t } = useTranslation('results');
+  const { orgId } = useCustomParams();
+  const client = useApolloClient();
   const dispatch: AppDispatch = useDispatch();
-
-  const [defaultValues] = useState<BatchResultFormData>({
-    ...initialBatchResultState(orgSeasonId),
-    orgSeasonId: orgSeasonId || initialBatchResultState().orgSeasonId,
+  const {
+    orgSeasonOptions,
+    loading: orgSeasonsLoading,
+    error: orgSeasonsError,
+  } = useOrgSeasonOptions();
+  const [addResult] = useMutation(ADD_RESULT);
+  const [defaultValues, setDefaultValues] = useState<BatchResultFormData>({
+    ...initialBatchResultState(seasonId),
+    competitionId,
   });
-
-  const [addResult, { loading }] = useMutation(ADD_RESULT, {
-    refetchQueries: [
-      { query: FETCH_RESULTS, variables: { orgId, orgSeasonId: orgSeasonId || 'default' } },
-    ],
-    onError: err => dispatch(showAlert({ text: err.message, type: 'error' })),
-  });
+  const [formVersion, setFormVersion] = useState(0);
+  const [saveError, setSaveError] = useState<string>();
 
   const onSubmit = async (formData: BatchResultFormData) => {
-    try {
-      const matchesToCreate = formData.matches.filter(
-        (m: MatchRow) => m.homeTeam && (m.awayTeam || m.isBye)
-      );
-      const promises = matchesToCreate.map((match: MatchRow) => {
-        const single = {
-          date: typeof formData.date === 'string' ? new Date(formData.date) : formData.date,
+    setSubmitting(true);
+    setSaveError(undefined);
+    const outcomes = await Promise.allSettled(
+      formData.matches.map(match => {
+        const single: ResultFormData = {
+          date: formData.date,
           kickoffTime: match.kickoffTime || formData.kickoffTime,
           gameWeek: formData.gameWeek,
           competitionId: formData.competitionId,
@@ -48,36 +81,64 @@ export default function AddRoundResults() {
           awayTeam: match.awayTeam,
           homeGoals: match.homeGoals,
           awayGoals: match.awayGoals,
-          isForfeit: match.isForfeit,
+          isForfeit: match.isForfeit ?? false,
           isBye: match.isBye,
         };
-        const variables = mapFormToAddResult(single as ResultFormData, orgId!, orgSeasonId);
-        return addResult({ variables });
+        return addResult({ variables: mapFormToAddResult(single, orgId!, seasonId) });
+      })
+    );
+    const failed = formData.matches.filter((_, index) => outcomes[index].status === 'rejected');
+    const savedCount = outcomes.length - failed.length;
+    outcomes.forEach(outcome => {
+      if (outcome.status === 'rejected') console.error(outcome.reason);
+    });
+
+    let refreshFailed = false;
+    try {
+      await client.query({
+        query: FETCH_RESULTS,
+        variables: { orgId: orgId!, orgSeasonId: seasonQueryId, competitionId },
+        fetchPolicy: 'network-only',
       });
+    } catch (refreshError) {
+      console.error(refreshError);
+      refreshFailed = true;
+    }
 
-      await Promise.all(promises);
-
+    if (failed.length) {
+      const message = t('ALERTS.ADD_GAMEWEEK.PARTIAL', {
+        saved: savedCount,
+        failed: failed.length,
+      });
+      const text = refreshFailed ? `${message} ${t('ALERTS.REFRESH_ERROR')}` : message;
+      setDefaultValues({ ...formData, matches: failed });
+      setFormVersion(version => version + 1);
+      setSaveError(text);
+      dispatch(showAlert({ text, type: 'error' }));
+    } else {
       dispatch(
         showAlert({
-          text: t('ALERTS.ADD_GAMEWEEK.ADDED', { count: matchesToCreate.length }),
-          type: 'success',
+          text: refreshFailed
+            ? t('ALERTS.SAVED_REFRESH_ERROR')
+            : t('ALERTS.ADD_GAMEWEEK.ADDED', { count: savedCount }),
+          type: refreshFailed ? 'error' : 'success',
         })
       );
-      navigate(-1);
-    } catch (err) {
-      console.error(err);
-      dispatch(showAlert({ text: t('ALERTS.ADD_GAMEWEEK.ERROR'), type: 'error' }));
+      close();
     }
+    setSubmitting(false);
   };
 
-  const isLoading = loading || orgSeasonsLoading;
-
   return (
-    <AddRoundPage
+    <BatchResultForm
+      key={formVersion}
       onSubmit={onSubmit}
       defaultValues={defaultValues}
-      loading={isLoading}
+      loading={submitting || orgSeasonsLoading}
+      error={orgSeasonsError || (saveError ? { message: saveError } : undefined)}
       orgSeasonOptions={orgSeasonOptions}
+      fixedSeasonQueryId={seasonQueryId}
+      allowRetry={formVersion > 0}
     />
   );
 }

@@ -12,14 +12,23 @@ vi.mock('react-i18next', async importOriginal => {
 });
 
 const mockUseAuth = vi.fn();
+const mockUseCustomParams = vi.fn();
 vi.mock('../../../../../hooks', () => ({
-  useCustomParams: () => ({ orgId: 'org-1', orgSeasonId: 'os-1' }),
+  useCustomParams: () => mockUseCustomParams(),
   useAuth: (...args: unknown[]) => mockUseAuth(...args),
 }));
 
 vi.mock('../../../containers/BatchConfirmResults', () => ({
   default: ({ results }: { results: T_FETCH_RESULTS['results'] }) => (
     <div data-testid="batch-confirm">{results.length} results</div>
+  ),
+}));
+
+vi.mock('../../../containers/EditGameweekResults', () => ({
+  default: ({ seasonQueryId }: { seasonQueryId: string }) => (
+    <button data-testid="edit-round" data-season-query-id={seasonQueryId}>
+      Edit round
+    </button>
   ),
 }));
 
@@ -77,6 +86,7 @@ const renderTitle = (props: Partial<React.ComponentProps<typeof AccordionTitle>>
 describe('AccordionTitle', () => {
   beforeEach(() => {
     mockUseAuth.mockReturnValue({ isOrgAuth: false });
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1', orgSeasonId: 'os-1' });
   });
 
   it('renders the round number and game count', () => {
@@ -97,26 +107,28 @@ describe('AccordionTitle', () => {
   });
 
   it('shows the pending icon for a past match with no status', () => {
-    renderTitle({ isAdminView: true, gwResults: [makeResult({ date: PAST, resultStatus: null })] });
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
+    renderTitle({ gwResults: [makeResult({ date: PAST, resultStatus: null })] });
     expect(screen.getByTestId('icon-pending')).toBeInTheDocument();
   });
 
   it('does not show the pending icon for a future match with no status', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
     renderTitle({ gwResults: [makeResult({ date: FUTURE, resultStatus: null })] });
     expect(screen.queryByTestId('icon-pending')).not.toBeInTheDocument();
   });
 
   it('shows the disputed icon in admin view when a result is disputed', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
     renderTitle({
-      isAdminView: true,
       gwResults: [makeResult({ resultStatus: 'DISPUTED' as never })],
     });
     expect(screen.getByTestId('icon-disputed')).toBeInTheDocument();
   });
 
   it('shows the submitted icon in admin view when a result is submitted', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
     renderTitle({
-      isAdminView: true,
       gwResults: [makeResult({ resultStatus: 'SUBMITTED' as never })],
     });
     expect(screen.getByTestId('icon-submitted')).toBeInTheDocument();
@@ -125,7 +137,6 @@ describe('AccordionTitle', () => {
   it('shows BatchConfirmResults when isOrgAuth and there are submitted results', () => {
     mockUseAuth.mockReturnValue({ isOrgAuth: true });
     renderTitle({
-      isAdminView: true,
       gwResults: [makeResult({ resultStatus: 'SUBMITTED' as never })],
     });
     expect(screen.getByTestId('batch-confirm')).toBeInTheDocument();
@@ -134,7 +145,6 @@ describe('AccordionTitle', () => {
   it('shows BatchConfirmResults when isOrgAuth and there are disputed results', () => {
     mockUseAuth.mockReturnValue({ isOrgAuth: true });
     renderTitle({
-      isAdminView: true,
       gwResults: [makeResult({ resultStatus: 'DISPUTED' as never })],
     });
     expect(screen.getByTestId('batch-confirm')).toBeInTheDocument();
@@ -142,7 +152,7 @@ describe('AccordionTitle', () => {
 
   it('shows BatchConfirmResults when isOrgAuth and there are past pending results', () => {
     mockUseAuth.mockReturnValue({ isOrgAuth: true });
-    renderTitle({ isAdminView: true, gwResults: [makeResult({ date: PAST, resultStatus: null })] });
+    renderTitle({ gwResults: [makeResult({ date: PAST, resultStatus: null })] });
     expect(screen.getByTestId('batch-confirm')).toBeInTheDocument();
   });
 
@@ -150,6 +160,17 @@ describe('AccordionTitle', () => {
     mockUseAuth.mockReturnValue({ isOrgAuth: false });
     renderTitle({ gwResults: [makeResult({ resultStatus: 'SUBMITTED' as never })] });
     expect(screen.queryByTestId('batch-confirm')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('icon-submitted')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('uses the default query season when the current season is shown on the organization page', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1' });
+    renderTitle({ gwResults: [makeResult({ orgSeasonId: { _id: 'current-season' } })] });
+
+    expect(screen.getByTestId('edit-round')).toHaveAttribute('data-season-query-id', 'default');
+    expect(screen.getByTestId('batch-confirm')).toBeInTheDocument();
   });
 
   it('does not show BatchConfirmResults when all results are confirmed', () => {

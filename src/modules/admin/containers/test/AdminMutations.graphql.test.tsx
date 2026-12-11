@@ -97,7 +97,7 @@ describe('admin mutation containers', () => {
         </MockedProvider>
       );
 
-      await user.click(screen.getByRole('button', { name: 'Set Admin Access Code' }));
+      await user.click(screen.getByRole('button', { name: /^set admin access code$/i }));
       await user.type(document.getElementById('accessCode') as HTMLInputElement, 'secret-code');
       await user.click(screen.getByRole('button', { name: /submit/i }));
 

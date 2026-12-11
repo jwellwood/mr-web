@@ -1,7 +1,6 @@
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks/useCustomParams';
 import { AppDispatch, showAlert } from '../../../store';
@@ -20,14 +19,7 @@ interface Props {
 export default function EditOrgTrophy({ orgSeasonId, trophy }: Props) {
   const { t } = useTranslation('trophies');
   return (
-    <FormModal
-      title={t('PAGES.EDIT_ORG_TROPHY')}
-      opener={
-        <CustomButton color="tertiary" variant="text">
-          {t('LINKS.EDIT_TROPHY')}
-        </CustomButton>
-      }
-    >
+    <FormModal title={t('PAGES.EDIT_ORG_TROPHY')}>
       {close => <EditOrgTrophyContent orgSeasonId={orgSeasonId} trophy={trophy} close={close} />}
     </FormModal>
   );

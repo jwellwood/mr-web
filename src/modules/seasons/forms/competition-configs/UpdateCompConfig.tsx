@@ -20,6 +20,8 @@ import type { UpdateCompConfigFormData } from './schema';
 import UpdateCompConfigForm from './UpdateCompConfigForm';
 
 interface Props {
+  seasonId: string;
+  seasonQueryId?: string;
   competitionName?: string;
   competitionId: string;
   existingConfig?: CompetitionConfig;
@@ -30,6 +32,8 @@ interface Props {
 }
 
 export default function UpdateCompConfig({
+  seasonId,
+  seasonQueryId,
   competitionName,
   competitionId,
   existingConfig,
@@ -38,7 +42,7 @@ export default function UpdateCompConfig({
   seasonTeamIds,
   seasonCompetitionConfigs,
 }: Props) {
-  const { orgId, orgSeasonId } = useCustomParams();
+  const { orgId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
   const { t } = useTranslation('seasons');
 
@@ -70,10 +74,13 @@ export default function UpdateCompConfig({
   const [updateCompConfigs, { loading }] = useMutation(UPDATE_COMPETITION_CONFIGS, {
     refetchQueries: [
       { query: FETCH_ORG_SEASONS, variables: { orgId: orgId! } },
-      { query: FETCH_ORG_SEASON, variables: { orgId: orgId!, seasonId: orgSeasonId! } },
+      { query: FETCH_ORG_SEASON, variables: { orgId: orgId!, seasonId } },
+      ...(seasonQueryId && seasonQueryId !== seasonId
+        ? [{ query: FETCH_ORG_SEASON, variables: { orgId: orgId!, seasonId: seasonQueryId } }]
+        : []),
       {
         query: FETCH_LEAGUE_TABLES,
-        variables: { orgId: orgId!, orgSeasonId: orgSeasonId!, compId: competitionId },
+        variables: { orgId: orgId!, orgSeasonId: seasonId, compId: competitionId },
       },
     ],
   });
@@ -98,7 +105,7 @@ export default function UpdateCompConfig({
 
       const variables = {
         orgId: orgId!,
-        seasonId: orgSeasonId!,
+        seasonId,
         competitionConfigs,
       };
 

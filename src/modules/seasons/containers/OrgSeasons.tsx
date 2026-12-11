@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { generatePath } from 'react-router-dom';
 import {
   CustomButton,
   CustomTypography,
@@ -11,29 +12,20 @@ import {
 import { CustomAccordion } from '../../../components/accordion';
 import { CustomStack } from '../../../components/grids';
 import { Spinner } from '../../../components/loaders';
-import { useCustomParams } from '../../../hooks/useCustomParams';
+import { useAuth, useCustomParams } from '../../../hooks';
+import { ORG_PATHS } from '../../organization/router/paths';
 import OrgTrophies from '../../trophies/containers/OrgTrophies';
-import { FETCH_ORG_SEASONS } from '../graphql';
+import SeasonAdminView from '../components/SeasonAdminView';
+import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS } from '../graphql';
+import AddOrgSeason from './AddOrgSeason';
+import EditOrgSeason from './EditOrgSeason';
 
-interface Props {
-  isAdminView: boolean;
-}
-
-export default function OrgSeasons({ isAdminView }: Props) {
+export default function OrgSeasons() {
   const { t } = useTranslation('seasons');
   const { orgId } = useCustomParams();
+  const { isOrgAuth } = useAuth('', orgId);
   const { data, error, loading } = useQuery(FETCH_ORG_SEASONS, { variables: { orgId: orgId! } });
   const [openedSeasonIds, setOpenedSeasonIds] = useState<Set<string>>(() => new Set());
-
-  const seasonBtn = (seasonId: string, isAdminView: boolean) => (
-    <CustomButton
-      variant="text"
-      color={isAdminView ? 'tertiary' : 'primary'}
-      link={`org_season/${seasonId}`}
-    >
-      {t('LINKS.SEE_MORE')}
-    </CustomButton>
-  );
 
   const renderData = data?.orgSeasons.length ? (
     <SectionContainer>
@@ -51,19 +43,27 @@ export default function OrgSeasons({ isAdminView }: Props) {
               <CustomTypography color="data" bold>
                 {season.name}
               </CustomTypography>
-              {season.isCurrent && isAdminView && (
-                <>
-                  <CustomTypography color="primary">{t('LABELS.CURRENT')}</CustomTypography>
-                  {seasonBtn(season._id, true)}
-                </>
+              {season.isCurrent && isOrgAuth && (
+                <CustomTypography color="primary">{t('LABELS.CURRENT')}</CustomTypography>
               )}
             </CustomStack>
           }
         >
           <>
-            {!season.isCurrent ? seasonBtn(season._id, false) : null}
+            {!season.isCurrent && (
+              <CustomButton
+                variant="text"
+                color="primary"
+                link={generatePath(ORG_PATHS.ORG_SEASON, { orgSeasonId: season._id })}
+              >
+                {t('LINKS.SEE_MORE')}
+              </CustomButton>
+            )}
+            {isOrgAuth && openedSeasonIds.has(season._id) && (
+              <InlineSeasonAdmin orgId={orgId!} seasonId={season._id} />
+            )}
             {openedSeasonIds.has(season._id) && (
-              <OrgTrophies orgSeasonId={season._id} isAdminView={isAdminView} />
+              <OrgTrophies orgSeasonId={season._id} isAdminView={!!isOrgAuth} />
             )}
           </>
         </CustomAccordion>
@@ -74,8 +74,27 @@ export default function OrgSeasons({ isAdminView }: Props) {
   );
 
   const renderContent = () => {
-    return !loading ? renderData : <Spinner />;
+    return loading && !data ? <Spinner /> : renderData;
   };
 
-  return error ? <DataError error={error} /> : renderContent();
+  return (
+    <>
+      {isOrgAuth && <AddOrgSeason />}
+      {error && <DataError error={error} />}
+      {(data || !error) && renderContent()}
+    </>
+  );
+}
+
+function InlineSeasonAdmin({ orgId, seasonId }: { orgId: string; seasonId: string }) {
+  const { data, loading, error } = useQuery(FETCH_ORG_SEASON, {
+    variables: { orgId, seasonId },
+  });
+
+  return (
+    <>
+      <EditOrgSeason seasonId={seasonId} />
+      <SeasonAdminView season={data?.orgSeason} loading={loading} error={error} />
+    </>
+  );
 }

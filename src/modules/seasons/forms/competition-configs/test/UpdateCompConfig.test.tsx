@@ -4,12 +4,18 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearAlert, store } from '../../../../../store';
 import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
+import { FETCH_LEAGUE_TABLES } from '../../../../tables/graphql';
+import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS, UPDATE_COMPETITION_CONFIGS } from '../../../graphql';
 import UpdateCompConfig from '../UpdateCompConfig';
 
-const { mutate, close } = vi.hoisted(() => ({ mutate: vi.fn(), close: vi.fn() }));
+const { mutate, close, mockUseMutation } = vi.hoisted(() => ({
+  mutate: vi.fn(),
+  close: vi.fn(),
+  mockUseMutation: vi.fn(),
+}));
 
 vi.mock('@apollo/client/react', () => ({
-  useMutation: () => [mutate, { loading: false }],
+  useMutation: (...args: unknown[]) => mockUseMutation(...args),
   useQuery: () => ({ data: { org: { competitions: [] } } }),
 }));
 
@@ -37,6 +43,7 @@ function renderForm() {
   return render(
     <TestWrapper>
       <UpdateCompConfig
+        seasonId="selected-season"
         competitionId="competition-1"
         numberOfTeams={0}
         numberOfCompetitions={1}
@@ -50,6 +57,7 @@ function renderForm() {
 describe('UpdateCompConfig', () => {
   beforeEach(() => {
     mutate.mockReset();
+    mockUseMutation.mockReset().mockReturnValue([mutate, { loading: false }]);
     close.mockReset();
     store.dispatch(clearAlert());
   });
@@ -67,8 +75,25 @@ describe('UpdateCompConfig', () => {
     await user.click(screen.getByRole('button', { name: 'Save configuration' }));
     expect(close).not.toHaveBeenCalled();
     expect(mutate).toHaveBeenCalledWith({
-      variables: { orgId: 'org-1', seasonId: 'season-1', competitionConfigs: [] },
+      variables: { orgId: 'org-1', seasonId: 'selected-season', competitionConfigs: [] },
     });
+    expect(mockUseMutation).toHaveBeenCalledWith(
+      UPDATE_COMPETITION_CONFIGS,
+      expect.objectContaining({
+        refetchQueries: [
+          { query: FETCH_ORG_SEASONS, variables: { orgId: 'org-1' } },
+          { query: FETCH_ORG_SEASON, variables: { orgId: 'org-1', seasonId: 'selected-season' } },
+          {
+            query: FETCH_LEAGUE_TABLES,
+            variables: {
+              orgId: 'org-1',
+              orgSeasonId: 'selected-season',
+              compId: 'competition-1',
+            },
+          },
+        ],
+      })
+    );
 
     await act(async () => resolve());
     await waitFor(() => expect(close).toHaveBeenCalledOnce());

@@ -19,7 +19,7 @@
     "SEE_MORE": "Ver Temporada Completa"
   },
   "FORM": {
-    "SUMMARY": "Agrega los equipos y competiciones que formarán parte de esta temporada. Luego puedes configurarlos en Admin > Pestaña de Configuración.",
+    "SUMMARY": "Agrega los equipos y competiciones que formarán parte de esta temporada. Configura cada competición en su pestaña Detalles.",
     "LABELS": {
       "YEAR_STARTED": "Año de Inicio",
       "YEAR_ENDED": "Año de Fin",

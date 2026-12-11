@@ -19,7 +19,12 @@ export default function BatchConfirmResults({ results }: Props) {
   const { t } = useTranslation('results');
   const dispatch: AppDispatch = useDispatch();
   const [confirmResult, { loading }] = useMutation(BATCH_CONFIRM_RESULTS, {
-    refetchQueries: [{ query: FETCH_RESULTS, variables: { orgId, orgSeasonId, competitionId } }],
+    refetchQueries: [
+      {
+        query: FETCH_RESULTS,
+        variables: { orgId, orgSeasonId: orgSeasonId || 'default', competitionId },
+      },
+    ],
     onError: () => dispatch(showAlert({ text: t('ALERTS.CONFIRM_RESULTS.ERROR'), type: 'error' })),
   });
 

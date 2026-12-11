@@ -1,18 +1,22 @@
 import { useQuery } from '@apollo/client/react';
 import { DataError } from '../../../components';
-import { useCustomParams } from '../../../hooks';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
+import { useAuth, useCustomParams } from '../../../hooks';
 import { FETCH_ORG_SEASONS } from '../../seasons/graphql';
 import { CompetitionConfig } from '../../seasons/helpers/mapOrgSeasonForm';
 import ResultsAccordion from '../components/results-list/ResultsAccordion';
 import { FETCH_RESULTS } from '../graphql';
+import AddGameweekResults from './AddGameweekResults';
+import AddResult from './AddResult';
 
 interface Props {
   competitionConfig: CompetitionConfig;
-  isAdminView?: boolean;
+  seasonId?: string;
 }
 
-export default function ResultsWrapper({ competitionConfig, isAdminView }: Props) {
+export default function ResultsWrapper({ competitionConfig, seasonId }: Props) {
   const { orgId, orgSeasonId } = useCustomParams();
+  const { isOrgAuth } = useAuth('', orgId);
   const variables = {
     orgId: orgId!,
     orgSeasonId: orgSeasonId || 'default',
@@ -27,14 +31,30 @@ export default function ResultsWrapper({ competitionConfig, isAdminView }: Props
     orgSeasonId === 'default' ||
     !!seasonsData?.orgSeasons.find(s => s._id === orgSeasonId)?.isCurrent;
 
-  return error ? (
-    <DataError error={error} />
-  ) : (
-    <ResultsAccordion
-      results={data?.results || []}
-      loading={loading}
-      isAdminView={isAdminView}
-      isCurrentSeason={isCurrentSeason}
-    />
+  return (
+    <>
+      {isOrgAuth && seasonId && (
+        <AdminButtonWrapper>
+          <AddResult
+            seasonId={seasonId}
+            competitionId={variables.competitionId}
+            seasonQueryId={variables.orgSeasonId}
+          />
+          <AddGameweekResults
+            seasonId={seasonId}
+            competitionId={variables.competitionId}
+            seasonQueryId={variables.orgSeasonId}
+          />
+        </AdminButtonWrapper>
+      )}
+      {error && <DataError error={error} />}
+      {(data || !error) && (
+        <ResultsAccordion
+          results={data?.results || []}
+          loading={loading}
+          isCurrentSeason={isCurrentSeason}
+        />
+      )}
+    </>
   );
 }

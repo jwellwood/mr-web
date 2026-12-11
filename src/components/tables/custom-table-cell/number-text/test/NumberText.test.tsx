@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import { describe, it, expect } from 'vitest';
 import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
 import NumberText from '../NumberText';

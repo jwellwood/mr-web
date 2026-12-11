@@ -37,6 +37,8 @@ interface Props {
   error?: TApolloError;
   confirmTitle?: string;
   originalCount?: number;
+  fixedSeasonQueryId?: string;
+  allowRetry?: boolean;
 }
 
 export default function BatchResultForm({
@@ -47,6 +49,8 @@ export default function BatchResultForm({
   error,
   confirmTitle,
   originalCount,
+  fixedSeasonQueryId,
+  allowRetry = false,
 }: Props) {
   const { t } = useTranslation('results');
   const {
@@ -67,8 +71,14 @@ export default function BatchResultForm({
   const matchesRaw = useWatch({ control, name: 'matches' });
   const matches = useMemo(() => matchesRaw || [], [matchesRaw]);
   const currentValues = useWatch({ control });
-  const { isCup, teamOptions, competitionOptions, roundOptions } =
-    useResultInputs(currentCompetitionId);
+  const {
+    isCup,
+    teamOptions,
+    competitionOptions,
+    roundOptions,
+    loading: inputsLoading,
+    error: inputsError,
+  } = useResultInputs(currentCompetitionId, fixedSeasonQueryId || currentSeasonId);
 
   const showGameWeek = Boolean(currentCompetitionId);
   const gameWeekLabel = isCup ? t('LABELS.ROUND') : t('FORM.LABELS.GAME_WEEK');
@@ -81,7 +91,7 @@ export default function BatchResultForm({
     <FormContainer
       onSubmit={handleSubmit(onSubmit)}
       submitBtn={{
-        disabled: !isDirty || !isValid,
+        disabled: (!isDirty && !allowRetry) || !isValid,
         confirm: {
           show: true,
           title: confirmTitle || t('MESSAGES.RESULTS_TO_ADD'),
@@ -95,8 +105,8 @@ export default function BatchResultForm({
         },
       }}
       onReset={() => reset(defaultValues)}
-      loading={loading}
-      error={error}
+      loading={loading || inputsLoading}
+      error={error || inputsError}
     >
       <ControlledDateInput
         control={control}
@@ -111,6 +121,7 @@ export default function BatchResultForm({
         label={t('FORM.LABELS.SEASON')}
         options={orgSeasonOptions}
         required={requiredFields.orgSeasonId}
+        disabled={!!fixedSeasonQueryId}
       />
       <ControlledSelectInput
         control={control}
@@ -118,6 +129,7 @@ export default function BatchResultForm({
         label={t('FORM.LABELS.COMPETITION')}
         options={competitionOptions || []}
         required={requiredFields.competitionId}
+        disabled={!!fixedSeasonQueryId}
       />
       {showGameWeek ? (
         <ControlledSelectInput

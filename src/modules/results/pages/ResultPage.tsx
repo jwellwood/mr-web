@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { DataError, NoDataText, PageHeader } from '../../../components';
-import { IListItem } from '../../../components/lists';
 import { Spinner } from '../../../components/loaders';
-import { LINK_TYPE } from '../../../constants';
 import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
 import ResultDetails from '../components/result-view/ResultDetails';
+import EditResult from '../containers/EditResult';
 import { T_FETCH_RESULT } from '../graphql';
 
 interface Props {
@@ -19,16 +18,11 @@ export default function ResultPage({ data, loading, error }: Props) {
   const { orgId } = useCustomParams();
   const { isOrgAuth } = useAuth('', orgId);
 
-  const links: IListItem[] = [
-    {
-      label: t('LINKS.EDIT_RESULT'),
-      type: LINK_TYPE.EDIT,
-      link: 'edit',
-    },
-  ];
-
   const renderData = data?.result ? (
-    <ResultDetails result={data.result} />
+    <>
+      {isOrgAuth && <EditResult result={data.result} />}
+      <ResultDetails result={data.result} />
+    </>
   ) : (
     <NoDataText>{t('NO_DATA.RESULT')}</NoDataText>
   );
@@ -36,7 +30,7 @@ export default function ResultPage({ data, loading, error }: Props) {
   const renderContent = () => (loading ? <Spinner /> : renderData);
 
   return (
-    <PageHeader title={t('PAGES.RESULT')} links={isOrgAuth ? links : undefined}>
+    <PageHeader title={t('PAGES.RESULT')}>
       {error ? <DataError error={error} /> : renderContent()}
     </PageHeader>
   );

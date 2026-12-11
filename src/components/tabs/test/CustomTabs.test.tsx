@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
 import CustomTabs from '../custom-tabs/CustomTabs';
@@ -24,5 +24,31 @@ describe('CustomTabs', () => {
     fireEvent.click(tabTwo);
 
     expect(screen.queryByText('Two')).toBeDefined();
+  });
+
+  it('keeps an ID-selected tab active when tabs reorder, including legacy index links', async () => {
+    const tabs = [
+      { id: 'first', label: 'First', component: <input aria-label="First input" /> },
+      { id: 'second', label: 'Second', component: <input aria-label="Second input" /> },
+    ];
+    const { rerender } = render(
+      <MemoryRouter initialEntries={['/?profile=1']}>
+        <CustomTabs type="profile" tabs={tabs} level="primary" selectionById />
+      </MemoryRouter>
+    );
+
+    const input = screen.getByRole('textbox', { name: 'Second input' });
+    fireEvent.change(input, { target: { value: 'Preserved' } });
+    await waitFor(() =>
+      expect(screen.getByRole('tab', { name: 'Second' })).toHaveAttribute('aria-selected', 'true')
+    );
+    rerender(
+      <MemoryRouter initialEntries={['/?profile=1']}>
+        <CustomTabs type="profile" tabs={[tabs[1], tabs[0]]} level="primary" selectionById />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('tab', { name: 'Second' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('textbox', { name: 'Second input' })).toHaveValue('Preserved');
   });
 });
