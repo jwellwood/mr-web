@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.55.0](https://github.com/jwellwood/mr-web/compare/v0.54.0...v0.55.0) (2026-12-11)
+
+### Features
+
+* update season and result forms ([55b6349](https://github.com/jwellwood/mr-web/commit/55b63496b0c20ddb9d745d07ac229887856647ab))
+
 ## [0.54.0](https://github.com/jwellwood/mr-web/compare/v0.53.0...v0.54.0) (2026-12-02)
 
 ### Features
