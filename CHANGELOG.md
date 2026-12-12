@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.56.0](https://github.com/jwellwood/mr-web/compare/v0.55.0...v0.56.0) (2026-12-12)
+
+### Features
+
+* improve competition view ([8aa50b9](https://github.com/jwellwood/mr-web/commit/8aa50b9d2bad75c77f8bf947595754369e9c4bdf))
+
 ## [0.55.0](https://github.com/jwellwood/mr-web/compare/v0.54.0...v0.55.0) (2026-12-11)
 
 ### Features
