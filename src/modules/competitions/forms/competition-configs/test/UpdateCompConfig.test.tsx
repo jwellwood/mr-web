@@ -4,8 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearAlert, store } from '../../../../../store';
 import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
+import {
+  FETCH_ORG_SEASON,
+  FETCH_ORG_SEASONS,
+  UPDATE_COMPETITION_CONFIGS,
+} from '../../../../seasons/graphql';
 import { FETCH_LEAGUE_TABLES } from '../../../../tables/graphql';
-import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS, UPDATE_COMPETITION_CONFIGS } from '../../../graphql';
 import UpdateCompConfig from '../UpdateCompConfig';
 
 const { mutate, close, mockUseMutation } = vi.hoisted(() => ({

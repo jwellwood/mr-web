@@ -3,8 +3,8 @@
     "RESULT": "Resultado",
     "ADD": "Agregar Resultado",
     "EDIT": "Editar Resultado",
-    "ADD_ROUND": "Agregar Resultados de la Jornada",
-    "EDIT_ROUND": "Editar Resultados de la Jornada"
+    "ADD_ROUND": "Agregar Jornada",
+    "EDIT_ROUND": "Editar Jornada"
   },
   "HEADERS": {
     "STATUS": "Estado"

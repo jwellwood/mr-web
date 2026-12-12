@@ -34,9 +34,8 @@ export default function EditGameweekResults(props: Props) {
       <FormModal
         title={t('PAGES.EDIT_ROUND')}
         opener={
-          <CustomButton variant="text" color="secondary">
+          <CustomButton variant="text" color="secondary" aria-label={t('LINKS.EDIT_GAMEWEEK')}>
             <AppIcon icon={APP_ICONS.EDIT} size="16px" color="warning" />
-            {t('LINKS.EDIT_GAMEWEEK')}
           </CustomButton>
         }
         onRequestClose={close => {

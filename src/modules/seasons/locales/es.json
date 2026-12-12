@@ -43,7 +43,7 @@
   "CONFIG": {
     "FORM": {
       "HELPERS": {
-        "ROUNDS": "Agrega el número de rondas que se jugarán en esta competición. Por ejemplo, si hay 10 equipos y 2 rondas, cada equipo jugará 18 partidos (9 en casa y 9 fuera).",
+        "ROUNDS": "Agrega el número de rondas que se jugarán en esta competición. Por ejemplo, si hay 10 equipos y cada equipo juega en casa y fuera, habrá 18 rondas (9 en casa y 9 fuera).",
         "TEAMS": "Agrega los equipos que formarán parte de esta competición. También puedes establecer los puntos iniciales para cada equipo.",
         "SPLIT": "Selecciona esto si tu tabla se divide. Verás una línea en la tabla después de la posición que selecciones",
         "PRIORITY": "La prioridad determina el orden en que se mostrarán las competiciones en la temporada"
@@ -58,7 +58,7 @@
     "SPLIT": "Posiciones de Tabla Dividida",
     "SPLIT_FORM": "Mostrar división después de la posición",
     "PRIORITY": "Prioridad",
-    "EDIT": "Editar",
+    "EDIT": "Editar Configuración",
     "SUBMIT": "Actualizar Configuración",
     "TIEBREAKER": "Desempate",
     "HEAD_TO_HEAD": "Enfrentamientos Directos",

@@ -5,12 +5,15 @@ import { useDispatch } from 'react-redux';
 import { ISelectOptions } from '../../../../components';
 import { useCustomParams } from '../../../../hooks';
 import { AppDispatch, showAlert } from '../../../../store';
-import { FETCH_COMPETITIONS } from '../../../competitions/graphql';
+import { TTiebreaker } from '../../../seasons/constants';
+import {
+  FETCH_ORG_SEASON,
+  FETCH_ORG_SEASONS,
+  UPDATE_COMPETITION_CONFIGS,
+} from '../../../seasons/graphql';
+import type { CompetitionConfig } from '../../../seasons/helpers/mapOrgSeasonForm';
 import { FETCH_LEAGUE_TABLES } from '../../../tables/graphql';
-import { TTiebreaker } from '../../constants';
-import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS } from '../../graphql';
-import { UPDATE_COMPETITION_CONFIGS } from '../../graphql';
-import type { CompetitionConfig } from '../../helpers/mapOrgSeasonForm';
+import { FETCH_COMPETITIONS } from '../../graphql';
 import {
   mapCompConfigToInput,
   mapCompConfigToForm,

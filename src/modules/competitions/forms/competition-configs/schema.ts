@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { getRequiredFields } from '../../../../utils';
-import { TTiebreaker } from '../../constants';
+import { TTiebreaker } from '../../../seasons/constants';
 
 const CompConfigTeamSchema = z.object({
   teamId: z.string().min(1),

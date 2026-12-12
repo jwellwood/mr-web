@@ -1,14 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { CustomButton, ISelectOptions, SectionContainer } from '../../../../components';
+import {
+  CustomButton,
+  CustomTypography,
+  ISelectOptions,
+  SectionContainer,
+} from '../../../../components';
 import { FormContainer } from '../../../../components/forms';
 import { CustomGridContainer, CustomGridItem } from '../../../../components/grids';
 import { AppIcon } from '../../../../components/icons';
 import { ControlledSelectInput, ControlledMultiSelectInput } from '../../../../components/inputs';
 import { FormModal } from '../../../../components/modals';
 import { getNumberOptions } from '../../../../utils';
-import { isCupCompetitionType } from '../../constants';
+import { isCupCompetitionType } from '../../../seasons/constants';
 import {
   requiredFields,
   UpdateCompConfigSchema,
@@ -29,7 +34,6 @@ interface Props {
 }
 
 export default function UpdateCompConfigForm({
-  competitionName,
   onSubmit,
   defaultValues,
   numberOfTeams,
@@ -57,7 +61,7 @@ export default function UpdateCompConfigForm({
   const selectedTeamIds = (useWatch({ control, name: 'teams' }) ?? []).map(t => t.teamId);
 
   return (
-    <FormModal title={`${t('CONFIG.EDIT')} ${competitionName}`}>
+    <FormModal title={t('CONFIG.EDIT')}>
       {close => (
         <FormContainer
           onSubmit={handleSubmit(data => onSubmit(data, close))}
@@ -121,7 +125,11 @@ export default function UpdateCompConfigForm({
           ) : null}
 
           <SectionContainer
-            title={`${t('CONFIG.TEAMS')} / ${t('CONFIG.STARTING_POINTS')}`}
+            title={
+              <CustomTypography bold color="info">
+                {`${t('CONFIG.TEAMS')} / ${t('CONFIG.STARTING_POINTS')}`}
+              </CustomTypography>
+            }
             subtitle={t('CONFIG.FORM.HELPERS.TEAMS')}
             type="info"
           >

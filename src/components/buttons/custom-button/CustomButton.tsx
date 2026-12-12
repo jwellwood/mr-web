@@ -11,6 +11,7 @@ interface Props {
   link?: string;
   fullWidth?: boolean;
   disabled?: boolean;
+  'aria-label'?: string;
 }
 
 export default function CustomButton({
@@ -21,6 +22,7 @@ export default function CustomButton({
   link,
   fullWidth,
   disabled,
+  'aria-label': ariaLabel,
 }: Props) {
   const componentProps: Record<string, string | React.ElementType> = {
     component: link ? (Link as React.ElementType) : ('button' as React.ElementType),
@@ -33,6 +35,7 @@ export default function CustomButton({
       color={color}
       fullWidth={fullWidth}
       disabled={disabled}
+      aria-label={ariaLabel}
       {...componentProps}
     >
       {children}

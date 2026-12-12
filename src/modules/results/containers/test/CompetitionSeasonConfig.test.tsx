@@ -44,7 +44,7 @@ const competitions = [
   },
 ];
 
-function seasonData(priority = 2) {
+function seasonData(priority = 2, firstCompetitionRounds = 2) {
   return {
     __typename: 'OrgSeason',
     _id: 'season-1',
@@ -58,10 +58,10 @@ function seasonData(priority = 2) {
       __typename: 'CompetitionConfig',
       competitionId: { __typename: 'Competition', _id: comp._id, name: comp.name },
       type: 'League',
-      rounds: index === 0 ? 2 : 3,
-      relegationPositions: [],
-      promotionPositions: [],
-      splitIndexes: [],
+      rounds: index === 0 ? firstCompetitionRounds : 3,
+      relegationPositions: index === 0 ? [9, 10] : [],
+      promotionPositions: index === 0 ? [1, 2] : [],
+      splitIndexes: index === 0 ? [4, 8] : [],
       priority: index === 0 ? priority : 1,
       tiebreaker: 'GOAL_DIFFERENCE',
       teams: [
@@ -79,13 +79,14 @@ function renderCompetitions(
   isAdmin: boolean,
   seasonQueryId: string,
   extraMocks: React.ComponentProps<typeof MockedProvider>['mocks'] = [],
-  fullSeasonPage = false
+  fullSeasonPage = false,
+  firstCompetitionRounds = 2
 ) {
   store.dispatch(setAuth({ roles: [AUTH_ROLES.USER], orgIds: isAdmin ? ['org-1'] : [] }));
   const mocks: React.ComponentProps<typeof MockedProvider>['mocks'] = [
     {
       request: { query: FETCH_ORG_SEASON, variables: { orgId: 'org-1', seasonId: seasonQueryId } },
-      result: { data: { orgSeason: seasonData() } },
+      result: { data: { orgSeason: seasonData(2, firstCompetitionRounds) } },
     },
     {
       request: { query: FETCH_COMPETITIONS, variables: { orgId: 'org-1' } },
@@ -134,23 +135,39 @@ describe('competition season configuration', () => {
       renderCompetitions(true, seasonQueryId);
       await user.click(await screen.findByRole('tab', { name: 'League A' }));
       await user.click(screen.getByRole('tab', { name: 'Details' }));
-      expect(await screen.findByText('Configuration')).toBeInTheDocument();
+      expect(await screen.findByText('Rounds')).toBeInTheDocument();
       expect(screen.getByText('2025/26')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /edit league a/i })).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /edit league b/i })).not.toBeInTheDocument();
-      await user.click(screen.getByRole('button', { name: /edit league a/i }));
+      expect(screen.getByRole('button', { name: /edit configuration/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /edit competition/i })).toBeInTheDocument();
+      expect(screen.getByText('Goal Difference')).toBeInTheDocument();
+      expect(screen.getByText('4, 8')).toBeInTheDocument();
+      expect(screen.getByText('1, 2')).toBeInTheDocument();
+      expect(screen.getByText('9, 10')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: /edit configuration/i }));
       expect(await screen.findByRole('combobox', { name: /rounds/i })).toHaveTextContent('2');
+      expect(screen.getByRole('combobox', { name: /^team$/i })).toHaveTextContent('Team One');
     }
   );
 
-  it('does not expose configuration or its editor to non-admins', async () => {
+  it('shows configuration to non-admins without exposing the editor', async () => {
     const user = userEvent.setup();
     renderCompetitions(false, 'default');
     await user.click(await screen.findByRole('tab', { name: 'League A' }));
     await user.click(screen.getByRole('tab', { name: 'Details' }));
     expect(await screen.findByText('Players / Team')).toBeInTheDocument();
-    expect(screen.queryByText('Configuration')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /edit league a/i })).not.toBeInTheDocument();
+    expect(screen.getByText('2025/26')).toBeInTheDocument();
+    expect(screen.getByText('Rounds')).toBeInTheDocument();
+    expect(screen.getByText('Goal Difference')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /edit configuration/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /edit competition/i })).not.toBeInTheDocument();
+  });
+
+  it('shows a warning icon when rounds are not set', async () => {
+    const user = userEvent.setup();
+    renderCompetitions(false, 'default', [], false, 0);
+    await user.click(await screen.findByRole('tab', { name: 'League A' }));
+    await user.click(screen.getByRole('tab', { name: 'Details' }));
+    expect(await screen.findByTestId('missing-rounds-warning')).toBeInTheDocument();
   });
 
   it('switches the configuration when changing competitions', async () => {
@@ -158,11 +175,13 @@ describe('competition season configuration', () => {
     renderCompetitions(true, 'season-1');
     await user.click(await screen.findByRole('tab', { name: 'League A' }));
     await user.click(screen.getByRole('tab', { name: 'Details' }));
-    expect(await screen.findByRole('button', { name: /edit league a/i })).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: /edit configuration/i }));
+    expect(await screen.findByRole('combobox', { name: /rounds/i })).toHaveTextContent('2');
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await user.click(screen.getByRole('tab', { name: 'League B' }));
-    await user.click(await screen.findByRole('button', { name: /edit league b/i }));
+    await user.click(await screen.findByRole('button', { name: /edit configuration/i }));
     expect(await screen.findByRole('combobox', { name: /rounds/i })).toHaveTextContent('3');
-    expect(screen.queryByRole('button', { name: /edit league a/i })).not.toBeInTheDocument();
   });
 
   it('saves the actual season ID, refreshes the default query, and keeps the selected competition after priority changes', async () => {
@@ -199,7 +218,7 @@ describe('competition season configuration', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'League A' }));
     await user.click(screen.getByRole('tab', { name: 'Details' }));
-    await user.click(await screen.findByRole('button', { name: /edit league a/i }));
+    await user.click(await screen.findByRole('button', { name: /edit configuration/i }));
     const dialog = await screen.findByRole('dialog');
     await user.click(within(dialog).getByRole('combobox', { name: /priority/i }));
     await user.click(screen.getByRole('option', { name: '1' }));
@@ -219,8 +238,7 @@ describe('competition season configuration', () => {
     await waitFor(() =>
       expect(screen.getByRole('tab', { name: 'League A' })).toHaveAttribute('aria-selected', 'true')
     );
-    expect(await screen.findByRole('button', { name: /edit league a/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /edit league b/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /edit configuration/i })).toBeInTheDocument();
   });
 
   it('keeps the historical competition page visible while its season refreshes after saving', async () => {
@@ -258,7 +276,7 @@ describe('competition season configuration', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'League A' }));
     await user.click(screen.getByRole('tab', { name: 'Details' }));
-    await user.click(await screen.findByRole('button', { name: /edit league a/i }));
+    await user.click(await screen.findByRole('button', { name: /edit configuration/i }));
     const dialog = await screen.findByRole('dialog');
     await user.click(within(dialog).getByRole('combobox', { name: /priority/i }));
     await user.click(screen.getByRole('option', { name: '1' }));
@@ -271,6 +289,6 @@ describe('competition season configuration', () => {
       'true'
     );
     await waitFor(() => expect(refreshedSeason).toHaveBeenCalledOnce());
-    expect(await screen.findByRole('button', { name: /edit league a/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /edit configuration/i })).toBeInTheDocument();
   });
 });

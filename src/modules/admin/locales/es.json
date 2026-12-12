@@ -5,8 +5,8 @@
   "HEADERS": {
     "REQUEST_TEAM_ADMIN_ACCESS": "Unirse al equipo",
     "REQUEST_ORG_ADMIN_ACCESS": "Unirse a la liga",
-    "ADMIN_CODE": "Código de administrador",
-    "ADMIN_USERS": "Usuarios administradores"
+    "ADMIN_CODE": "Código de admin",
+    "ADMIN_USERS": "Usuarios admin"
   },
   "ALERTS": {
     "REQUEST_ADMIN": {

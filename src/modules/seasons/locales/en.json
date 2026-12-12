@@ -43,7 +43,7 @@
   "CONFIG": {
     "FORM": {
       "HELPERS": {
-        "ROUNDS": "Add the number of rounds that will be played in this competition. For example, if there are 10 teams and 2 rounds, each team will play 18 matches (9 home and 9 away).",
+        "ROUNDS": "Add the number of rounds that will be played in this competition. For example, if there are 10 teams and each team play home and away, there will be 18 rounds (9 home and 9 away).",
         "TEAMS": "Add the teams that will be part of this competition. You can also set starting points for each team.",
         "SPLIT": "Select this if your table splits. You will see a line in the table after the position you select",
         "PRIORITY": "The priority determines the order that the competitions will be displayed in the season"
@@ -58,7 +58,7 @@
     "SPLIT": "Split Table Positions",
     "SPLIT_FORM": "Show split after position",
     "PRIORITY": "Priority",
-    "EDIT": "Edit",
+    "EDIT": "Edit Configuration",
     "SUBMIT": "Update Config",
     "TIEBREAKER": "Tiebreaker",
     "HEAD_TO_HEAD": "Head-to-Head",

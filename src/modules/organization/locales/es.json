@@ -3,7 +3,7 @@
     "ORG": "Organización",
     "ADMIN": "Admin",
     "ADD": "Agregar organización",
-    "EDIT": "Editar organización",
+    "EDIT": "Editar",
     "EDIT_BADGE": "Editar escudo",
     "DELETE": "Eliminar organización"
   },
@@ -27,8 +27,8 @@
     "ADD_TEAM": "Agregar equipo",
     "ADD_COMPETITION": "Agregar competición",
     "ADD_SEASON": "Agregar temporada",
-    "EDIT_ORGANIZATION": "Editar organización",
-    "EDIT_ORG_BADGE": "Editar distintivo de la organización"
+    "EDIT_ORGANIZATION": "Editar",
+    "EDIT_ORG_BADGE": "Editar escudo"
   },
   "CHECKLIST": {
     "TITLE": "Lista de verificación de configuración",
