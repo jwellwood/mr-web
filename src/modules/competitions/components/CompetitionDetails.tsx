@@ -67,13 +67,13 @@ export default function CompetitionDetails({ competition, competitionId, season 
     if (config.promotionPositions?.length) {
       data.push({
         label: t('seasons:CONFIG.PROMOTION'),
-        value: config.promotionPositions.join(', '),
+        value: [...config.promotionPositions].sort((a, b) => a - b).join(', '),
       });
     }
     if (config.relegationPositions?.length) {
       data.push({
         label: t('seasons:CONFIG.RELEGATION'),
-        value: config.relegationPositions.join(', '),
+        value: [...config.relegationPositions].sort((a, b) => a - b).join(', '),
       });
     }
   }

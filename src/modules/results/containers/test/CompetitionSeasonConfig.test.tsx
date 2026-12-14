@@ -59,8 +59,8 @@ function seasonData(priority = 2, firstCompetitionRounds = 2) {
       competitionId: { __typename: 'Competition', _id: comp._id, name: comp.name },
       type: 'League',
       rounds: index === 0 ? firstCompetitionRounds : 3,
-      relegationPositions: index === 0 ? [9, 10] : [],
-      promotionPositions: index === 0 ? [1, 2] : [],
+      relegationPositions: index === 0 ? [12, 9, 10] : [],
+      promotionPositions: index === 0 ? [2, 10, 1] : [],
       splitIndexes: index === 0 ? [4, 8] : [],
       priority: index === 0 ? priority : 1,
       tiebreaker: 'GOAL_DIFFERENCE',
@@ -141,8 +141,8 @@ describe('competition season configuration', () => {
       expect(screen.getByRole('button', { name: /edit competition/i })).toBeInTheDocument();
       expect(screen.getByText('Goal Difference')).toBeInTheDocument();
       expect(screen.getByText('4, 8')).toBeInTheDocument();
-      expect(screen.getByText('1, 2')).toBeInTheDocument();
-      expect(screen.getByText('9, 10')).toBeInTheDocument();
+      expect(screen.getByText('1, 2, 10')).toBeInTheDocument();
+      expect(screen.getByText('9, 10, 12')).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /edit configuration/i }));
       expect(await screen.findByRole('combobox', { name: /rounds/i })).toHaveTextContent('2');
       expect(screen.getByRole('combobox', { name: /^team$/i })).toHaveTextContent('Team One');

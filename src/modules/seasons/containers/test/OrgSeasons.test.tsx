@@ -130,7 +130,7 @@ describe('OrgSeasons', () => {
 
       await user.click(screen.getByRole('button', { name: /2024\/25/ }));
       expect(await screen.findByText('Cup past')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Full Season View' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: 'Go to Season' })).toHaveAttribute(
         'href',
         '/org/org-1/org_season/past'
       );
@@ -166,7 +166,7 @@ describe('OrgSeasons', () => {
     expect(await screen.findByText('Cup past')).toBeInTheDocument();
     expect(screen.queryByText(/League past/)).not.toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /edit season/i })).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'Full Season View' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Go to Season' })).toHaveAttribute(
       'href',
       '/org/org-1/org_season/past'
     );

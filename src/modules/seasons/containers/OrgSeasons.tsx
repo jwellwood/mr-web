@@ -52,7 +52,7 @@ export default function OrgSeasons() {
           <>
             {!season.isCurrent && (
               <CustomButton
-                variant="text"
+                variant="contained"
                 color="primary"
                 link={generatePath(ORG_PATHS.ORG_SEASON, { orgSeasonId: season._id })}
               >

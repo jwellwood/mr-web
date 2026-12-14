@@ -1,6 +1,8 @@
 import { Alert } from '@mui/material';
 import React from 'react';
 import { theme } from '../../../theme';
+import { CustomStack } from '../../grids';
+import { AppIcon } from '../../icons';
 import CustomTypography from '../custom-typography/CustomTypography';
 
 interface Props {
@@ -11,8 +13,8 @@ interface Props {
 export default function NoDataText({ children, link }: Props) {
   return (
     <Alert
-      severity="info"
-      variant="outlined"
+      // severity="warning"
+      // variant="outlined"
       icon={false}
       sx={{
         background: theme.palette.dark.main,
@@ -21,9 +23,12 @@ export default function NoDataText({ children, link }: Props) {
         justifyContent: 'center',
       }}
     >
-      <CustomTypography color="data" bold link={link} align="center">
-        {children}
-      </CustomTypography>
+      <CustomStack>
+        <CustomTypography color="label" bold link={link} align="center">
+          {children}
+        </CustomTypography>
+        <AppIcon icon="loading" color="secondary" size="50px" />
+      </CustomStack>
     </Alert>
   );
 }

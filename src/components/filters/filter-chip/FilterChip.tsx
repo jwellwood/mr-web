@@ -12,7 +12,7 @@ export default function FilterChip({ label, applied }: Props) {
       color={applied ? 'primary' : 'default'}
       variant={applied ? 'filled' : 'outlined'}
       label={
-        <CustomTypography color={applied ? 'secondary' : 'white'} bold size="xs">
+        <CustomTypography color={applied ? 'secondary' : 'label'} bold size="xs">
           {label}
         </CustomTypography>
       }

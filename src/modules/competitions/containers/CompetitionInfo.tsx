@@ -1,5 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { DataError } from '../../../components';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { Spinner } from '../../../components/loaders';
 import { useAuth, useCustomParams } from '../../../hooks';
 import { T_FETCH_ORG_SEASON } from '../../seasons/graphql';
@@ -28,7 +29,7 @@ export default function CompetitionInfo({ competitionId, seasonId, season }: Pro
     <>
       {error && <DataError error={error} />}
       {isOrgAuth && data?.competition && (
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <AdminButtonWrapper>
           <EditCompetition competitionId={competitionId} seasonId={seasonId} />
           {season && config && (
             <UpdateCompConfig
@@ -43,7 +44,7 @@ export default function CompetitionInfo({ competitionId, seasonId, season }: Pro
               seasonCompetitionConfigs={season.competitionConfigs || []}
             />
           )}
-        </div>
+        </AdminButtonWrapper>
       )}
       {(data?.competition || !error) && (
         <CompetitionDetails

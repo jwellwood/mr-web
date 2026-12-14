@@ -2,9 +2,9 @@
   "PAGES": {
     "TROPHY": "Trofeo",
     "ADD_TROPHY": "Agregar Trofeo",
-    "ADD_ORG_TROPHY": "Agregar trofeo de la organización",
+    "ADD_ORG_TROPHY": "Agregar trofeo",
     "EDIT_TROPHY": "Editar Trofeo",
-    "EDIT_ORG_TROPHY": "Editar trofeo de la organización"
+    "EDIT_ORG_TROPHY": "Editar trofeo"
   },
   "LINKS": {
     "EDIT_TROPHY": "Editar Trofeo",

@@ -16,7 +16,7 @@
     "ADD_GAMEWEEK": "Agregar Jornada",
     "EDIT_SEASON": "Editar Temporada",
     "SEASON_ADMIN": "Admin",
-    "SEE_MORE": "Ver Temporada Completa"
+    "SEE_MORE": "Ir a Temporada"
   },
   "FORM": {
     "SUMMARY": "Agrega los equipos y competiciones que formarán parte de esta temporada. Configura cada competición en su pestaña Detalles.",
