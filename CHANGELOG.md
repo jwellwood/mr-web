@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.57.0](https://github.com/jwellwood/mr-web/compare/v0.56.0...v0.57.0) (2026-12-14)
+
+### Features
+
+* style and wording improvements ([59b983d](https://github.com/jwellwood/mr-web/commit/59b983df39c9057bd8f52667a12c383bcde25df8))
+
 ## [0.56.0](https://github.com/jwellwood/mr-web/compare/v0.55.0...v0.56.0) (2026-12-12)
 
 ### Features
