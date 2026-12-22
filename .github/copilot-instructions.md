@@ -60,3 +60,4 @@ Each module may contain:
 - Do not introduce new dependencies without asking.
 - Do not modify generated files manually.
 - Follow existing naming and file-placement conventions.
+- Files in containers should be responsible for data queries and mutations, and should contain only minimal presentation logic (ideally passing all props to one component which then renders accordingly), delegating UI rendering to module-specific components.

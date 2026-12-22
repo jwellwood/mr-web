@@ -111,7 +111,7 @@ describe('AdminTeam GraphQL integration', () => {
       </MockedProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.TEAM_ADMIN' }));
+    await user.click(screen.getByRole('button', { name: 'HEADERS.ADMIN_USERS' }));
     expect(await screen.findByText('DataError:boom')).toBeInTheDocument();
   });
 });

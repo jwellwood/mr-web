@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { DataError, SectionContainer } from '../../../components';
 import { CustomStack } from '../../../components/grids';
+import { useAuth, useCustomParams } from '../../../hooks';
 import { generateOrdinal, getPercentage } from '../../../utils/numbers';
 import { mapMatchesStatsToMatchesTable } from '../../matches/components/matches-stats/mappers';
+import EditSeason from '../containers/EditSeason';
 import { useSeasonStats } from '../hooks/useSeasonStats';
 import StatBox from './StatBox';
 
@@ -15,6 +17,8 @@ interface Props {
 
 export default function SeasonSummary({ seasonId, position, totalFinalPositions, loading }: Props) {
   const { t, i18n } = useTranslation('teamseasons');
+  const { teamId } = useCustomParams();
+  const { isTeamAuth } = useAuth(teamId);
 
   const { data, loading: statsLoading, error } = useSeasonStats(seasonId, 'all');
   const { played, wins, goalsFor, goalsAgainst, difference } = mapMatchesStatsToMatchesTable(
@@ -82,7 +86,10 @@ export default function SeasonSummary({ seasonId, position, totalFinalPositions,
   };
 
   return (
-    <SectionContainer title={t('HEADERS.SUMMARY')}>
+    <SectionContainer
+      title={t('HEADERS.SUMMARY')}
+      secondaryAction={isTeamAuth && seasonId && <EditSeason seasonId={seasonId} />}
+    >
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

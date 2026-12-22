@@ -1,64 +1,70 @@
-import { useMutation, useQuery } from '@apollo/client/react';
+import { useMutation } from '@apollo/client/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import type { ISelectOptions } from '../../../components';
-import { useCustomParams, useSeasons } from '../../../hooks';
+import { FormModal } from '../../../components/modals';
+import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
 import { useMatchPlayersInput } from '../../matches/hooks/useMatchPlayersInput';
+import AwardForm from '../forms/AwardForm';
 import type { AwardFormData } from '../forms/schema';
-import { EDIT_AWARD, FETCH_AWARD, FETCH_AWARDS } from '../graphql';
+import {
+  EDIT_AWARD,
+  FETCH_AWARD,
+  FETCH_AWARDS,
+  FETCH_AWARDS_BY_PLAYER,
+  type T_FETCH_AWARD,
+} from '../graphql';
 import { mapAwardToForm, mapFormToEditAwardVariables } from '../helpers/mapAwardForm';
-import EditAwardPage from '../pages/EditAwardPage';
+import DeleteAward from './DeleteAward';
 
-export default function EditAward() {
+interface Props {
+  award: T_FETCH_AWARD['award'];
+  seasonId: string;
+  onDeleted: () => void;
+}
+
+export default function EditAward({ award, seasonId, onDeleted }: Props) {
   const { t } = useTranslation('awards');
-  const { awardId, teamId, seasonId } = useCustomParams();
-  const navigate = useNavigate();
+
+  return (
+    <FormModal title={t('PAGES.EDIT_AWARD')}>
+      {close => (
+        <EditAwardContent award={award} seasonId={seasonId} onDeleted={onDeleted} close={close} />
+      )}
+    </FormModal>
+  );
+}
+
+function EditAwardContent({ award, seasonId, onDeleted, close }: Props & { close: () => void }) {
+  const { t } = useTranslation('awards');
+  const { teamId, playerId } = useCustomParams();
+  const { _id: awardId } = award;
   const dispatch: AppDispatch = useDispatch();
-  const { loading: loadingSeasons } = useSeasons();
-
-  const { loading, error, data, refetch } = useQuery(FETCH_AWARD, {
-    variables: { awardId: awardId! },
-  });
-
-  const [editAward, { loading: editLoading }] = useMutation(EDIT_AWARD, {
-    refetchQueries: [{ query: FETCH_AWARDS, variables: { seasonId: seasonId! } }],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.EDIT_AWARD.ERROR'), type: 'error' })),
-  });
-
   const {
     players,
     loading: playersLoading,
     error: playersError,
   } = useMatchPlayersInput(teamId, seasonId);
-
-  const playerOptions: ISelectOptions[] = useMemo(
-    () =>
-      players?.map(player => ({
-        label: player.name,
-        value: player._id,
-      })),
+  const playerOptions = useMemo(
+    () => players.map(player => ({ label: player.name, value: player._id })),
     [players]
   );
+  const [editAward, { loading, error }] = useMutation(EDIT_AWARD, {
+    refetchQueries: [
+      { query: FETCH_AWARDS, variables: { seasonId } },
+      { query: FETCH_AWARD, variables: { awardId } },
+      ...(playerId ? [{ query: FETCH_AWARDS_BY_PLAYER, variables: { playerId } }] : []),
+    ],
+  });
 
-  const defaultValues: AwardFormData | null = data?.award ? mapAwardToForm(data.award) : null;
-
-  const onSubmit = async (formData: Partial<AwardFormData>) => {
+  const onSubmit = async (formData: AwardFormData) => {
     try {
-      const variables = mapFormToEditAwardVariables(formData);
-      return editAward({
-        variables: {
-          teamId: teamId!,
-          awardId: awardId!,
-          ...variables,
-        },
-      }).then(() => {
-        refetch();
-        dispatch(showAlert({ text: t('ALERTS.EDIT_AWARD.SUCCESS'), type: 'success' }));
-        navigate(-1);
+      await editAward({
+        variables: { teamId: teamId!, awardId, ...mapFormToEditAwardVariables(formData) },
       });
+      dispatch(showAlert({ text: t('ALERTS.EDIT_AWARD.SUCCESS'), type: 'success' }));
+      close();
     } catch (error) {
       console.error(error);
       dispatch(showAlert({ text: t('ALERTS.EDIT_AWARD.ERROR'), type: 'error' }));
@@ -66,12 +72,22 @@ export default function EditAward() {
   };
 
   return (
-    <EditAwardPage
-      onSubmit={onSubmit}
-      defaultValues={defaultValues}
-      playerOptions={playerOptions}
-      loading={loading || editLoading || loadingSeasons || playersLoading}
-      error={error || playersError}
-    />
+    <>
+      <AwardForm
+        onSubmit={onSubmit}
+        defaultValues={mapAwardToForm(award)}
+        playersOptions={playerOptions}
+        loading={loading || playersLoading}
+        error={playersError || error}
+      />
+      <DeleteAward
+        awardId={awardId}
+        seasonId={seasonId}
+        onDeleted={() => {
+          close();
+          onDeleted();
+        }}
+      />
+    </>
   );
 }

@@ -1,7 +1,4 @@
 {
-  "PAGES": {
-    "TEAM_ADMIN": "Admin Users"
-  },
   "HEADERS": {
     "REQUEST_TEAM_ADMIN_ACCESS": "Join Team",
     "REQUEST_ORG_ADMIN_ACCESS": "Join League",

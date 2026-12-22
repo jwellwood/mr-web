@@ -1,6 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { useCustomParams } from '../../../hooks';
-import PlayerAwardsView from '../components/player-honors/PlayerAwardsView';
+import PlayerAwardsView from '../../players/components/player-honors/PlayerAwardsView';
 import { FETCH_AWARDS_BY_PLAYER } from '../graphql';
 
 export default function PlayerAwards() {

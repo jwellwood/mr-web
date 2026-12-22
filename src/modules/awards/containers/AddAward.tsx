@@ -2,54 +2,57 @@ import { useMutation } from '@apollo/client/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import type { ISelectOptions } from '../../../components';
+import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
 import { useMatchPlayersInput } from '../../matches/hooks/useMatchPlayersInput';
+import AwardForm from '../forms/AwardForm';
 import { initialAwardState, type AwardFormData } from '../forms/schema';
 import { ADD_AWARD, FETCH_AWARDS } from '../graphql';
-import AddAwardPage from '../pages/AddAwardPage';
 
-export default function AddAward() {
+interface Props {
+  seasonId: string;
+}
+
+export default function AddAward({ seasonId }: Props) {
   const { t } = useTranslation('awards');
-  const { teamId, seasonId } = useCustomParams();
-  const navigate = useNavigate();
+
+  return (
+    <FormModal title={t('PAGES.ADD_AWARD')}>
+      {close => <AddAwardContent seasonId={seasonId} close={close} />}
+    </FormModal>
+  );
+}
+
+function AddAwardContent({ seasonId, close }: Props & { close: () => void }) {
+  const { t } = useTranslation('awards');
+  const { teamId } = useCustomParams();
   const dispatch: AppDispatch = useDispatch();
-  const defaultValues: AwardFormData = initialAwardState;
   const {
     players,
     loading: playersLoading,
     error: playersError,
   } = useMatchPlayersInput(teamId, seasonId);
-
-  const playerOptions: ISelectOptions[] = useMemo(
-    () =>
-      players?.map(player => ({
-        label: player.name,
-        value: player._id,
-      })),
+  const playerOptions = useMemo(
+    () => players.map(player => ({ label: player.name, value: player._id })),
     [players]
   );
-
-  const [addAward, { loading }] = useMutation(ADD_AWARD, {
+  const [addAward, { loading, error }] = useMutation(ADD_AWARD, {
     refetchQueries: [{ query: FETCH_AWARDS, variables: { seasonId } }],
-    onError: () => dispatch(showAlert({ text: t('ALERTS.ADD_AWARD.ERROR'), type: 'error' })),
   });
 
   const onSubmit = async (formData: AwardFormData) => {
     try {
-      return addAward({
+      await addAward({
         variables: {
           ...formData,
           teamId: teamId!,
-          seasonId: seasonId!,
+          seasonId,
           awardValue: +(formData.awardValue || 0),
         },
-      }).then(() => {
-        dispatch(showAlert({ text: t('ALERTS.ADD_AWARD.SUCCESS'), type: 'success' }));
-        navigate(-1);
       });
+      dispatch(showAlert({ text: t('ALERTS.ADD_AWARD.SUCCESS'), type: 'success' }));
+      close();
     } catch (error) {
       console.error(error);
       dispatch(showAlert({ text: t('ALERTS.ADD_AWARD.ERROR'), type: 'error' }));
@@ -57,12 +60,12 @@ export default function AddAward() {
   };
 
   return (
-    <AddAwardPage
+    <AwardForm
       onSubmit={onSubmit}
-      defaultValues={defaultValues}
-      playerOptions={playerOptions}
+      defaultValues={initialAwardState}
+      playersOptions={playerOptions}
       loading={loading || playersLoading}
-      error={playersError}
+      error={playersError || error}
     />
   );
 }

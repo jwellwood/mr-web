@@ -69,7 +69,7 @@ describe('Team', () => {
 
       const edit = screen.queryByRole('button', { name: 'PAGES.EDIT_TEAM' });
       const badge = screen.queryByRole('button', { name: 'PAGES.EDIT_TEAM_BADGE' });
-      const admin = screen.queryByRole('button', { name: 'PAGES.TEAM_ADMIN' });
+      const admin = screen.queryByRole('button', { name: 'HEADERS.ADMIN_USERS' });
       if (canEdit) {
         expect(edit).toBeInTheDocument();
         expect(badge).toBeInTheDocument();

@@ -9,10 +9,11 @@ interface Props {
 
 export default function Awards({ season_id }: Props) {
   const { seasonId } = useCustomParams();
+  const selectedSeasonId = season_id || seasonId!;
 
   const { data, loading, error } = useQuery(FETCH_AWARDS, {
-    variables: { seasonId: season_id! || seasonId! },
+    variables: { seasonId: selectedSeasonId },
   });
 
-  return <AwardsView data={data} loading={loading} error={error} seasonId={season_id} />;
+  return <AwardsView data={data} loading={loading} error={error} seasonId={selectedSeasonId} />;
 }

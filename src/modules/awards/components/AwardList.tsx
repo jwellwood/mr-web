@@ -1,48 +1,63 @@
 import { STAT_ICONS, StatIcon } from '../../../components/icons';
-import { LinksList, type IListItem } from '../../../components/lists';
+import { LinksList, TextList, type IListItem } from '../../../components/lists';
 import { CustomTypography } from '../../../components/typography';
+import Award from '../containers/Award';
 import { T_FETCH_AWARDS } from '../graphql';
 
 interface Props {
   awards?: T_FETCH_AWARDS['awards'];
   loading: boolean;
-  seasonId?: string;
+  seasonId: string;
 }
 
 export default function AwardList({ awards, loading, seasonId }: Props) {
-  const list: IListItem[] = awards
-    ? awards.map(award => {
-        return {
-          icon: <StatIcon icon={STAT_ICONS.MVP} />,
-          label: (
-            <CustomTypography bold size="xs" color="label">
-              {award.awardName}
+  if (loading && !awards) return <LinksList loading rows={5} />;
+
+  return awards?.map(award => {
+    const item: IListItem = {
+      icon: <StatIcon icon={STAT_ICONS.MVP} />,
+      label: (
+        <CustomTypography bold size="xs" color="label">
+          {award.awardName}
+        </CustomTypography>
+      ),
+      secondary: (
+        <>
+          {award.winners?.map(winner => (
+            <span
+              key={typeof winner === 'object' ? winner._id : winner}
+              style={{ display: 'block' }}
+            >
+              <CustomTypography color="data" bold size="sm">
+                {typeof winner === 'object' ? winner.name : winner}
+              </CustomTypography>
+            </span>
+          ))}
+          {award.comment ? (
+            <CustomTypography size="sm" bold color="label">
+              {award.comment}
             </CustomTypography>
-          ),
-          secondary: (
-            <>
-              {award.winners?.map(winner => (
-                <div key={typeof winner === 'object' ? winner._id : winner}>
-                  <CustomTypography color="data" bold size="sm">
-                    {typeof winner === 'object' ? winner.name : winner}
-                  </CustomTypography>
-                </div>
-              ))}
-              {award.comment ? (
-                <CustomTypography size="sm" bold color="label">
-                  {award.comment}
-                </CustomTypography>
-              ) : null}
-            </>
-          ),
-          value: (
-            <CustomTypography color="data" size="sm" bold>
-              {award.awardValue || ''}
-            </CustomTypography>
-          ),
-          link: seasonId ? `season/${seasonId}/award/${award._id}` : `award/${award._id}`,
-        };
-      })
-    : [];
-  return <LinksList links={list} loading={loading} rows={5} />;
+          ) : null}
+        </>
+      ),
+      value: (
+        <CustomTypography color="data" size="sm" bold>
+          {award.awardValue || ''}
+        </CustomTypography>
+      ),
+    };
+
+    return (
+      <Award
+        key={award._id}
+        awardId={award._id}
+        seasonId={seasonId}
+        buttonElement={
+          <div style={{ width: '100%' }}>
+            <TextList data={[item]} />
+          </div>
+        }
+      />
+    );
+  });
 }

@@ -31,7 +31,9 @@ vi.mock('react-i18next', async importOriginal => {
   };
 });
 
-vi.mock('../../components/SeasonSummary', () => ({ default: () => <div>summary</div> }));
+vi.mock('../../hooks/useSeasonStats', () => ({
+  useSeasonStats: () => ({ data: undefined, loading: false, error: undefined }),
+}));
 vi.mock('../../components/SeasonAwards', () => ({ default: () => <div>awards</div> }));
 
 const season = {
@@ -134,7 +136,7 @@ describe('team season modals', () => {
     const user = userEvent.setup();
     renderSeasons({ adminTeamIds: ['team-2'] });
     await user.click(screen.getByRole('button', { name: /2023\/24/ }));
-    expect(await screen.findByText('summary')).toBeInTheDocument();
+    expect(await screen.findByText('HEADERS.SUMMARY')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'PAGES.EDIT_SEASON' })).not.toBeInTheDocument();
     cleanup();
 

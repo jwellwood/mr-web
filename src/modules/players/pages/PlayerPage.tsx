@@ -4,16 +4,16 @@ import { PageContainer } from '../../../components';
 import { CustomTabs, ITab } from '../../../components/tabs';
 import { TAB_TYPES } from '../../../constants';
 import { useAuth, useCustomParams } from '../../../hooks';
-import EditPlayer from '../containers/EditPlayer';
 
 const Player = lazy(() => import('../containers/Player'));
 const PlayerTrophies = lazy(() => import('../containers/PlayerTrophies'));
 const PlayerStats = lazy(() => import('../containers/PlayerStats'));
 const PlayerOpponentStats = lazy(() => import('../containers/PlayerOpponentStats'));
-const PlayerAwards = lazy(() => import('../containers/PlayerAwards'));
+const PlayerAwards = lazy(() => import('../../awards/containers/PlayerAwards'));
 const PlayerSeasonsSummary = lazy(() => import('../containers/PlayerSeasonsSummary'));
 const PlayerMatchRecords = lazy(() => import('../containers/PlayerMatchRecords'));
 const PlayerGameStreaks = lazy(() => import('../containers/PlayerGameStreaks'));
+const EditPlayer = lazy(() => import('../containers/EditPlayer'));
 
 export default function PlayerTabs() {
   const { t } = useTranslation('players');

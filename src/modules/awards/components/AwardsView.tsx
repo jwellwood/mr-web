@@ -8,7 +8,7 @@ interface Props {
   data?: T_FETCH_AWARDS;
   loading: boolean;
   error?: TApolloError;
-  seasonId?: string;
+  seasonId: string;
 }
 
 export default function AwardsView({ data, loading, error, seasonId }: Props) {

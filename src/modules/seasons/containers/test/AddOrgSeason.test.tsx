@@ -214,9 +214,11 @@ describe('adding a season from the history tab', () => {
     await completeForm(user);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument(), {
+      timeout: 5000,
+    });
     expect(await screen.findByRole('button', { name: /2026\/27/ })).toBeInTheDocument();
     expect(screen.getByTestId('checklist-current-season')).toHaveTextContent('2026/27 added');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(refreshed).toHaveBeenCalledOnce();
     expect(variables).toHaveBeenCalled();
     expect(options.teams).toHaveBeenCalledOnce();

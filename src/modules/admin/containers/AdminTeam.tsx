@@ -18,7 +18,7 @@ export default function AdminTeam({ teamId: selectedTeamId, opener }: Props) {
   const teamId = selectedTeamId ?? routeTeamId;
 
   return (
-    <FormModal title={t('PAGES.TEAM_ADMIN')} opener={opener}>
+    <FormModal title={t('HEADERS.ADMIN_USERS')} opener={opener}>
       {() =>
         teamId ? (
           <AdminTeamContent teamId={teamId} />

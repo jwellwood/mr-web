@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { CustomTypography, DataError, NoDataText, SectionContainer } from '../../../../components';
 import { StatIcon } from '../../../../components/icons';
-import { LinksList, type IListItem } from '../../../../components/lists';
-import { useCustomParams } from '../../../../hooks';
+import { LinksList, TextList, type IListItem } from '../../../../components/lists';
 import { TApolloError } from '../../../../types/apollo';
-import { T_FETCH_AWARDS_BY_PLAYER } from '../../graphql';
+import Award from '../../../awards/containers/Award';
+import { T_FETCH_AWARDS_BY_PLAYER } from '../../../awards/graphql';
 
 interface Props {
   data?: T_FETCH_AWARDS_BY_PLAYER;
@@ -14,10 +14,9 @@ interface Props {
 
 export default function PlayerAwardsView({ data, loading, error }: Props) {
   const { t } = useTranslation('players');
-  const { teamId, orgId } = useCustomParams();
-  const awardsData: IListItem[] =
+  const awardsData =
     data?.awards.map(award => {
-      return {
+      const item: IListItem = {
         icon: <StatIcon icon="mvp" />,
         label: (
           <CustomTypography color="data" bold size="xs">
@@ -29,8 +28,19 @@ export default function PlayerAwardsView({ data, loading, error }: Props) {
             {award.season}
           </CustomTypography>
         ),
-        link: `/org/${orgId}/team/${teamId}/season/${award.season}/award/${award._id}`,
       };
+      return (
+        <Award
+          key={award._id}
+          awardId={award._id}
+          seasonName={award.season}
+          buttonElement={
+            <div style={{ width: '100%' }}>
+              <TextList data={[item]} />
+            </div>
+          }
+        />
+      );
     }) || [];
 
   const renderContent = () =>
@@ -38,7 +48,7 @@ export default function PlayerAwardsView({ data, loading, error }: Props) {
       <NoDataText>{t('NO_DATA.AWARDS')}</NoDataText>
     ) : (
       <SectionContainer type={!loading && !!data?.awards.length ? 'winner' : undefined}>
-        <LinksList links={awardsData} loading={loading} />
+        {loading && !data ? <LinksList loading /> : awardsData}
       </SectionContainer>
     );
 

@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CustomButton } from '../../../components';
+import { CustomButton, CustomTypography, SectionContainer } from '../../../components';
 import { CustomAccordion } from '../../../components/accordion';
-import { useAuth, useCustomParams } from '../../../hooks';
-import EditSeason from '../containers/EditSeason';
 import SeasonAccordionTitle from './SeasonAccordionTitle';
 import SeasonAwards from './SeasonAwards';
 import SeasonSummary from './SeasonSummary';
@@ -25,11 +23,8 @@ export default function SeasonAccordionItem({
   totalFinalPositions,
   loading,
 }: Props) {
-  const { t } = useTranslation('teamseasons');
-  const { teamId } = useCustomParams();
-  const { isTeamAuth } = useAuth(teamId);
   const [hasOpened, setHasOpened] = useState(false);
-
+  const { t } = useTranslation('teamseasons');
   return (
     <CustomAccordion
       isExpanded={false}
@@ -47,19 +42,24 @@ export default function SeasonAccordionItem({
     >
       <>
         {hasOpened && (
-          <>
+          <SectionContainer
+            title={
+              <CustomButton variant="text" link={`season/${seasonId}`}>
+                <CustomTypography bold color="primary">
+                  {t('BUTTONS.SEE_MORE')}
+                </CustomTypography>
+              </CustomButton>
+            }
+          >
             <SeasonSummary
               seasonId={seasonId}
               position={position}
               totalFinalPositions={totalFinalPositions}
               loading={loading}
             />
-            <CustomButton variant="text" link={`season/${seasonId}`}>
-              {t('BUTTONS.SEE_MORE')}
-            </CustomButton>
-            {isTeamAuth && seasonId && <EditSeason seasonId={seasonId} />}
+
             <SeasonAwards seasonId={seasonId} loading={loading} />
-          </>
+          </SectionContainer>
         )}
       </>
     </CustomAccordion>

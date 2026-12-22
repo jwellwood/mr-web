@@ -13,10 +13,6 @@ import {
   type Edit_Player_PhotoMutation,
 } from './__generated__/EDIT_PLAYER_PHOTO.generated';
 import {
-  Fetch_Awards_By_PlayerDocument,
-  type Fetch_Awards_By_PlayerQuery,
-} from './__generated__/FETCH_AWARDS_BY_PLAYER.generated';
-import {
   Fetch_PlayerDocument,
   type Fetch_PlayerQuery,
 } from './__generated__/FETCH_PLAYER.generated';
@@ -66,7 +62,6 @@ export {
   Delete_PlayerDocument as DELETE_PLAYER,
   Edit_Player_PhotoDocument as EDIT_PLAYER_PHOTO,
   Edit_PlayerDocument as EDIT_PLAYER,
-  Fetch_Awards_By_PlayerDocument as FETCH_AWARDS_BY_PLAYER,
   Fetch_Player_Match_RecordsDocument as FETCH_PLAYER_MATCH_RECORDS,
   Fetch_Player_Matches_By_OpponentDocument as FETCH_PLAYER_MATCHES_BY_OPPONENT,
   Fetch_Player_Matches_With_Record_AssistsDocument as FETCH_PLAYER_MATCHES_WITH_RECORD_ASSISTS,
@@ -99,7 +94,6 @@ export type T_FETCH_PLAYER_MATCHES_WITH_RECORD_GOALS =
 export type T_FETCH_PLAYER_MATCHES_WITH_RECORD_COMBINED =
   DeepOmitTypename<Fetch_Player_Matches_With_Record_CombinedQuery>;
 export type T_FETCH_PLAYER_SEASONS_SUMMARY = DeepOmitTypename<Fetch_Player_Seasons_SummaryQuery>;
-export type T_FETCH_AWARDS_BY_PLAYER = DeepOmitTypename<Fetch_Awards_By_PlayerQuery>;
 
 export type T_PLAYER_MATCH_WITH_RECORD =
   | T_FETCH_PLAYER_MATCHES_WITH_RECORD_GOALS
