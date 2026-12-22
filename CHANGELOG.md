@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.58.0](https://github.com/jwellwood/mr-web/compare/v0.57.0...v0.58.0) (2026-12-22)
+
+### Features
+
+* change awards to modals ([87695ad](https://github.com/jwellwood/mr-web/commit/87695adab4da40ec1562c44c00218e3c4e14f522))
+
 ## [0.57.0](https://github.com/jwellwood/mr-web/compare/v0.56.0...v0.57.0) (2026-12-14)
 
 ### Features
