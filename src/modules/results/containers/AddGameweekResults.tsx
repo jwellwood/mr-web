@@ -5,12 +5,13 @@ import { useDispatch } from 'react-redux';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
+import type { ResultFormData } from '../../result/forms/result/schema';
+import { ADD_RESULT } from '../../result/graphql';
+import { mapFormToAddResult } from '../../result/helpers/mapResultForm';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
 import BatchResultForm from '../forms/batch-result/BatchResultForm';
 import { initialBatchResultState, type BatchResultFormData } from '../forms/batch-result/schema';
-import type { ResultFormData } from '../forms/result/schema';
-import { ADD_RESULT, FETCH_RESULTS } from '../graphql';
-import { mapFormToAddResult } from '../helpers/mapResultForm';
+import { FETCH_RESULTS } from '../graphql';
 
 interface Props {
   seasonId: string;

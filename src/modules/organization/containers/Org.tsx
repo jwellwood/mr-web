@@ -11,7 +11,7 @@ import UpdateOrgBadge from './UpdateOrgBadge';
 
 export default function Org() {
   const { orgId } = useCustomParams();
-  const { isOrgAuth } = useAuth('', orgId);
+  const { isOrgAuth, authInitialized } = useAuth('', orgId);
   const { data, error, loading } = useQuery(FETCH_ORG, { variables: { orgId: orgId! } });
 
   const renderContent = () => {
@@ -19,7 +19,7 @@ export default function Org() {
       <>
         {isOrgAuth && (
           <>
-            <OrgSetupCheckList />
+            {authInitialized && !loading && data?.org && <OrgSetupCheckList key={orgId} />}
             <AdminButtonWrapper>
               <EditOrg />
               <UpdateOrgBadge />

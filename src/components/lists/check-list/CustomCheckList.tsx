@@ -5,16 +5,27 @@ import { CustomAccordion } from '../../../components/accordion';
 import { AppIcon } from '../../../components/icons';
 import { IListItem, TextList } from '../../../components/lists';
 import { CustomSkeleton } from '../../../components/loaders';
+import { PresentationModal } from '../../../components/modals';
+import AdminButtonWrapper from '../../buttons/admin-buttons/AdminButtonWrapper';
 
 interface Props {
   title: string;
+  helper?: string;
   steps: (IListItem & { done: boolean })[];
   loading: boolean;
   dismissedKey?: string;
+  presentation?: 'accordion' | 'modal';
 }
 
-export default function CustomCheckList({ title, steps, loading, dismissedKey }: Props) {
+export default function CustomCheckList({
+  title,
+  steps,
+  loading,
+  dismissedKey,
+  presentation = 'accordion',
+}: Props) {
   const { t } = useTranslation('components');
+  const [open, setOpen] = useState(true);
   const [dismissed, setDismissed] = useState(
     () => localStorage.getItem(dismissedKey || '') === 'true'
   );
@@ -27,6 +38,37 @@ export default function CustomCheckList({ title, steps, loading, dismissedKey }:
   const allDone = steps.every(step => step.done);
 
   if (dismissed) return null;
+
+  const content = (
+    <>
+      <TextList
+        data={steps.map(step => ({
+          label: step.label,
+          secondary: step.secondary,
+          value: (
+            <AppIcon
+              icon={step.done ? 'check' : 'info'}
+              color={step.done ? 'success' : 'warning'}
+            />
+          ),
+        }))}
+      />
+      <AdminButtonWrapper>
+        <CustomButton onClick={onDismiss} variant="text" color="primary">
+          {t('DISMISS')}
+        </CustomButton>
+      </AdminButtonWrapper>
+    </>
+  );
+
+  if (presentation === 'modal') {
+    if (loading) return null;
+    return (
+      <PresentationModal title={title} open={open} onClose={() => setOpen(false)}>
+        {content}
+      </PresentationModal>
+    );
+  }
 
   const type = loading ? 'form' : allDone ? 'success' : 'warning';
   return (
@@ -43,25 +85,7 @@ export default function CustomCheckList({ title, steps, loading, dismissedKey }:
         }
         isExpanded={false}
       >
-        <>
-          <TextList
-            data={steps.map(step => ({
-              label: step.label,
-              secondary: step.secondary,
-              value: (
-                <AppIcon
-                  icon={step.done ? 'check' : 'info'}
-                  color={step.done ? 'success' : 'warning'}
-                />
-              ),
-            }))}
-          />
-          {allDone && (
-            <CustomButton onClick={onDismiss} variant="text" color="tertiary">
-              {t('DISMISS')}
-            </CustomButton>
-          )}
-        </>
+        {content}
       </CustomAccordion>
     </SectionContainer>
   );

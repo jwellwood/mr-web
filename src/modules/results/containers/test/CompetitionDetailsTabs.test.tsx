@@ -65,7 +65,6 @@ function orgMock(competitions: (typeof league)[]) {
           __typename: 'Organization',
           _id: 'org-1',
           name: 'Organization',
-          website: null,
           yearFounded: null,
           city: null,
           country: null,

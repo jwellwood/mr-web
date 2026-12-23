@@ -125,6 +125,7 @@
   },
   "BUTTONS": {
     "CONFIRM": "Confirmar Resultado",
+    "CONFIRM_ROUND": "Confirmar Jornada",
     "CONFIRM_RESULTS": "Confirmar",
     "DISPUTE": "Disputar Resultado",
     "SUBMIT_RESULT": "Enviar Resultado",

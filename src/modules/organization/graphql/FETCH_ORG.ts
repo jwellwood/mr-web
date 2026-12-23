@@ -5,7 +5,6 @@ export const FETCH_ORG = gql`
     org: ORGANIZATION(orgId: $orgId) {
       _id
       name
-      website
       yearFounded
       city
       country

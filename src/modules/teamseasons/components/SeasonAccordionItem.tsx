@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CustomButton, CustomTypography, SectionContainer } from '../../../components';
+import { CustomButton, CustomTypography } from '../../../components';
 import { CustomAccordion } from '../../../components/accordion';
 import SeasonAccordionTitle from './SeasonAccordionTitle';
 import SeasonAwards from './SeasonAwards';
@@ -42,15 +42,13 @@ export default function SeasonAccordionItem({
     >
       <>
         {hasOpened && (
-          <SectionContainer
-            title={
-              <CustomButton variant="text" link={`season/${seasonId}`}>
-                <CustomTypography bold color="primary">
-                  {t('BUTTONS.SEE_MORE')}
-                </CustomTypography>
-              </CustomButton>
-            }
-          >
+          <>
+            <CustomButton variant="text" link={`season/${seasonId}`}>
+              <CustomTypography bold color="primary">
+                {t('BUTTONS.SEE_MORE')}
+              </CustomTypography>
+            </CustomButton>
+
             <SeasonSummary
               seasonId={seasonId}
               position={position}
@@ -59,7 +57,7 @@ export default function SeasonAccordionItem({
             />
 
             <SeasonAwards seasonId={seasonId} loading={loading} />
-          </SectionContainer>
+          </>
         )}
       </>
     </CustomAccordion>

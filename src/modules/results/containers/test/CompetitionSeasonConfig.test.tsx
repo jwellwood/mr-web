@@ -84,6 +84,14 @@ function renderCompetitions(
 ) {
   store.dispatch(setAuth({ roles: [AUTH_ROLES.USER], orgIds: isAdmin ? ['org-1'] : [] }));
   const mocks: React.ComponentProps<typeof MockedProvider>['mocks'] = [
+    ...(seasonQueryId === 'default'
+      ? [
+          {
+            request: { query: FETCH_ORG_SEASONS, variables: { orgId: 'org-1' } },
+            result: { data: { orgSeasons: [seasonData(2, firstCompetitionRounds)] } },
+          },
+        ]
+      : []),
     {
       request: { query: FETCH_ORG_SEASON, variables: { orgId: 'org-1', seasonId: seasonQueryId } },
       result: { data: { orgSeason: seasonData(2, firstCompetitionRounds) } },
@@ -128,6 +136,48 @@ afterEach(() => {
 });
 
 describe('competition season configuration', () => {
+  it('lets a new organization add competitions without requesting a missing season', async () => {
+    const fetchSeasons = vi.fn(() => ({ data: { orgSeasons: [] } }));
+    const fetchDefault = vi.fn(() => ({ data: { orgSeason: seasonData() } }));
+    store.dispatch(setAuth({ roles: [AUTH_ROLES.USER], orgIds: ['org-1'] }));
+    render(
+      <TestWrapper>
+        <MockedProvider
+          mocks={[
+            {
+              request: { query: FETCH_ORG_SEASONS, variables: { orgId: 'org-1' } },
+              result: fetchSeasons,
+            },
+            {
+              request: {
+                query: FETCH_ORG_SEASON,
+                variables: { orgId: 'org-1', seasonId: 'default' },
+              },
+              result: fetchDefault,
+            },
+            {
+              request: { query: FETCH_COMPETITIONS, variables: { orgId: 'org-1' } },
+              result: {
+                data: { org: { __typename: 'Organization', _id: 'org-1', competitions: [] } },
+              },
+            },
+          ]}
+        >
+          <MemoryRouter initialEntries={['/org/org-1']}>
+            <Routes>
+              <Route path="/org/:orgId" element={<Competitions />} />
+            </Routes>
+          </MemoryRouter>
+        </MockedProvider>
+      </TestWrapper>
+    );
+
+    await waitFor(() => expect(fetchSeasons).toHaveBeenCalledOnce());
+    expect(await screen.findByRole('button', { name: /add competition/i })).toBeInTheDocument();
+    expect(fetchDefault).not.toHaveBeenCalled();
+    expect(screen.queryByText(/season unavailable/i)).not.toBeInTheDocument();
+  });
+
   it.each(['default', 'season-1'])(
     'shows only the selected competition configuration for season %s',
     async seasonQueryId => {
@@ -197,7 +247,7 @@ describe('competition season configuration', () => {
       },
       {
         request: { query: FETCH_ORG_SEASONS, variables: { orgId: 'org-1' } },
-        result: { data: { orgSeasons: [] } },
+        result: { data: { orgSeasons: [seasonData(1)] } },
       },
       {
         request: { query: FETCH_ORG_SEASON, variables: { orgId: 'org-1', seasonId: 'season-1' } },

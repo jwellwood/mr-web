@@ -1,8 +1,8 @@
 import { CustomTypography } from '../../../../../components';
 import TiebreakerText from '../../../../../components/composed/TiebreakerText';
-import { RESULT_STATUS } from '../../../constants';
+import ResultStatus from '../../../../result/components/ResultStatus';
+import { RESULT_STATUS } from '../../../../result/constants';
 import { T_FETCH_RESULTS } from '../../../graphql';
-import ResultStatus from '../../ResultStatus';
 import ResultScoreBox from '../ResultScoreBox';
 
 export const rows = (results: T_FETCH_RESULTS['results'], orgId: string) => {

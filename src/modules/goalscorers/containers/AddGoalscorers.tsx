@@ -4,8 +4,8 @@ import { useDispatch } from 'react-redux';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
-import { FETCH_RESULT } from '../../results/graphql';
-import type { T_FETCH_RESULT } from '../../results/graphql';
+import { FETCH_RESULT } from '../../result/graphql';
+import type { T_FETCH_RESULT } from '../../result/graphql';
 import AddGoalscorersForm from '../forms/add-goalscorers/AddGoalscorersForm';
 import {
   addGoalscorersInitialFormState,

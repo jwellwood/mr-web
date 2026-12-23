@@ -6,11 +6,12 @@ import { useNavigate } from 'react-router-dom';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
+import { FETCH_RESULTS } from '../../results/graphql';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
 import { FETCH_LEAGUE_TABLES } from '../../tables/graphql';
 import ResultForm from '../forms/result/ResultForm';
 import { ResultFormData } from '../forms/result/schema';
-import { EDIT_RESULT, FETCH_RESULT, FETCH_RESULTS, T_FETCH_RESULT } from '../graphql';
+import { EDIT_RESULT, FETCH_RESULT, T_FETCH_RESULT } from '../graphql';
 import { mapFormToEditResult, mapResultToForm } from '../helpers/mapResultForm';
 import DeleteResult from './DeleteResult';
 

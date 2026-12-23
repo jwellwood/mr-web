@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 import TestWrapper from '../../../utils/test-helpers/TestWrapper';
 import PresentationModal from '../presentation-modal/PresentationModal';
@@ -91,6 +91,30 @@ describe('PresentationModal', () => {
     expect(screen.getByText('Details')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('supports a controlled dialog without a trigger', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <TestWrapper>
+        <PresentationModal open title="Details" onClose={onClose}>
+          Content
+        </PresentationModal>
+      </TestWrapper>
+    );
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /close/i }));
+    expect(onClose).toHaveBeenCalledOnce();
+    rerender(
+      <TestWrapper>
+        <PresentationModal open={false} title="Details" onClose={onClose}>
+          Content
+        </PresentationModal>
+      </TestWrapper>
+    );
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

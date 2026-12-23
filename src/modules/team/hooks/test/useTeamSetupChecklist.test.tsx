@@ -121,15 +121,10 @@ describe('useTeamSetupChecklist', () => {
     const { result } = renderHook(() => useTeamSetupChecklist(), { wrapper });
 
     expect(result.current.loading).toBe(true);
-    await waitFor(() => expect(result.current.steps[2].done).toBe(true));
+    await waitFor(() => expect(result.current.steps[1].done).toBe(true));
 
     expect(result.current.loading).toBe(false);
     expect(result.current.steps).toEqual([
-      {
-        label: 'CHECKLIST.STEPS.SEASON.LABEL',
-        secondary: 'CHECKLIST.STEPS.SEASON.SECONDARY:2',
-        done: true,
-      },
       {
         label: 'CHECKLIST.STEPS.PLAYERS.LABEL',
         secondary: 'CHECKLIST.STEPS.PLAYERS.SECONDARY:1',
@@ -156,11 +151,21 @@ describe('useTeamSetupChecklist', () => {
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.steps.map(step => step.done)).toEqual([false, false, false]);
+    expect(result.current.steps.map(step => step.done)).toEqual([false, false]);
     expect(requests.map(request => request.operationName)).toEqual(
       expect.arrayContaining(['FETCH_SEASONS', 'FETCH_PLAYER_PROFILES'])
     );
     expect(requests).toHaveLength(2);
+  });
+
+  it('exposes checklist query failures instead of treating them as incomplete steps', async () => {
+    const { wrapper } = createWrapper([
+      { request: seasonsRequest, error: new Error('Seasons unavailable') },
+      { request: playersRequest, result: { data: { players: [] } } },
+    ]);
+    const { result } = renderHook(() => useTeamSetupChecklist(), { wrapper });
+
+    await waitFor(() => expect(result.current.error?.message).toBe('Seasons unavailable'));
   });
 
   it('skips all queries when there is no team id', () => {
@@ -168,7 +173,7 @@ describe('useTeamSetupChecklist', () => {
     const { result } = renderHook(() => useTeamSetupChecklist(), { wrapper });
 
     expect(result.current.loading).toBe(false);
-    expect(result.current.steps.map(step => step.done)).toEqual([false, false, false]);
+    expect(result.current.steps.map(step => step.done)).toEqual([false, false]);
     expect(requests).toEqual([]);
   });
 });

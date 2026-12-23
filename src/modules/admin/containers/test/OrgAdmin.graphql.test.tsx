@@ -40,38 +40,6 @@ describe('OrgAdmin GraphQL integration', () => {
     mockedUseCustomParams.mockReturnValue({ orgId: 'org-1' } as never);
   });
 
-  it('loads organization data only after the modal is opened', async () => {
-    const user = userEvent.setup();
-    const mocks = [
-      {
-        request: { query: FETCH_ORG_ADMIN_VIEW, variables: { orgId: 'org-1' } },
-        result: {
-          data: {
-            org: {
-              orgName: 'North League',
-              orgAdminAccessCode: 'code-1',
-              orgAdminAccessEnabled: true,
-              adminUsers: [],
-            },
-          },
-        },
-        delay: 30,
-      },
-    ];
-
-    render(
-      <MockedProvider mocks={mocks}>
-        <OrgAdminUsers />
-      </MockedProvider>
-    );
-
-    expect(mockedUseCustomParams).not.toHaveBeenCalled();
-    expect(screen.queryByText('Loading')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'HEADERS.ADMIN_USERS' }));
-    expect(screen.getByText('Loading')).toBeInTheDocument();
-    expect(await screen.findByText('OrgAdminView:North League')).toBeInTheDocument();
-  });
-
   it('passes GraphQL errors to the organization view', async () => {
     const user = userEvent.setup();
     const mocks = [

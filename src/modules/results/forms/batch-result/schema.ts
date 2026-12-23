@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { getRequiredFields, zodDate } from '../../../../utils';
-import { initialResultState } from '../result/schema';
+import { initialResultState } from '../../../result/forms/result/schema';
 
 export const BatchResultSchema = z.object({
   date: zodDate(),

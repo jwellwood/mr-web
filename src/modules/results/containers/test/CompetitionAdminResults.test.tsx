@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { Suspense } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -119,7 +119,7 @@ describe('shared competition results administration', () => {
       renderCompetitions(['org-1'], seasonId);
 
       expect(await screen.findByRole('button', { name: 'Confirm round' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Edit Round' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^edit round$/i })).toBeInTheDocument();
     }
   );
 
@@ -128,14 +128,17 @@ describe('shared competition results administration', () => {
 
     expect(await screen.findByText(/Round 1/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Confirm round' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Edit Round' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^edit round$/i })).not.toBeInTheDocument();
   });
 
   it('opens the round modal without toggling its accordion', async () => {
     renderCompetitions(['org-1']);
-    const edit = await screen.findByRole('button', { name: 'Edit Round' });
-    const summary = edit.closest('[aria-expanded]');
+    const edit = await screen.findByRole('button', { name: /^edit round$/i });
+    const summary = screen.getByRole('button', { name: /round 1/i });
     expect(summary).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      within(summary).queryByRole('button', { name: /^edit round$/i })
+    ).not.toBeInTheDocument();
     fireEvent.click(edit);
     expect(await screen.findByText('Edit Round Results')).toBeInTheDocument();
     expect(summary).toHaveAttribute('aria-expanded', 'true');

@@ -55,7 +55,6 @@ export type AddOrganizationInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   country?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
-  website?: InputMaybe<Scalars['String']['input']>;
   yearFounded?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -840,7 +839,6 @@ export type Organization = {
   orgAdminAccessCodeUpdatedAt?: Maybe<Scalars['DateTimeISO']['output']>;
   orgAdminAccessEnabled: Scalars['Boolean']['output'];
   updatedAt?: Maybe<Scalars['DateTimeISO']['output']>;
-  website?: Maybe<Scalars['String']['output']>;
   yearFounded?: Maybe<Scalars['String']['output']>;
 };
 
@@ -1861,7 +1859,6 @@ export type UpdateOrganizationInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   country?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
-  website?: InputMaybe<Scalars['String']['input']>;
   yearFounded?: InputMaybe<Scalars['String']['input']>;
 };
 

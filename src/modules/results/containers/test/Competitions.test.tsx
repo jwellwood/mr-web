@@ -82,6 +82,45 @@ afterEach(() => {
 });
 
 describe('competition controls', () => {
+  it.each([{ orgIds: ['org-1'] }, { orgIds: [] }])(
+    'shows an empty state when there are no visible competitions for org IDs $orgIds',
+    async ({ orgIds }) => {
+      mockCompetitionConfig.mockReturnValue({ competitionConfig: [], loading: false });
+      renderCompetitions(orgIds);
+
+      expect(await screen.findByText('No competitions yet')).toBeInTheDocument();
+      if (orgIds.length) {
+        expect(screen.getByRole('button', { name: 'Add competition' })).toBeInTheDocument();
+      } else {
+        expect(screen.queryByRole('button', { name: 'Add competition' })).not.toBeInTheDocument();
+      }
+      expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    }
+  );
+
+  it('does not show the empty state while loading or when the season query fails', () => {
+    mockCompetitionConfig.mockReturnValue({ loading: true });
+    renderCompetitions([]);
+    expect(screen.queryByText('No competitions yet')).not.toBeInTheDocument();
+    cleanup();
+
+    mockCompetitionConfig.mockReturnValue({
+      error: { message: 'Season unavailable' },
+      loading: false,
+    });
+    renderCompetitions([]);
+    expect(screen.getByText('Season unavailable')).toBeInTheDocument();
+    expect(screen.queryByText('No competitions yet')).not.toBeInTheDocument();
+  });
+
+  it('does not show the empty state when the competition query fails', async () => {
+    mockCompetitionConfig.mockReturnValue({ competitionConfig: [], loading: false });
+    renderCompetitions(['org-1'], '/org/org-1', { error: true });
+
+    expect(await screen.findByText('Competition list unavailable')).toBeInTheDocument();
+    expect(screen.queryByText('No competitions yet')).not.toBeInTheDocument();
+  });
+
   it('shows Details last and uses the selected competition and season', async () => {
     const user = userEvent.setup();
     mockCompetitionConfig.mockReturnValue({
@@ -95,6 +134,7 @@ describe('competition controls', () => {
 
     expect(screen.getByRole('button', { name: 'Add competition' })).toBeInTheDocument();
     await screen.findByRole('tab', { name: 'League' });
+    expect(screen.queryByText('No competitions yet')).not.toBeInTheDocument();
     expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual([
       'League',
       'Cup',

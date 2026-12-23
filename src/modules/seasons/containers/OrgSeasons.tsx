@@ -50,18 +50,22 @@ export default function OrgSeasons() {
           }
         >
           <>
-            {!season.isCurrent && (
-              <CustomButton
-                variant="contained"
-                color="primary"
-                link={generatePath(ORG_PATHS.ORG_SEASON, { orgSeasonId: season._id })}
-              >
-                {t('LINKS.SEE_MORE')}
-              </CustomButton>
-            )}
-            {isOrgAuth && openedSeasonIds.has(season._id) && (
-              <InlineSeasonAdmin orgId={orgId!} seasonId={season._id} />
-            )}
+            <>
+              {!season.isCurrent && (
+                <CustomButton
+                  variant="contained"
+                  color="secondary"
+                  link={generatePath(ORG_PATHS.ORG_SEASON, { orgSeasonId: season._id })}
+                >
+                  <CustomTypography color="primary" bold size="xs">
+                    {t('LINKS.SEE_MORE').toUpperCase()}
+                  </CustomTypography>
+                </CustomButton>
+              )}
+              {isOrgAuth && openedSeasonIds.has(season._id) && (
+                <InlineSeasonAdmin orgId={orgId!} seasonId={season._id} />
+              )}
+            </>
             {openedSeasonIds.has(season._id) && (
               <OrgTrophies orgSeasonId={season._id} isAdminView={!!isOrgAuth} />
             )}

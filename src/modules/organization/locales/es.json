@@ -79,7 +79,6 @@
   "FORM": {
     "LABELS": {
       "NAME": "Nombre de la organización",
-      "WEBSITE": "Sitio web",
       "YEAR_FOUNDED": "Año de fundación",
       "CITY": "Ciudad",
       "COUNTRY": "País"

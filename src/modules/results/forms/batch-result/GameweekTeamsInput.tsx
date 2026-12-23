@@ -9,7 +9,7 @@ import {
 import { CustomGridContainer, CustomGridItem } from '../../../../components/grids';
 import { AppIcon } from '../../../../components/icons';
 import { getNumberOptions } from '../../../../utils';
-import { getKickoffTimeOptions } from '../../helpers/getKickoffTimeOptions';
+import { getKickoffTimeOptions } from '../../../result/helpers/getKickoffTimeOptions';
 import { getHomeAwayOptions } from './getHomeAwayOptions';
 
 interface Props<T extends object> {

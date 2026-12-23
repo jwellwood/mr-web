@@ -1,4 +1,4 @@
-import { T_FETCH_RESULT } from '../../modules/results/graphql';
+import { T_FETCH_RESULT } from '../../modules/result/graphql';
 import { CustomTypography } from '../typography';
 
 interface Props {

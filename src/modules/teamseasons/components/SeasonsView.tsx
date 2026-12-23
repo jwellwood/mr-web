@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText } from '../../../components';
+import { DataError, NoDataText, SectionContainer } from '../../../components';
 import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { useAuth, useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
@@ -49,7 +49,7 @@ export default function SeasonsView({ data, loading, error }: Props) {
           <AddSeason />
         </AdminButtonWrapper>
       ) : null}
-      {error ? <DataError error={error} /> : renderContent()}
+      {error ? <DataError error={error} /> : <SectionContainer>{renderContent()}</SectionContainer>}
     </>
   );
 }

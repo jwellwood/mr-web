@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { NoDataText } from '../../../components';
 import { CustomStack } from '../../../components/grids';
 import { IListItem, TextList } from '../../../components/lists';
-import { T_FETCH_RESULT } from '../../results/graphql';
+import { T_FETCH_RESULT } from '../../result/graphql';
 
 interface Props {
   result: T_FETCH_RESULT['result'];

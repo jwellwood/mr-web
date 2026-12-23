@@ -5,10 +5,11 @@ import { useDispatch } from 'react-redux';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
+import { FETCH_RESULTS } from '../../results/graphql';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
 import ResultForm from '../forms/result/ResultForm';
 import { initialResultState, type ResultFormData } from '../forms/result/schema';
-import { ADD_RESULT, FETCH_RESULTS } from '../graphql';
+import { ADD_RESULT } from '../graphql';
 import { mapFormToAddResult } from '../helpers/mapResultForm';
 
 interface Props {

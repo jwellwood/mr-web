@@ -10,8 +10,9 @@ import { clearAlert, resetAuth, setAuth } from '../../../../store';
 import { store } from '../../../../store/store';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
 import { FETCH_COMPETITION, FETCH_COMPETITIONS } from '../../../competitions/graphql';
+import { ADD_RESULT } from '../../../result/graphql';
 import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS } from '../../../seasons/graphql';
-import { ADD_RESULT, FETCH_RESULTS } from '../../graphql';
+import { FETCH_RESULTS } from '../../graphql';
 import Competitions from '../Competitions';
 
 vi.unmock('@apollo/client/react');

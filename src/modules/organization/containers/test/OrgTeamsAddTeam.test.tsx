@@ -22,7 +22,6 @@ const org = {
   name: 'League',
   city: 'London',
   country: 'GB',
-  website: null,
   yearFounded: null,
   competitions: [],
   badge: { __typename: 'UploadedImage', url: null, public_id: null },

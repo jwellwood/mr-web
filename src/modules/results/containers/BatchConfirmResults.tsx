@@ -1,8 +1,7 @@
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton, CustomTypography, SectionContainer } from '../../../components';
-import { APP_ICONS, AppIcon } from '../../../components/icons';
+import { AdminButton, CustomTypography, SectionContainer } from '../../../components';
 import { TextList } from '../../../components/lists';
 import ConfirmationModal from '../../../components/modals/confirmation-modal/ConfirmationModal';
 import { useCustomParams } from '../../../hooks';
@@ -64,11 +63,7 @@ export default function BatchConfirmResults({ results }: Props) {
       loading={loading}
       onConfirm={onConfirm}
       title={t('BUTTONS.CONFIRM_RESULTS')}
-      btn={
-        <CustomButton color="tertiary" variant="text">
-          <AppIcon icon={APP_ICONS.CONFIRMED} size="20px" color="primary" />
-        </CustomButton>
-      }
+      btn={<AdminButton title={t('BUTTONS.CONFIRM_ROUND')} />}
     >
       {t('MESSAGES.CONFIRM_RESULTS', { count: results.length })}
       <>

@@ -176,7 +176,6 @@ describe('adding a season from the history tab', () => {
                 __typename: 'Organization',
                 _id: orgId,
                 name: 'League',
-                website: null,
                 yearFounded: null,
                 city: null,
                 country: null,

@@ -4,9 +4,10 @@ import { useDispatch } from 'react-redux';
 import { DeleteModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { showAlert } from '../../../store';
+import { FETCH_RESULTS } from '../../results/graphql';
 import { FETCH_ORG_SEASONS } from '../../seasons/graphql';
 import { FETCH_LEAGUE_TABLES } from '../../tables/graphql';
-import { DELETE_RESULT, FETCH_RESULTS } from '../graphql';
+import { DELETE_RESULT } from '../graphql';
 
 interface Props {
   resultId: string;

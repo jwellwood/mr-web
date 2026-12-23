@@ -1,5 +1,5 @@
 import { CustomTypography } from '../../../../components';
-import { RESULT_STATUS } from '../../constants';
+import { RESULT_STATUS } from '../../../result/constants';
 
 interface Props {
   resultStatus?: keyof typeof RESULT_STATUS | null;

@@ -14,7 +14,7 @@ import {
   FETCH_COMPETITIONS,
 } from '../../../competitions/graphql';
 import { FETCH_ORG } from '../../../organization/graphql';
-import { FETCH_ORG_SEASON } from '../../../seasons/graphql';
+import { FETCH_ORG_SEASON, FETCH_ORG_SEASONS } from '../../../seasons/graphql';
 import Competitions from '../Competitions';
 
 vi.unmock('@apollo/client/react');
@@ -37,7 +37,6 @@ function orgData(comp: typeof competition) {
     __typename: 'Organization',
     _id: 'org-1',
     name: 'Organization',
-    website: null,
     yearFounded: null,
     city: null,
     country: null,
@@ -92,6 +91,10 @@ it.each([false, true])(
       <TestWrapper>
         <MockedProvider
           mocks={[
+            {
+              request: { query: FETCH_ORG_SEASONS, variables: { orgId: 'org-1' } },
+              result: { data: { orgSeasons: [seasonData(competition)] } },
+            },
             {
               request: { query: FETCH_COMPETITIONS, variables: { orgId: 'org-1' } },
               result: { data: { org: orgData(competition) } },

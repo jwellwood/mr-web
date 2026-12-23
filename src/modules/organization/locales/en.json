@@ -34,19 +34,19 @@
     "TITLE": "Setup checklist",
     "STEPS": {
       "COMPETITION": {
-        "LABEL": "Create a competition",
+        "LABEL": "Add a competition",
         "SECONDARY": "{{value}} added"
       },
       "ACTIVE_TEAMS": {
-        "LABEL": "Create active teams",
+        "LABEL": "Add active teams",
         "SECONDARY": "{{value}} added"
       },
       "CURRENT_SEASON": {
-        "LABEL": "Create a current season and add your teams and competitions",
+        "LABEL": "Add a season with teams and competitions",
         "SECONDARY": "{{value}} added"
       },
       "COMP_CONFIG": {
-        "LABEL": "Configure each competition with teams and rounds",
+        "LABEL": "Configure each competition",
         "SECONDARY": "{{value}}/{{total}} valid configurations added"
       },
       "RESULTS": {
@@ -79,7 +79,6 @@
   "FORM": {
     "LABELS": {
       "NAME": "Organization Name",
-      "WEBSITE": "Website",
       "YEAR_FOUNDED": "Year Founded",
       "CITY": "City",
       "COUNTRY": "Country"

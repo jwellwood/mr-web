@@ -25,7 +25,7 @@ export const getTypeStyles = (theme: Theme, type: string) => {
     },
     info: {
       background: theme.palette.secondary.dark,
-      border: `${theme.palette.info.main} 1px solid`,
+      border: `${theme.palette.info.main} 0.5px solid`,
       titleBackground: theme.palette.secondary.main,
       titleTextColor: 'data',
     },
@@ -49,7 +49,7 @@ export const getTypeStyles = (theme: Theme, type: string) => {
     },
     default: {
       background: theme.palette.secondary.dark,
-      border: `${theme.palette.secondary.light} 0.5px solid`,
+      border: `${theme.palette.secondary.light} 0px solid`,
       titleBackground: theme.palette.secondary.main,
       titleTextColor: 'data',
     },

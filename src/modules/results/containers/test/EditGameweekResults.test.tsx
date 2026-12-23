@@ -5,15 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearAlert } from '../../../../store';
 import { store } from '../../../../store/store';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
+import { ADD_RESULT, DELETE_RESULT, EDIT_RESULT } from '../../../result/graphql';
 import { useOrgSeasonOptions } from '../../../seasons/hooks/useOrgSeasonOptions';
 import { FETCH_LEAGUE_TABLES } from '../../../tables/graphql';
-import {
-  ADD_RESULT,
-  DELETE_RESULT,
-  EDIT_RESULT,
-  FETCH_RESULTS,
-  T_FETCH_RESULTS,
-} from '../../graphql';
+import { FETCH_RESULTS, T_FETCH_RESULTS } from '../../graphql';
 import EditGameweekResults from '../EditGameweekResults';
 
 const {

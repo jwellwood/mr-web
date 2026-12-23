@@ -2,12 +2,12 @@ import { useQuery } from '@apollo/client/react';
 import { DataError } from '../../../components';
 import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { useAuth, useCustomParams } from '../../../hooks';
+import AddResult from '../../result/containers/AddResult';
 import { FETCH_ORG_SEASONS } from '../../seasons/graphql';
 import { CompetitionConfig } from '../../seasons/helpers/mapOrgSeasonForm';
 import ResultsAccordion from '../components/results-list/ResultsAccordion';
 import { FETCH_RESULTS } from '../graphql';
 import AddGameweekResults from './AddGameweekResults';
-import AddResult from './AddResult';
 
 interface Props {
   competitionConfig: CompetitionConfig;

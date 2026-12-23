@@ -8,6 +8,7 @@ import AdminTeam from '../../admin/containers/AdminTeam';
 import Kits from '../components/Kits';
 import Organization from '../components/Organization';
 import Stadium from '../components/Stadium';
+import TeamSetupChecklist from '../components/TeamSetupChecklist';
 import EditTeam from '../containers/EditTeam';
 import EditTeamBadge from '../containers/EditTeamBadge';
 import { T_FETCH_TEAM_QUERY } from '../graphql';
@@ -21,7 +22,7 @@ interface Props {
 export default function TeamView({ data, loading, error }: Props) {
   const { teamName, teamBadge, location, country } = data?.team || {};
   const { teamId } = useCustomParams();
-  const { isTeamAuth } = useAuth(teamId);
+  const { isTeamAuth, authInitialized } = useAuth(teamId);
 
   return (
     <>
@@ -29,6 +30,9 @@ export default function TeamView({ data, loading, error }: Props) {
         <DataError error={error} />
       ) : (
         <>
+          {authInitialized && isTeamAuth && !loading && data?.team && (
+            <TeamSetupChecklist key={teamId} />
+          )}
           {isTeamAuth && (
             <AdminButtonWrapper>
               <EditTeam />

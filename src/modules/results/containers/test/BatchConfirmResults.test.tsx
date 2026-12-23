@@ -20,8 +20,17 @@ vi.mock('../../../../hooks', () => ({
 }));
 
 vi.mock('../../../../components/modals/confirmation-modal/ConfirmationModal', () => ({
-  default: ({ children, onConfirm }: { children: React.ReactNode; onConfirm: () => void }) => (
+  default: ({
+    btn,
+    children,
+    onConfirm,
+  }: {
+    btn: React.ReactNode;
+    children: React.ReactNode;
+    onConfirm: () => void;
+  }) => (
     <div>
+      {btn}
       {children}
       <button data-testid="confirm-batch" onClick={onConfirm} />
     </div>
@@ -55,6 +64,7 @@ describe('BatchConfirmResults', () => {
       </TestWrapper>
     );
 
+    expect(screen.getByRole('button', { name: /^confirm round$/i })).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('confirm-batch'));
 
     await waitFor(() =>

@@ -34,7 +34,6 @@ const orgMock = {
       org: {
         _id: 'org-1',
         name: 'Organization',
-        website: null,
         yearFounded: null,
         city: 'London',
         country: 'GB',

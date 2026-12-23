@@ -5,10 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearAlert } from '../../../../store';
 import { store } from '../../../../store/store';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
+import { FETCH_RESULTS } from '../../../results/graphql';
 import { FETCH_ORG_SEASONS } from '../../../seasons/graphql';
 import { FETCH_LEAGUE_TABLES } from '../../../tables/graphql';
 import { ResultFormData } from '../../forms/result/schema';
-import { EDIT_RESULT, FETCH_RESULT, FETCH_RESULTS, T_FETCH_RESULT } from '../../graphql';
+import { EDIT_RESULT, FETCH_RESULT, T_FETCH_RESULT } from '../../graphql';
 import ResultPage from '../../pages/ResultPage';
 
 const { mutateEdit, mutateDelete, query, evict, auth } = vi.hoisted(() => ({

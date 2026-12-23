@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -119,24 +119,42 @@ describe('OrgSeasons', () => {
 
       await user.click(await screen.findByRole('button', { name: /2025\/26/ }));
       expect(await screen.findByText('Cup current')).toBeInTheDocument();
+      const table = screen.getByRole('table');
+      expect(within(table).getAllByRole('columnheader')).toHaveLength(4);
+      expect(within(table).getAllByRole('columnheader', { name: '' })).toHaveLength(2);
+      expect(within(table).getByRole('columnheader', { name: 'Winner' })).toBeInTheDocument();
+      expect(within(table).getByRole('columnheader', { name: 'Runner up' })).toBeInTheDocument();
+      const trophyRow = within(table).getByRole('row', { name: /Cup current/ });
+      expect(within(trophyRow).getByRole('link', { name: 'Winners' })).toHaveAttribute(
+        'href',
+        '/org/org-1/team/team-1'
+      );
+      expect(within(trophyRow).getByRole('link', { name: 'Runners-up' })).toHaveAttribute(
+        'href',
+        '/org/org-1/team/team-2'
+      );
       expect(trophyResults[1]).not.toHaveBeenCalled();
       expect(screen.queryByRole('link', { name: 'Season Admin' })).not.toBeInTheDocument();
       expect(screen.queryByRole('link', { name: 'Add Result' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /edit season/i })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /add trophy/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /edit trophy/i })).not.toBeInTheDocument();
+      expect(within(trophyRow).queryByRole('button', { name: /^edit$/i })).not.toBeInTheDocument();
       expect(seasonResults[0]).not.toHaveBeenCalled();
       expect(seasonResults[1]).not.toHaveBeenCalled();
 
       await user.click(screen.getByRole('button', { name: /2024\/25/ }));
       expect(await screen.findByText('Cup past')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Go to Season' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: /^go to season$/i })).toHaveAttribute(
         'href',
         '/org/org-1/org_season/past'
       );
       expect(screen.queryByRole('link', { name: 'Season Admin' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /add trophy/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /edit trophy/i })).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole('row', { name: /Cup past/ })).queryByRole('button', {
+          name: /^edit$/i,
+        })
+      ).not.toBeInTheDocument();
     }
   );
 
@@ -160,18 +178,22 @@ describe('OrgSeasons', () => {
     expect(screen.queryByRole('link', { name: 'Season Admin' })).not.toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Results' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /add trophy/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /edit trophy/i })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('row', { name: /Cup current/ })).getByRole('button', {
+        name: /^edit$/i,
+      })
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /2024\/25/ }));
     expect(await screen.findByText('Cup past')).toBeInTheDocument();
     expect(screen.queryByText(/League past/)).not.toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /edit season/i })).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'Go to Season' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^go to season$/i })).toHaveAttribute(
       'href',
       '/org/org-1/org_season/past'
     );
     expect(screen.getAllByRole('button', { name: /add trophy/i })).toHaveLength(2);
-    expect(screen.getAllByRole('button', { name: /edit trophy/i })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /^edit$/i })).toHaveLength(2);
   });
 
   it('shows a season query error while keeping its edit control available', async () => {

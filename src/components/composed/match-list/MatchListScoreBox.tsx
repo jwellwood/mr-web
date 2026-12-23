@@ -1,5 +1,5 @@
 import { getPoints } from '../../../modules/matches/helpers';
-import type { T_FETCH_RESULT } from '../../../modules/results/graphql';
+import type { T_FETCH_RESULT } from '../../../modules/result/graphql';
 import { theme } from '../../../theme';
 import { getOpaqueValue } from '../../../utils';
 import CustomSkeleton from '../../loaders/custom-skeleton/CustomSkeleton';

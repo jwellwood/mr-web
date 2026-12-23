@@ -1,14 +1,68 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
+import { RESULT_STATUS } from '../../../../result/constants';
 import { T_FETCH_RESULTS } from '../../../graphql';
 import AccordionSection from '../AccordionSection';
 
+const mockUseAuth = vi.fn();
+const mockUseCustomParams = vi.fn();
+vi.mock('../../../../../hooks', () => ({
+  useCustomParams: () => mockUseCustomParams(),
+  useAuth: (...args: unknown[]) => mockUseAuth(...args),
+}));
+
+vi.mock('../../../../../components/buttons/admin-buttons/AdminButtonWrapper', () => ({
+  default: ({ children }: { children: React.ReactNode }) => (
+    <div data-testid="admin-actions">{children}</div>
+  ),
+}));
+
+vi.mock('../../../containers/BatchConfirmResults', () => ({
+  default: ({ results }: { results: T_FETCH_RESULTS['results'] }) => (
+    <button
+      data-testid="batch-confirm"
+      data-result-ids={results.map(result => result._id).join(',')}
+    >
+      Confirm round
+    </button>
+  ),
+}));
+
+vi.mock('../../../containers/EditGameweekResults', () => ({
+  default: ({
+    gameweekResults,
+    seasonQueryId,
+  }: {
+    gameweekResults: T_FETCH_RESULTS['results'];
+    seasonQueryId: string;
+  }) => (
+    <button
+      data-testid="edit-round"
+      data-result-ids={gameweekResults.map(result => result._id).join(',')}
+      data-season-query-id={seasonQueryId}
+    >
+      Edit round
+    </button>
+  ),
+}));
+
 vi.mock('../AccordionTitle', () => ({
-  default: ({ gameWeek }: { gameWeek: string }) => (
-    <div data-testid="accordion-title">Round {gameWeek}</div>
+  default: ({
+    gameWeek,
+    statusCounts,
+  }: {
+    gameWeek: string;
+    statusCounts?: { pending: number; disputed: number; submitted: number };
+  }) => (
+    <div
+      data-testid="accordion-title"
+      data-status-counts={statusCounts ? JSON.stringify(statusCounts) : undefined}
+    >
+      Round {gameWeek}
+    </div>
   ),
 }));
 
@@ -88,6 +142,100 @@ const renderSection = (props: Partial<React.ComponentProps<typeof AccordionSecti
   );
 
 describe('AccordionSection', () => {
+  beforeEach(() => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: false });
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1', orgSeasonId: 'os-1' });
+  });
+
+  it('places round-wide admin actions before the results tables, not in the title', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
+    renderSection({
+      gwResults: [
+        makeResult({ _id: 'first' }),
+        makeResult({ _id: 'second', date: '2020-06-08T10:00:00.000Z' }),
+      ],
+    });
+
+    const actions = screen.getByTestId('admin-actions');
+    expect(screen.getByTestId('accordion-title-wrapper')).not.toContainElement(actions);
+    expect(actions.compareDocumentPosition(screen.getAllByTestId('result-table')[0])).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    );
+    expect(within(actions).getByTestId('batch-confirm')).toHaveAttribute(
+      'data-result-ids',
+      'first,second'
+    );
+    expect(within(actions).getByTestId('edit-round')).toHaveAttribute(
+      'data-result-ids',
+      'first,second'
+    );
+    expect(within(actions).getByTestId('edit-round')).toHaveAttribute(
+      'data-season-query-id',
+      'os-1'
+    );
+  });
+
+  it.each([
+    { status: RESULT_STATUS.SUBMITTED, icon: 'submitted' },
+    { status: RESULT_STATUS.DISPUTED, icon: 'disputed' },
+    { status: null, icon: 'pending' },
+  ])(
+    'shows confirm and passes the $icon count to the title for eligible results',
+    ({ status, icon }) => {
+      mockUseAuth.mockReturnValue({ isOrgAuth: true });
+      renderSection({
+        gwResults: [
+          makeResult({
+            resultStatus: status as T_FETCH_RESULTS['results'][number]['resultStatus'],
+          }),
+        ],
+      });
+      expect(screen.getByTestId('accordion-title')).toHaveAttribute(
+        'data-status-counts',
+        JSON.stringify({
+          pending: Number(icon === 'pending'),
+          disputed: Number(icon === 'disputed'),
+          submitted: Number(icon === 'submitted'),
+        })
+      );
+      expect(screen.getByTestId('batch-confirm')).toBeInTheDocument();
+    }
+  );
+
+  it.each([
+    { status: RESULT_STATUS.CONFIRMED, date: '2020-01-01' },
+    { status: null, date: '2099-01-01' },
+  ])('hides confirmation for ineligible results', ({ status, date }) => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
+    renderSection({
+      gwResults: [
+        makeResult({
+          date,
+          resultStatus: status as T_FETCH_RESULTS['results'][number]['resultStatus'],
+        }),
+      ],
+    });
+    expect(screen.queryByTestId('batch-confirm')).not.toBeInTheDocument();
+    expect(screen.getByTestId('edit-round')).toBeInTheDocument();
+    expect(screen.getByTestId('accordion-title')).toHaveAttribute(
+      'data-status-counts',
+      JSON.stringify({ pending: 0, disputed: 0, submitted: 0 })
+    );
+  });
+
+  it('uses the default query season on the organization page', () => {
+    mockUseAuth.mockReturnValue({ isOrgAuth: true });
+    mockUseCustomParams.mockReturnValue({ orgId: 'org-1' });
+    renderSection();
+    expect(screen.getByTestId('edit-round')).toHaveAttribute('data-season-query-id', 'default');
+  });
+
+  it('does not expose admin controls to other users', () => {
+    renderSection();
+    expect(screen.queryByTestId('admin-actions')).not.toBeInTheDocument();
+    expect(screen.getByTestId('accordion-title')).not.toHaveAttribute('data-status-counts');
+  });
+
   it('renders the accordion', () => {
     renderSection();
     expect(screen.getByTestId('accordion')).toBeInTheDocument();

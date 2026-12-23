@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useCustomParams } from '../../../hooks';
 import { getNumberOptions } from '../../../utils';
-import { getCupRoundLabel } from '../helpers/getCupRoundLabel';
-import useCompetitionConfig from './useCompetitionConfig';
+import { getCupRoundLabel } from '../../results/helpers/getCupRoundLabel';
+import useCompetitionConfig from '../../results/hooks/useCompetitionConfig';
 
 export const useResultInputs = (currentCompetitionId: string, seasonId?: string) => {
   const { t } = useTranslation('results');

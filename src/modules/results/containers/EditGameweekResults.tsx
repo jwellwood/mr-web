@@ -2,23 +2,19 @@ import { useApolloClient, useMutation } from '@apollo/client/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { CustomButton, DataError, NoDataText } from '../../../components';
-import { APP_ICONS, AppIcon } from '../../../components/icons';
+import { AdminButton, DataError, NoDataText } from '../../../components';
 import { FormModal } from '../../../components/modals';
 import { useCustomParams } from '../../../hooks';
 import { AppDispatch, showAlert } from '../../../store';
+import { ResultFormData } from '../../result/forms/result/schema';
+import { ADD_RESULT, DELETE_RESULT, EDIT_RESULT } from '../../result/graphql';
+import { mapFormToAddResult, mapFormToEditResult } from '../../result/helpers/mapResultForm';
 import { useOrgSeasonOptions } from '../../seasons/hooks/useOrgSeasonOptions';
 import { FETCH_LEAGUE_TABLES } from '../../tables/graphql';
 import BatchResultForm from '../forms/batch-result/BatchResultForm';
 import { type BatchResultFormData } from '../forms/batch-result/schema';
-import { ResultFormData } from '../forms/result/schema';
-import { ADD_RESULT, DELETE_RESULT, EDIT_RESULT, FETCH_RESULTS, T_FETCH_RESULTS } from '../graphql';
-import {
-  getGameweekChanges,
-  mapFormToAddResult,
-  mapFormToEditResult,
-  mapResultsToBatchForm,
-} from '../helpers/mapResultForm';
+import { FETCH_RESULTS, T_FETCH_RESULTS } from '../graphql';
+import { getGameweekChanges, mapResultsToBatchForm } from '../helpers/mapResultForm';
 
 interface Props {
   gameweekResults: T_FETCH_RESULTS['results'];
@@ -33,11 +29,7 @@ export default function EditGameweekResults(props: Props) {
     <span onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
       <FormModal
         title={t('PAGES.EDIT_ROUND')}
-        opener={
-          <CustomButton variant="text" color="secondary" aria-label={t('LINKS.EDIT_GAMEWEEK')}>
-            <AppIcon icon={APP_ICONS.EDIT} size="16px" color="warning" />
-          </CustomButton>
-        }
+        opener={<AdminButton title={t('LINKS.EDIT_GAMEWEEK')} />}
         onRequestClose={close => {
           if (!submitting) close();
         }}

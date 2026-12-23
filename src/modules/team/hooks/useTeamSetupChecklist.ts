@@ -9,31 +9,36 @@ export const useTeamSetupChecklist = () => {
   const { t } = useTranslation('team');
   const { teamId } = useCustomParams();
 
-  const { data: seasonsData, loading: seasonsLoading } = useQuery(FETCH_SEASONS, {
+  const {
+    data: seasonsData,
+    loading: seasonsLoading,
+    error: seasonsError,
+  } = useQuery(FETCH_SEASONS, {
     variables: { teamId: teamId! },
     skip: !teamId,
   });
 
-  const { data: playersData, loading: playersLoading } = useQuery(FETCH_PLAYER_PROFILES, {
+  const {
+    data: playersData,
+    loading: playersLoading,
+    error: playersError,
+  } = useQuery(FETCH_PLAYER_PROFILES, {
     variables: { teamId: teamId! },
     skip: !teamId,
   });
 
   const firstSeasonId = seasonsData?.seasons?.[0]?._id;
 
-  const { data: matchesData, loading: matchesLoading } = useQuery(FETCH_MATCHES, {
+  const {
+    data: matchesData,
+    loading: matchesLoading,
+    error: matchesError,
+  } = useQuery(FETCH_MATCHES, {
     variables: { teamId: teamId!, seasonId: firstSeasonId ?? '' },
     skip: !teamId || !firstSeasonId,
   });
 
   const steps = [
-    {
-      label: t('CHECKLIST.STEPS.SEASON.LABEL'),
-      secondary: t('CHECKLIST.STEPS.SEASON.SECONDARY', {
-        value: seasonsData?.seasons?.length ?? 0,
-      }),
-      done: Boolean(seasonsData?.seasons?.length),
-    },
     {
       label: t('CHECKLIST.STEPS.PLAYERS.LABEL'),
       secondary: t('CHECKLIST.STEPS.PLAYERS.SECONDARY', {
@@ -52,5 +57,5 @@ export const useTeamSetupChecklist = () => {
 
   const loading = seasonsLoading || playersLoading || matchesLoading;
 
-  return { steps, loading };
+  return { steps, loading, error: seasonsError || playersError || matchesError };
 };

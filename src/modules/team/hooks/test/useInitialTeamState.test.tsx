@@ -17,7 +17,6 @@ function orgMock(city: string | null, country: string | null): MockLink.MockedRe
         org: {
           _id: 'org-1',
           name: 'Organization',
-          website: null,
           yearFounded: null,
           city,
           country,

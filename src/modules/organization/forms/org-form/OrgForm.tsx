@@ -51,12 +51,6 @@ export default function OrgForm({
         label={t('FORM.LABELS.NAME')}
         required={requiredFields.name}
       />
-      <ControlledTextInput
-        control={control}
-        name="website"
-        label={t('FORM.LABELS.WEBSITE')}
-        required={requiredFields.website}
-      />
       <ControlledDateInput
         control={control}
         name="yearFounded"

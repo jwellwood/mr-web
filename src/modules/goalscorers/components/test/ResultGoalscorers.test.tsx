@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
-import { RESULT_STATUS } from '../../../results/constants';
+import { RESULT_STATUS } from '../../../result/constants';
 import ResultGoalscorers from '../ResultGoalscorers';
 
 vi.mock('react-i18next', async importOriginal => {

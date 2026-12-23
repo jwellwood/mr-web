@@ -4,9 +4,9 @@ import { CustomTypography, SectionContainer } from '../../../../components';
 import { CustomGridContainer, CustomGridItem, CustomStack } from '../../../../components/grids';
 import { useCustomParams } from '../../../../hooks';
 import { parseDate } from '../../../../utils';
-import { RESULT_STATUS } from '../../constants';
+import ResultStatus from '../../../result/components/ResultStatus';
+import { RESULT_STATUS } from '../../../result/constants';
 import { T_FETCH_RESULTS } from '../../graphql';
-import ResultStatus from '../ResultStatus';
 
 interface Props {
   results: T_FETCH_RESULTS['results'];

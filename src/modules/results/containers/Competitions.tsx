@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DataError } from '../../../components';
+import { DataError, NoDataText } from '../../../components';
 import { CustomSkeleton } from '../../../components/loaders';
 import { CustomTabs } from '../../../components/tabs';
 import { TAB_TYPES } from '../../../constants';
@@ -16,7 +16,7 @@ const ResultsWrapper = lazy(() => import('./ResultsWrapper'));
 const Goalscorers = lazy(() => import('../../goalscorers/containers/Goalscorers'));
 
 export default function Competitions() {
-  const { t } = useTranslation(['results', 'organization']);
+  const { t } = useTranslation(['results', 'organization', 'competitions']);
   const { orgId, orgSeasonId } = useCustomParams();
   const { isOrgAuth } = useAuth('', orgId);
   const { competitionConfig, season, loading, error } = useCompetitionConfig();
@@ -89,6 +89,7 @@ export default function Competitions() {
   return (
     <>
       {isOrgAuth && <AddCompetition />}
+
       {error && <DataError error={error} />}
       {competitionsError && <DataError error={competitionsError} />}
       {(loading && !competitionConfig) || (competitionsLoading && !competitionsData) ? (
@@ -100,6 +101,8 @@ export default function Competitions() {
           level="buttons"
           selectionById
         />
+      ) : !error && !competitionsError ? (
+        <NoDataText>{t('competitions:NO_DATA.COMPETITIONS')}</NoDataText>
       ) : null}
     </>
   );

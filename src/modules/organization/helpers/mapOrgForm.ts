@@ -4,7 +4,6 @@ import { T_ADD_ORG_VARIABLES, T_FETCH_ORG } from '../graphql';
 export const mapFormToOrg = (formData: OrganizationFormData): T_ADD_ORG_VARIABLES => {
   return {
     name: formData.name.trim(),
-    website: formData.website || undefined,
     yearFounded: formData.yearFounded ? formData.yearFounded.toISOString() : undefined,
     city: formData.city || undefined,
     country: formData.country || undefined,
@@ -14,7 +13,6 @@ export const mapFormToOrg = (formData: OrganizationFormData): T_ADD_ORG_VARIABLE
 export const mapOrgToForm = (org: T_FETCH_ORG['org']): OrganizationFormData => {
   return {
     name: org.name ?? '',
-    website: org.website ?? '',
     yearFounded: org.yearFounded ? new Date(org.yearFounded) : new Date(),
     city: org.city ?? '',
     country: org.country ?? '',

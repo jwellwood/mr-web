@@ -1,14 +1,18 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText, SectionContainer } from '../../../components';
-import { CustomStack } from '../../../components/grids';
-import { APP_ICONS, AppIcon } from '../../../components/icons';
-import { IListItem, LinksList } from '../../../components/lists';
+import {
+  CustomTable,
+  CustomTypography,
+  DataError,
+  NoDataText,
+  SectionContainer,
+} from '../../../components';
 import { Spinner } from '../../../components/loaders';
 import { useCustomParams } from '../../../hooks';
 import { TApolloError } from '../../../types/apollo';
 import AddOrgTrophy from '../containers/AddOrgTrophy';
 import EditOrgTrophy from '../containers/EditOrgTrophy';
 import { T_FETCH_ORG_TROPHIES } from '../graphql';
+import { columns } from './org-trophies-table/columns';
 
 type Props = {
   orgSeasonId: string;
@@ -31,6 +35,23 @@ export default function OrgTrophiesList({
     return <DataError error={error} />;
   }
 
+  const rows = orgTrophies.map(trophy => ({
+    competition: (
+      <CustomTypography color="label" bold>
+        {trophy.competitionName}
+      </CustomTypography>
+    ),
+    winner: {
+      value: trophy.winningTeamName,
+      link: `/org/${orgId}/team/${trophy.winningTeamId}`,
+    },
+    runnerUp: {
+      value: trophy.runnerUpTeamName,
+      link: `/org/${orgId}/team/${trophy.runnerUpTeamId}`,
+    },
+    admin: isAdminView ? <EditOrgTrophy orgSeasonId={orgSeasonId} trophy={trophy} /> : null,
+  }));
+
   return (
     <>
       <SectionContainer
@@ -42,39 +63,7 @@ export default function OrgTrophiesList({
         ) : orgTrophies.length === 0 ? (
           <NoDataText>{t('NO_DATA.TROPHIES')}</NoDataText>
         ) : (
-          <>
-            {orgTrophies.map(trophy => {
-              const listData: IListItem[] = [
-                {
-                  icon: <AppIcon icon={APP_ICONS.TROPHY} color="gold" size="24px" />,
-                  label: trophy.winningTeamName,
-                  link: `/org/${orgId}/team/${trophy.winningTeamId}`,
-                },
-                {
-                  icon: <AppIcon icon={APP_ICONS.MEDAL} color="silver" size="24px" />,
-                  label: trophy.runnerUpTeamName,
-                  link: `/org/${orgId}/team/${trophy.runnerUpTeamId}`,
-                },
-              ];
-              return (
-                <SectionContainer
-                  key={trophy._id}
-                  subtitle={
-                    <CustomStack direction="row" align="center" justify="space-between">
-                      {trophy.competitionName}{' '}
-                      {isAdminView ? (
-                        <EditOrgTrophy orgSeasonId={orgSeasonId} trophy={trophy} />
-                      ) : null}
-                    </CustomStack>
-                  }
-                >
-                  <>
-                    <LinksList links={listData} />
-                  </>
-                </SectionContainer>
-              );
-            })}
-          </>
+          <CustomTable columns={columns(t)} rows={rows} isSortable={false} loadingRowCount={0} />
         )}
       </SectionContainer>
     </>

@@ -125,6 +125,7 @@
   },
   "BUTTONS": {
     "CONFIRM": "Confirm Result",
+    "CONFIRM_ROUND": "Confirm Round",
     "CONFIRM_RESULTS": "Confirm",
     "DISPUTE": "Dispute Result",
     "SUBMIT_RESULT": "Submit Result",

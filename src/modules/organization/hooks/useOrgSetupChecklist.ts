@@ -8,24 +8,40 @@ export const useOrgSetupChecklist = () => {
   const { t } = useTranslation('organization');
   const { orgId } = useCustomParams();
 
-  const { data: orgData, loading: orgLoading } = useQuery(FETCH_ORG, {
+  const {
+    data: orgData,
+    loading: orgLoading,
+    error: orgError,
+  } = useQuery(FETCH_ORG, {
     variables: { orgId: orgId! },
     skip: !orgId,
   });
 
-  const { data: teamsData, loading: teamsLoading } = useQuery(FETCH_ORG_TEAMS, {
+  const {
+    data: teamsData,
+    loading: teamsLoading,
+    error: teamsError,
+  } = useQuery(FETCH_ORG_TEAMS, {
     variables: { orgId: orgId! },
     skip: !orgId,
   });
 
-  const { data: seasonsData, loading: seasonsLoading } = useQuery(FETCH_ORG_SEASONS, {
+  const {
+    data: seasonsData,
+    loading: seasonsLoading,
+    error: seasonsError,
+  } = useQuery(FETCH_ORG_SEASONS, {
     variables: { orgId: orgId! },
     skip: !orgId,
   });
 
   const currentSeason = seasonsData?.orgSeasons?.find(season => season.isCurrent);
 
-  const { data: seasonData, loading: seasonLoading } = useQuery(FETCH_ORG_SEASON, {
+  const {
+    data: seasonData,
+    loading: seasonLoading,
+    error: seasonError,
+  } = useQuery(FETCH_ORG_SEASON, {
     variables: { orgId: orgId!, seasonId: currentSeason?._id ?? '' },
     skip: !currentSeason?._id,
   });
@@ -67,5 +83,9 @@ export const useOrgSetupChecklist = () => {
   ];
 
   const isLoading = orgLoading || teamsLoading || seasonsLoading || seasonLoading;
-  return { steps, loading: isLoading };
+  return {
+    steps,
+    loading: isLoading,
+    error: orgError || teamsError || seasonsError || seasonError,
+  };
 };

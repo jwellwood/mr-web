@@ -13,8 +13,8 @@ import {
 } from '../../../../components';
 import { CustomStack } from '../../../../components/grids';
 import { TApolloError } from '../../../../types/apollo';
+import { useResultInputs } from '../../../result/hooks/useResultInputs';
 import BatchResultConfirmation from '../../components/BatchResultConfirmation';
-import { useResultInputs } from '../../hooks/useResultInputs';
 import GameweekTeamsInput from './GameweekTeamsInput';
 import { BatchResultSchema, BatchResultFormData, requiredFields } from './schema';
 
