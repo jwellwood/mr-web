@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.59.0](https://github.com/jwellwood/mr-web/compare/v0.58.0...v0.59.0) (2026-12-23)
+
+### Features
+
+* split results modules ([f65f004](https://github.com/jwellwood/mr-web/commit/f65f004ebd8de2821b6e0c52d258efaebd5b76f9))
+
 ## [0.58.0](https://github.com/jwellwood/mr-web/compare/v0.57.0...v0.58.0) (2026-12-22)
 
 ### Features
