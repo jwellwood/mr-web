@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.60.0](https://github.com/jwellwood/mr-web/compare/v0.59.0...v0.60.0) (2026-12-28)
+
+### Features
+
+* standardise locales ([5100538](https://github.com/jwellwood/mr-web/commit/51005384f8237418ddbf48006481770a312475f7))
+
 ## [0.59.0](https://github.com/jwellwood/mr-web/compare/v0.58.0...v0.59.0) (2026-12-23)
 
 ### Features
