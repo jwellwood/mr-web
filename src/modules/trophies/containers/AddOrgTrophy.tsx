@@ -16,7 +16,7 @@ interface Props {
 export default function AddOrgTrophy({ orgSeasonId }: Props) {
   const { t } = useTranslation('trophies');
   return (
-    <FormModal title={t('PAGES.ADD_ORG_TROPHY')}>
+    <FormModal title={t('PAGE.ADD_ORG_TROPHY')}>
       {close => <AddOrgTrophyContent orgSeasonId={orgSeasonId} close={close} />}
     </FormModal>
   );

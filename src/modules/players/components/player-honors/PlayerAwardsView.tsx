@@ -53,7 +53,7 @@ export default function PlayerAwardsView({ data, loading, error }: Props) {
     );
 
   return (
-    <SectionContainer title={t('SECTIONS.AWARDS')}>
+    <SectionContainer title={t('HEADERS.AWARDS')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

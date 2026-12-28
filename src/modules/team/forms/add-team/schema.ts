@@ -8,7 +8,7 @@ const t = (key: string, options?: Record<string, unknown>) =>
   i18n.t(key, { ns: 'inputs', ...options });
 
 export const TeamDetailsSchema = z.object({
-  teamName: z.string().min(2, t('VALIDATION.too_small', { min: 2 })),
+  teamName: z.string().min(2, t('VALIDATION.TOO_SMALL', { min: 2 })),
   yearFounded: zodDate().optional(),
   location: z.string().nullable(),
   country: z.string(),
@@ -16,7 +16,7 @@ export const TeamDetailsSchema = z.object({
   stadiumLocation: z.string().optional(),
   stadiumCapacity: z
     .string()
-    .max(5, t('VALIDATION.too_long', { max: 5 }))
+    .max(5, t('VALIDATION.TOO_LONG', { max: 5 }))
     .optional(),
   stadiumSurface: z.string().optional(),
   homeShirt: z.string().optional(),

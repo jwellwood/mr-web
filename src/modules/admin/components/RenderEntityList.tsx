@@ -40,13 +40,7 @@ export default function RenderEntityList({
     }
     if (!results.length) {
       return (
-        <NoDataText>
-          {t(
-            type === 'org'
-              ? 'FORM.REQUEST_ACCESS.NOT_FOUND_ORG'
-              : 'FORM.REQUEST_ACCESS.NOT_FOUND_TEAM'
-          )}
-        </NoDataText>
+        <NoDataText>{t(type === 'org' ? 'NO_DATA.ORGANIZATIONS' : 'NO_DATA.TEAMS')}</NoDataText>
       );
     }
     return <TextList data={listItems} />;

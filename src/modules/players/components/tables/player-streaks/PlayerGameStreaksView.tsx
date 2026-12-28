@@ -28,7 +28,7 @@ export default function PlayerGameStreaksView({ data, loading, error }: Props) {
     );
   };
   return (
-    <SectionContainer title={t('SECTIONS.STREAKS')}>
+    <SectionContainer title={t('HEADERS.STREAKS')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

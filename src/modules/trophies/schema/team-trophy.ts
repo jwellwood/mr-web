@@ -3,8 +3,8 @@ import i18n from '../../../i18n/react-i18n';
 import { getRequiredFields, zodDate } from '../../../utils';
 
 export const TrophySchema = z.object({
-  name: z.string().min(1, i18n.t('trophies:VALIDATION.NAME_REQUIRED')),
-  seasonId: z.string().min(1, i18n.t('trophies:VALIDATION.SEASON_REQUIRED')),
+  name: z.string().min(1, i18n.t('trophies:FORMS.VALIDATION.NAME_REQUIRED')),
+  seasonId: z.string().min(1, i18n.t('trophies:FORMS.VALIDATION.SEASON_REQUIRED')),
   year: zodDate(),
   isWinner: z.boolean(),
   isFinal: z.boolean(),

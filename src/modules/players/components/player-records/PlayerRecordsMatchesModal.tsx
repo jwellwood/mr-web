@@ -22,7 +22,7 @@ export default function PlayerRecordsMatchesModal({ record, title, query }: Prop
   const { t } = useTranslation('players');
   return (
     <PresentationModal
-      title={`${t('MOST')} ${title}`}
+      title={`${t('LABELS.MOST')} ${title}`}
       buttonElement={
         <CustomButton variant="text">
           <CustomTypography bold color="primary" size="xs">

@@ -38,7 +38,7 @@ export default function SetAdminAccessCodeForm({ onSubmit, defaultValues, loadin
             <ControlledTextInput
               control={control}
               name="accessCode"
-              label={t('LABELS.ADMIN_ACCESS_CODE')}
+              label={t('FORMS.LABELS.ADMIN_ACCESS_CODE')}
               required={requiredFields.accessCode}
             />
           </FormContainer>

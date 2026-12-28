@@ -53,7 +53,7 @@ export default function MatchFormModal({ title, children }: Props) {
         {close => <Fragment key={session}>{children(close, setSubmitting)}</Fragment>}
       </FormModal>
       <ConfirmationModal
-        title={t('FORM.DISCARD.TITLE')}
+        title={t('FORMS.DISCARD.TITLE')}
         open={closeRequested !== null}
         loading={false}
         onClose={() => setCloseRequested(null)}
@@ -62,7 +62,7 @@ export default function MatchFormModal({ title, children }: Props) {
           setCloseRequested(null);
         }}
       >
-        {t('FORM.DISCARD.MESSAGE')}
+        {t('FORMS.DISCARD.MESSAGE')}
       </ConfirmationModal>
     </>
   );

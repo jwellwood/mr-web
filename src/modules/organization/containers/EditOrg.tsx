@@ -16,7 +16,7 @@ import DeleteOrg from './DeleteOrg';
 export default function EditOrg() {
   const { t } = useTranslation('organization');
 
-  return <FormModal title={t('PAGES.EDIT')}>{close => <EditOrgContent close={close} />}</FormModal>;
+  return <FormModal title={t('PAGE.EDIT')}>{close => <EditOrgContent close={close} />}</FormModal>;
 }
 
 function EditOrgContent({ close }: { close: () => void }) {

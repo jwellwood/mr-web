@@ -27,7 +27,7 @@ export default function OrgSeasonPage({ data, loading, error }: Props) {
     );
 
   return (
-    <PageHeader title={t('PAGES.SEASON')}>
+    <PageHeader title={t('PAGE.SEASON')}>
       <>
         {error && <DataError error={error} />}
         {(data?.orgSeason || !error) && renderContent()}

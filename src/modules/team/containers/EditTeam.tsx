@@ -17,7 +17,7 @@ export default function EditTeam() {
   const { t } = useTranslation('team');
 
   return (
-    <FormModal title={t('PAGES.EDIT_TEAM')}>{close => <EditTeamContent close={close} />}</FormModal>
+    <FormModal title={t('PAGE.EDIT_TEAM')}>{close => <EditTeamContent close={close} />}</FormModal>
   );
 }
 

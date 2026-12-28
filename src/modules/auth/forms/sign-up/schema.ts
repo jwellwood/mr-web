@@ -8,11 +8,11 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const SignUpSchema = z.object({
   username: z
     .string()
-    .min(2, { message: t('VALIDATION.too_small', { min: 2 }) })
-    .max(20, { message: t('VALIDATION.too_long', { max: 20 }) }),
-  email: z.email(t('VALIDATION.email.invalid')).min(1, { message: t('VALIDATION.email.required') }),
-  password: z.string().min(6, { message: t('VALIDATION.too_small', { min: 6 }) }),
-  acceptTerms: z.boolean().refine(val => val === true, { message: t('VALIDATION.terms') }),
+    .min(2, { message: t('VALIDATION.TOO_SMALL', { min: 2 }) })
+    .max(20, { message: t('VALIDATION.TOO_LONG', { max: 20 }) }),
+  email: z.email(t('VALIDATION.EMAIL.INVALID')).min(1, { message: t('VALIDATION.EMAIL.REQUIRED') }),
+  password: z.string().min(6, { message: t('VALIDATION.TOO_SMALL', { min: 6 }) }),
+  acceptTerms: z.boolean().refine(val => val === true, { message: t('VALIDATION.TERMS') }),
 });
 
 export const requiredFields = getRequiredFields(SignUpSchema);

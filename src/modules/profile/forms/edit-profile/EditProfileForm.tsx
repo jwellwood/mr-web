@@ -43,25 +43,25 @@ export default function EditProfileForm({ onSubmit, defaultValues, loading, erro
       <ControlledTextInput
         control={control}
         name="username"
-        label={t('FORM.LABELS.USERNAME')}
+        label={t('FORMS.LABELS.USERNAME')}
         required={requiredFields.username}
       />
       <ControlledTextInput
         control={control}
         name="email"
-        label={t('FORM.LABELS.EMAIL_ADDRESS')}
+        label={t('FORMS.LABELS.EMAIL_ADDRESS')}
         required={requiredFields.email}
       />
       <ControlledDateInput
         control={control}
         name="dateOfBirth"
-        label={t('FORM.LABELS.DATE_OF_BIRTH')}
+        label={t('FORMS.LABELS.DATE_OF_BIRTH')}
         required={requiredFields.dateOfBirth}
       />
       <ControlledSelectInput
         control={control}
         name="nationality"
-        label={t('FORM.LABELS.NATIONALITY')}
+        label={t('FORMS.LABELS.NATIONALITY')}
         options={nationalityOptions}
         required={requiredFields.nationality}
       />

@@ -18,7 +18,7 @@ export default function AddTeam() {
 
   return (
     <AdminButtonWrapper>
-      <FormModal title={t('PAGES.ADD_TEAM')}>{close => <AddTeamContent close={close} />}</FormModal>
+      <FormModal title={t('PAGE.ADD_TEAM')}>{close => <AddTeamContent close={close} />}</FormModal>
     </AdminButtonWrapper>
   );
 }

@@ -51,11 +51,6 @@ export default function DeleteMatch({ onDeleted, setSubmitting, seasonId }: Prop
   };
 
   return (
-    <DeleteModal
-      title={t('PAGES.MATCH')}
-      loading={loading}
-      onDelete={onDeleteMatch}
-      error={error}
-    />
+    <DeleteModal title={t('PAGE.MATCH')} loading={loading} onDelete={onDeleteMatch} error={error} />
   );
 }

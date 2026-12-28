@@ -67,7 +67,7 @@ export default function AddMatchPlayersForm({
         onSubmit={handleSubmit(onSubmit)}
         onReset={() => reset(defaultValues)}
         submitBtn={{
-          text: t('FORM.BUTTONS.NEXT'),
+          text: t('FORMS.BUTTONS.NEXT'),
           disabled: !isValid,
           confirm: { show: false },
         }}
@@ -77,7 +77,7 @@ export default function AddMatchPlayersForm({
         <ControlledMultiSelectInput
           control={control}
           name="matchPlayers"
-          label={t('FORM.LABELS.PLAYERS')}
+          label={t('FORMS.LABELS.PLAYERS')}
           options={playersOptions}
         />
       </FormContainer>

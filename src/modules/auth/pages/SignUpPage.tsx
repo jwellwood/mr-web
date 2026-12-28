@@ -18,11 +18,11 @@ interface Props {
 export default function SignUpPage({ loading, onSubmit, email, onToken }: Props) {
   const { t, i18n } = useTranslation('auth');
   return (
-    <PageContainer title={t('PAGES.SIGN_UP_PAGE')}>
+    <PageContainer title={t('PAGE.SIGN_UP_PAGE')}>
       <AuthLayout>
         <>
           {email ? (
-            <CustomAlert type="info" text={t('EMAIL_VALIDATION.SENT', { email })} />
+            <CustomAlert type="info" text={t('MESSAGES.EMAIL_VALIDATION.SENT', { email })} />
           ) : (
             <SignUpForm
               key={i18n.language}

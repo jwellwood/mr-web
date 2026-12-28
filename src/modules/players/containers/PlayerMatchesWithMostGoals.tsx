@@ -11,7 +11,7 @@ export default function PlayerMatchesWithMostGoals({ record }: Props) {
   return (
     <PlayerRecordsMatchesModal
       record={record}
-      title={t('SECTIONS.GOALS')}
+      title={t('HEADERS.GOALS')}
       query={FETCH_PLAYER_MATCHES_WITH_RECORD_GOALS}
     />
   );

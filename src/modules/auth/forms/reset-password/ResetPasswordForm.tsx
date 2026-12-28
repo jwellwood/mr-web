@@ -28,12 +28,12 @@ export default function ResetPasswordForm({ onSubmit, defaultValues, loading }: 
       loading={loading}
       submitBtn={{ confirm: { show: false }, disabled: !isValid }}
       minWidth={100}
-      formSummary={t('FORM.SUMMARY.RESET_PASSWORD')}
+      formSummary={t('FORMS.SUMMARY.RESET_PASSWORD')}
     >
       <ControlledTextInput
         control={control}
         name="password"
-        label={t('FORM.LABELS.NEW_PASSWORD')}
+        label={t('FORMS.LABELS.NEW_PASSWORD')}
         isPassword={true}
         required={requiredFields.password}
       />
@@ -41,7 +41,7 @@ export default function ResetPasswordForm({ onSubmit, defaultValues, loading }: 
         control={control}
         name="confirmPassword"
         isPassword={true}
-        label={t('FORM.LABELS.CONFIRM_NEW_PASSWORD')}
+        label={t('FORMS.LABELS.CONFIRM_NEW_PASSWORD')}
         required={requiredFields.confirmPassword}
       />
     </FormContainer>

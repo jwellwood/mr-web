@@ -68,7 +68,7 @@ export default function RequestAdminModal({
           {selected ? (
             <>
               <SectionContainer
-                title={t(type === 'org' ? 'FORM.CHECKLIST.STEP_1_ORG' : 'FORM.CHECKLIST.STEP_1')}
+                title={t(type === 'org' ? 'FORMS.CHECKLIST.STEP_1_ORG' : 'FORMS.CHECKLIST.STEP_1')}
               >
                 <RenderEntityList
                   results={results}
@@ -77,7 +77,7 @@ export default function RequestAdminModal({
                   type={type}
                 />
               </SectionContainer>
-              <SectionContainer title={t('FORM.CHECKLIST.STEP_2')}>
+              <SectionContainer title={t('FORMS.CHECKLIST.STEP_2')}>
                 <RequestAccessForm
                   type={type}
                   defaultValues={{ accessCode: '' }}
@@ -88,7 +88,7 @@ export default function RequestAdminModal({
             </>
           ) : (
             <SectionContainer
-              title={t(type === 'org' ? 'FORM.CHECKLIST.STEP_1_ORG' : 'FORM.CHECKLIST.STEP_1')}
+              title={t(type === 'org' ? 'FORMS.CHECKLIST.STEP_1_ORG' : 'FORMS.CHECKLIST.STEP_1')}
             >
               <FindEntity
                 searchTerm={searchTerm}

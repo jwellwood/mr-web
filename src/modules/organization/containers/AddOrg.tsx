@@ -13,7 +13,7 @@ import { mapFormToOrg } from '../helpers/mapOrgForm';
 export default function AddOrg() {
   const { t } = useTranslation('organization');
 
-  return <FormModal title={t('PAGES.ADD')}>{close => <AddOrgContent close={close} />}</FormModal>;
+  return <FormModal title={t('PAGE.ADD')}>{close => <AddOrgContent close={close} />}</FormModal>;
 }
 
 function AddOrgContent({ close }: { close: () => void }) {

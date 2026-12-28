@@ -24,7 +24,7 @@ export default function SquadRecordsInMatchesView({ data, loading, error, title 
     );
 
   return (
-    <SectionContainer title={t('SECTION_TITLES.MOST_IN_MATCH', { stat: title })}>
+    <SectionContainer title={t('HEADERS.MOST_IN_MATCH', { stat: title })}>
       {error ? <DataError error={error} /> : renderData}
     </SectionContainer>
   );

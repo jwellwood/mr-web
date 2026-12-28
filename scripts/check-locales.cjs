@@ -4,6 +4,8 @@ const path = require('path');
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'src');
+const KEY_PATTERN = /^[A-Z][A-Z0-9_]*$/;
+const LEGACY_GROUP_NAMES = new Set(['PAGES', 'FORM']);
 
 async function findLocalesDirs(dir) {
   const results = [];
@@ -40,6 +42,38 @@ function flattenKeys(obj, prefix = '') {
   return keys;
 }
 
+function validateLocale(value, file, prefix = '') {
+  const problems = [];
+
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return [`${file}: locale root must be an object`];
+  }
+
+  for (const [key, child] of Object.entries(value)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (!KEY_PATTERN.test(key)) {
+      problems.push(`${file}: ${fullKey} must use uppercase snake case`);
+    }
+    if (LEGACY_GROUP_NAMES.has(key)) {
+      problems.push(`${file}: use ${key === 'PAGES' ? 'PAGE' : 'FORMS'} instead of ${fullKey}`);
+    }
+
+    if (child && typeof child === 'object' && !Array.isArray(child)) {
+      if (Object.keys(child).length === 0) {
+        problems.push(`${file}: ${fullKey} must not be empty`);
+      } else {
+        problems.push(...validateLocale(child, file, fullKey));
+      }
+    } else if (typeof child !== 'string') {
+      problems.push(`${file}: ${fullKey} must contain a string or group`);
+    } else if (!prefix) {
+      problems.push(`${file}: ${fullKey} must be a group, not a root-level string`);
+    }
+  }
+
+  return problems;
+}
+
 async function readJson(file) {
   const txt = await fs.readFile(file, 'utf8');
   return JSON.parse(txt);
@@ -53,7 +87,12 @@ async function checkDir(dir) {
   const map = {};
   for (const jf of jsonFiles) {
     try {
-      map[jf] = await readJson(path.join(dir, jf));
+      const file = path.join(dir, jf);
+      map[jf] = await readJson(file);
+      const invalid = validateLocale(map[jf], file);
+      if (invalid.length) {
+        return { ok: false, invalid };
+      }
     } catch (err) {
       return { ok: false, error: `Failed to parse ${path.join(dir, jf)}: ${err.message}` };
     }
@@ -68,8 +107,9 @@ async function checkDir(dir) {
     if (fname === 'en.json') continue;
     const otherKeys = new Set(flattenKeys(content));
     const missing = [...enKeys].filter(k => !otherKeys.has(k));
-    if (missing.length) {
-      problems.push({ file: path.join(dir, fname), missing });
+    const extra = [...otherKeys].filter(k => !enKeys.has(k));
+    if (missing.length || extra.length) {
+      problems.push({ file: path.join(dir, fname), missing, extra });
     }
   }
 
@@ -92,10 +132,14 @@ async function main() {
       if (res.error) {
         console.error(res.error);
       }
+      if (res.invalid) {
+        for (const problem of res.invalid) console.error(problem);
+      }
       if (res.problems) {
         for (const p of res.problems) {
-          console.error(`\nMissing keys in ${p.file}:`);
+          console.error(`\nLocale key mismatch in ${p.file}:`);
           for (const k of p.missing) console.error(`  - ${k}`);
+          for (const k of p.extra) console.error(`  + ${k}`);
         }
       }
     }

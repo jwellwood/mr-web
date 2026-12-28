@@ -19,7 +19,7 @@ export default function Award({ awardId, buttonElement, seasonId, seasonName }: 
   const { t } = useTranslation('awards');
 
   return (
-    <PresentationModal title={t('PAGES.AWARD')} buttonElement={buttonElement}>
+    <PresentationModal title={t('PAGE.AWARD')} buttonElement={buttonElement}>
       {close => (
         <AwardContent
           awardId={awardId}

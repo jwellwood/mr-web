@@ -1,22 +1,9 @@
 {
-  "PAGES": {
-    "PLAYER": "Player",
-    "ADD_PLAYER": "Add Player",
-    "EDIT_PLAYER": "Edit Player",
-    "EDIT_PLAYER_PHOTO": "Edit Photo"
-  },
-  "LINKS": {
-    "ADD_PLAYER": "Add Player",
-    "EDIT_PLAYER": "Edit Player",
-    "EDIT_PLAYER_PHOTO": "Edit Photo"
-  },
-  "SECTIONS": {
-    "SQUAD": "Squad",
+  "HEADERS": {
     "TROPHIES": "Trophies",
     "AWARDS": "Awards",
     "WINNER": "Winner",
     "RUNNER_UP": "Runner-up",
-    "SEASONS": "Seasons",
     "SINGLE_SEASON_RECORDS": "Single Season Records",
     "RECORDS": "Records",
     "STATS": "Stats",
@@ -46,24 +33,6 @@
     "RECORDS": "Records",
     "OPPONENTS": "Opponents",
     "HONORS": "Honors"
-  },
-  "FORM": {
-    "LABELS": {
-      "NAME": "Name",
-      "NATIONALITY": "Nationality",
-      "DATE_OF_BIRTH": "Date of Birth",
-      "YEAR_JOINED": "Year Joined",
-      "SQUAD_NUMBER": "Squad Number",
-      "SEASONS": "Seasons",
-      "IS_CAPTAIN": "Is Captain",
-      "IS_VICE_CAPTAIN": "Is Vice Captain",
-      "IS_HALL_OF_FAME": "Is Hall of Fame",
-      "DESCRIPTION": "Hall of Fame comment",
-      "POSITION": "Position"
-    },
-    "HELPERS": {
-      "DESCRIPTION": "This comment will appear in the player's hall of fame profile."
-    }
   },
   "TABLES": {
     "HEADERS": {
@@ -118,10 +87,6 @@
       "SUCCESS": "Player updated successfully",
       "ERROR": "Failed to update player. Please try again."
     },
-    "EDIT_PLAYER_PHOTO": {
-      "SUCCESS": "Player photo updated successfully",
-      "ERROR": "Failed to update player photo. Please try again."
-    },
     "DELETE_PLAYER": {
       "SUCCESS": "Player deleted successfully",
       "ERROR": "Failed to delete player. Please try again."
@@ -140,12 +105,38 @@
     "STATS": "No stats",
     "MATCHES_PLAYED": "No matches played yet"
   },
-  "YEARS": "years",
-  "MOST": "Most",
   "POSITION": {
     "GK": "GK",
     "DF": "DF",
     "MF": "MF",
     "FW": "FW"
+  },
+  "PAGE": {
+    "PLAYER": "Player",
+    "ADD_PLAYER": "Add Player",
+    "EDIT_PLAYER": "Edit Player",
+    "EDIT_PLAYER_PHOTO": "Edit Photo"
+  },
+  "FORMS": {
+    "LABELS": {
+      "NAME": "Name",
+      "NATIONALITY": "Nationality",
+      "DATE_OF_BIRTH": "Date of Birth",
+      "YEAR_JOINED": "Year Joined",
+      "SQUAD_NUMBER": "Squad Number",
+      "SEASONS": "Seasons",
+      "IS_CAPTAIN": "Is Captain",
+      "IS_VICE_CAPTAIN": "Is Vice Captain",
+      "IS_HALL_OF_FAME": "Is Hall of Fame",
+      "DESCRIPTION": "Hall of Fame comment",
+      "POSITION": "Position"
+    },
+    "HELPERS": {
+      "DESCRIPTION": "This comment will appear in the player's hall of fame profile."
+    }
+  },
+  "LABELS": {
+    "YEARS": "years",
+    "MOST": "Most"
   }
 }

@@ -44,7 +44,7 @@ export default function GameweekTeamsInput<T extends object>({
   );
   return (
     <SectionContainer
-      title={`${t('SECTIONS.MATCH_NUMBER')} ${index + 1}`}
+      title={`${t('HEADERS.MATCH_NUMBER')} ${index + 1}`}
       secondaryAction={
         <AppIcon icon="cross" color="error" size="20px" onClick={() => remove(index)} />
       }
@@ -56,7 +56,7 @@ export default function GameweekTeamsInput<T extends object>({
             <ControlledSwitchInput
               control={control}
               name={`matches.${index}.isBye` as Path<T>}
-              label={t('FORM.LABELS.IS_BYE')}
+              label={t('FORMS.LABELS.IS_BYE')}
             />
           </CustomGridItem>
         )}
@@ -64,7 +64,7 @@ export default function GameweekTeamsInput<T extends object>({
           <ControlledSelectInput
             control={control}
             name={`matches.${index}.homeTeam`}
-            label={t('FORM.LABELS.HOME_TEAM')}
+            label={t('FORMS.LABELS.HOME_TEAM')}
             options={homeOptions}
             required
           />
@@ -74,7 +74,7 @@ export default function GameweekTeamsInput<T extends object>({
             <ControlledSelectInput
               control={control}
               name={`matches.${index}.awayTeam`}
-              label={t('FORM.LABELS.AWAY_TEAM')}
+              label={t('FORMS.LABELS.AWAY_TEAM')}
               options={awayOptions}
               required
             />
@@ -85,7 +85,7 @@ export default function GameweekTeamsInput<T extends object>({
             <ControlledSelectInput
               control={control}
               name={`matches.${index}.kickoffTime`}
-              label={t('FORM.LABELS.KICKOFF_TIME')}
+              label={t('FORMS.LABELS.KICKOFF_TIME')}
               options={getKickoffTimeOptions()}
             />
           </CustomGridItem>
@@ -95,7 +95,7 @@ export default function GameweekTeamsInput<T extends object>({
             <ControlledSelectInput
               control={control}
               name={`matches.${index}.homeGoals`}
-              label={t('FORM.LABELS.HOME_GOALS')}
+              label={t('FORMS.LABELS.HOME_GOALS')}
               options={getNumberOptions(99, 0)}
             />
           </CustomGridItem>
@@ -105,7 +105,7 @@ export default function GameweekTeamsInput<T extends object>({
             <ControlledSelectInput
               control={control}
               name={`matches.${index}.awayGoals`}
-              label={t('FORM.LABELS.AWAY_GOALS')}
+              label={t('FORMS.LABELS.AWAY_GOALS')}
               options={getNumberOptions(99, 0)}
             />
           </CustomGridItem>

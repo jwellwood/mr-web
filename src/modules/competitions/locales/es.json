@@ -1,40 +1,8 @@
 {
-  "PAGES": {
-    "COMPETITION": "Competición",
-    "ADD_COMPETITION": "Agregar Competición",
-    "EDIT_COMPETITION": "Editar Competición"
-  },
-  "LINKS": {
-    "EDIT_COMPETITION": "Editar Competición"
-  },
-  "FORM": {
-    "SUMMARY": "Una vez que hayas agregado una competición, puedes añadirla a la configuración de la temporada para que pueda ser utilizada en la temporada.",
-    "LABELS": {
-      "NAME": "Nombre",
-      "TYPE": "Tipo",
-      "ACTIVE": "Activo",
-      "PLAYERS_PER_TEAM": "Jugadores por equipo",
-      "MATCH_LENGTH": "Duración del partido (minutos)"
-    },
-    "HELPERS": {
-      "TYPE": "Selecciona el tipo de competición. Las competiciones de liga son de estilo round-robin, mientras que las competiciones de copa son de estilo knockout."
-    }
-  },
-  "OPTIONS": {
-    "LEAGUE": "Liga",
-    "CUP": "Copa"
-  },
-  "SECTIONS": {
-    "SUMMARY": "Resumen"
-  },
   "LIST": {
-    "NAME": "Nombre",
     "TYPE": "Tipo",
-    "ACTIVE": "Activo",
     "PLAYERS_PER_TEAM": "Jugadores / Equipo",
-    "MATCH_LENGTH": "Duración del partido (minutos)",
-    "YES": "Sí",
-    "NO": "No"
+    "MATCH_LENGTH": "Duración del partido (minutos)"
   },
   "ALERTS": {
     "ADD_COMPETITION": {
@@ -53,5 +21,27 @@
   "NO_DATA": {
     "COMPETITIONS": "No hay competiciones aún",
     "COMPETITION_DATA": "No hay datos de la competición disponibles"
+  },
+  "PAGE": {
+    "COMPETITION": "Competición",
+    "ADD_COMPETITION": "Agregar Competición",
+    "EDIT_COMPETITION": "Editar Competición"
+  },
+  "FORMS": {
+    "SUMMARY": "Una vez que hayas agregado una competición, puedes añadirla a la configuración de la temporada para que pueda ser utilizada en la temporada.",
+    "LABELS": {
+      "NAME": "Nombre",
+      "TYPE": "Tipo",
+      "ACTIVE": "Activo",
+      "PLAYERS_PER_TEAM": "Jugadores por equipo",
+      "MATCH_LENGTH": "Duración del partido (minutos)"
+    },
+    "HELPERS": {
+      "TYPE": "Selecciona el tipo de competición. Las competiciones de liga son de estilo round-robin, mientras que las competiciones de copa son de estilo knockout."
+    },
+    "OPTIONS": {
+      "LEAGUE": "Liga",
+      "CUP": "Copa"
+    }
   }
 }

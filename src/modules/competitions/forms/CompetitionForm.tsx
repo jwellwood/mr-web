@@ -40,37 +40,37 @@ export default function CompetitionForm({ onSubmit, defaultValues, loading, erro
       submitBtn={{ disabled: !isDirty || !isValid }}
       loading={loading}
       error={error}
-      formSummary={t('FORM.SUMMARY')}
+      formSummary={t('FORMS.SUMMARY')}
     >
       <ControlledTextInput
         control={control}
         name="name"
-        label={t('FORM.LABELS.NAME')}
+        label={t('FORMS.LABELS.NAME')}
         required={requiredFields.name}
       />
       <ControlledSelectInput
         control={control}
         name="competitionType"
-        label={t('FORM.LABELS.TYPE')}
+        label={t('FORMS.LABELS.TYPE')}
         options={getCompetitionTypeOptions(t)}
-        helperText={t('FORM.HELPERS.TYPE')}
+        helperText={t('FORMS.HELPERS.TYPE')}
         required={requiredFields.competitionType}
       />
       <ControlledSelectInput
         control={control}
         name="playersPerTeam"
-        label={t('FORM.LABELS.PLAYERS_PER_TEAM')}
+        label={t('FORMS.LABELS.PLAYERS_PER_TEAM')}
         options={getNumberOptions(15, 0)}
         required={requiredFields.playersPerTeam}
       />
       <ControlledSelectInput
         control={control}
         name="matchMinutes"
-        label={t('FORM.LABELS.MATCH_LENGTH')}
+        label={t('FORMS.LABELS.MATCH_LENGTH')}
         options={getNumberOptions(120, 0, 5)}
         required={requiredFields.matchMinutes}
       />
-      <ControlledSwitchInput control={control} name="isActive" label={t('FORM.LABELS.ACTIVE')} />
+      <ControlledSwitchInput control={control} name="isActive" label={t('FORMS.LABELS.ACTIVE')} />
     </FormContainer>
   );
 }

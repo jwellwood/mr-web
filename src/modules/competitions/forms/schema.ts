@@ -8,8 +8,8 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const CompetitionSchema = z.object({
   name: z
     .string()
-    .min(1, t('VALIDATION.required'))
-    .max(30, t('VALIDATION.too_long', { max: 30 })),
+    .min(1, t('VALIDATION.REQUIRED'))
+    .max(30, t('VALIDATION.TOO_LONG', { max: 30 })),
   competitionType: z.string(),
   isActive: z.boolean().optional(),
   matchMinutes: z.union([z.string(), z.number()]).optional(),

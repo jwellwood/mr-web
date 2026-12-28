@@ -10,9 +10,7 @@
       "GOALS_FOR": "GF",
       "GOALS_AGAINST": "GC",
       "GOAL_DIFFERENCE": "DG",
-      "POINTS": "Pts",
-      "HOME": "Local",
-      "AWAY": "Visitante"
+      "POINTS": "Pts"
     }
   },
   "NO_DATA": {

@@ -26,7 +26,7 @@ export default function Step3MatchStats({ onNextClick, error }: Props) {
           <MatchPlayersTable currentPlayers={currentPlayers} error={error} />
         ) : null}
         <SubmitButton onClick={onNextClick} disabled={!isValid}>
-          {t('FORM.BUTTONS.NEXT')}
+          {t('FORMS.BUTTONS.NEXT')}
         </SubmitButton>
       </>
     </>

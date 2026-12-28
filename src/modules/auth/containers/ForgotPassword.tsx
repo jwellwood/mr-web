@@ -25,7 +25,7 @@ export default function ForgotPasswordContainer() {
       .then(() => {
         dispatch(
           showAlert({
-            text: t('ALERTS.RESEND_SUCCESS', { email: formData.email }),
+            text: t('ALERTS.RESEND.SUCCESS', { email: formData.email }),
             type: 'success',
           })
         );
@@ -34,7 +34,7 @@ export default function ForgotPasswordContainer() {
       .catch(() => {
         dispatch(
           showAlert({
-            text: t('ALERTS.RESEND_FAIL'),
+            text: t('ALERTS.RESEND.ERROR'),
             type: 'error',
           })
         );

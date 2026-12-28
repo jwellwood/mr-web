@@ -1,36 +1,6 @@
 {
-  "PAGES": {
-    "TROPHY": "Trophy",
-    "ADD_TROPHY": "Add Trophy",
-    "ADD_ORG_TROPHY": "Add Trophy",
-    "EDIT_TROPHY": "Edit Trophy",
-    "EDIT_ORG_TROPHY": "Edit"
-  },
   "LINKS": {
-    "EDIT_TROPHY": "Edit",
     "SEE_MORE": "See More"
-  },
-  "FORM": {
-    "SUMMARY": "Use this form to add historical trophies that the organization has not already added",
-    "ORG_SUMMARY": "Record the winning and runner-up teams for a competition",
-    "EDIT_ORG_TROPHY": "This trophy is managed by the organization, you can add a comment but not change the details or delete it.",
-    "HELPERS": {
-      "IS_WINNER": "Check this box if your team won the trophy, leave it unselected if the team was the runner up.",
-      "IS_FINAL": "Check this box if your team reached the final of a cup competition. For a league competition, leave it unselected.",
-      "OPPONENT": "Enter the name of the opponent team in the final match of the competition."
-    },
-    "LABELS": {
-      "NAME": "Name",
-      "SEASON": "Season",
-      "COMPETITION": "Competition",
-      "WINNING_TEAM": "Winning team",
-      "RUNNER_UP_TEAM": "Runner-up team",
-      "YEAR": "Year",
-      "IS_WINNER": "Is Winner?",
-      "IS_FINAL": "Is a final?",
-      "OPPONENT": "Opponent",
-      "COMMENT": "Comment"
-    }
   },
   "ALERTS": {
     "ADD_TROPHY": {
@@ -54,21 +24,16 @@
       "ERROR": "There was a problem."
     }
   },
-  "VALIDATION": {
-    "NAME_REQUIRED": "Name is required",
-    "SEASON_REQUIRED": "Season is required",
-    "COMPETITION_REQUIRED": "Competition is required",
-    "WINNING_TEAM_REQUIRED": "Winning team is required",
-    "RUNNER_UP_TEAM_REQUIRED": "Runner-up team is required"
-  },
   "NO_DATA": {
     "TROPHIES": "No trophies yet"
   },
-  "ORDER": {
-    "LABEL": "Order by",
-    "DATE": "Date",
-    "COMPETITION": "Competition",
-    "TYPE": "Type"
+  "FILTERS": {
+    "ORDER": {
+      "LABEL": "Order by",
+      "DATE": "Date",
+      "COMPETITION": "Competition",
+      "TYPE": "Type"
+    }
   },
   "HEADERS": {
     "TROPHIES": "Trophies"
@@ -82,5 +47,43 @@
     "TOTAL": "Total",
     "WINS": "Wins",
     "FINALS": "Finals"
+  },
+  "PAGE": {
+    "TROPHY": "Trophy",
+    "ADD_TROPHY": "Add Trophy",
+    "ADD_ORG_TROPHY": "Add Trophy",
+    "EDIT_TROPHY": "Edit Trophy",
+    "EDIT_ORG_TROPHY": "Edit"
+  },
+  "FORMS": {
+    "SUMMARY": {
+      "TEAM": "Use this form to add historical trophies that the organization has not already added",
+      "ORGANIZATION": "Record the winning and runner-up teams for a competition",
+      "MANAGED_BY_ORGANIZATION": "This trophy is managed by the organization, you can add a comment but not change the details or delete it."
+    },
+    "VALIDATION": {
+      "NAME_REQUIRED": "Name is required",
+      "SEASON_REQUIRED": "Season is required",
+      "COMPETITION_REQUIRED": "Competition is required",
+      "WINNING_TEAM_REQUIRED": "Winning team is required",
+      "RUNNER_UP_TEAM_REQUIRED": "Runner-up team is required"
+    },
+    "HELPERS": {
+      "IS_WINNER": "Check this box if your team won the trophy, leave it unselected if the team was the runner up.",
+      "IS_FINAL": "Check this box if your team reached the final of a cup competition. For a league competition, leave it unselected.",
+      "OPPONENT": "Enter the name of the opponent team in the final match of the competition."
+    },
+    "LABELS": {
+      "NAME": "Name",
+      "SEASON": "Season",
+      "COMPETITION": "Competition",
+      "WINNING_TEAM": "Winning team",
+      "RUNNER_UP_TEAM": "Runner-up team",
+      "YEAR": "Year",
+      "IS_WINNER": "Is Winner?",
+      "IS_FINAL": "Is a final?",
+      "OPPONENT": "Opponent",
+      "COMMENT": "Comment"
+    }
   }
 }

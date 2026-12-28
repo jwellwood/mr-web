@@ -11,8 +11,8 @@ export const OrgSeasonSchema = z.object({
   yearEnded: zodDate(),
   isCurrent: z.boolean().optional(),
   comment: z.string().optional(),
-  teamIds: z.array(z.string()).min(1, t('VALIDATION.required')),
-  competitionIds: z.array(z.string()).min(1, t('VALIDATION.required')),
+  teamIds: z.array(z.string()).min(1, t('VALIDATION.REQUIRED')),
+  competitionIds: z.array(z.string()).min(1, t('VALIDATION.REQUIRED')),
 });
 
 export const requiredFields = getRequiredFields(OrgSeasonSchema);

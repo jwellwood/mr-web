@@ -57,10 +57,10 @@ export default function Step4SubmitMatch({ onSubmit, loading, error }: Props) {
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.SUMMARY')} type="success">
+    <SectionContainer title={t('HEADERS.SUMMARY')} type="success">
       <FormContainer onSubmit={handleSubmit(onSubmit)} loading={loading} error={error}>
         {currentMatch.isForfeit ? (
-          <NoDataText>{t('FORM.LABELS.FORFEITED_MATCH')}</NoDataText>
+          <NoDataText>{t('FORMS.LABELS.FORFEITED_MATCH')}</NoDataText>
         ) : null}
         <MatchView
           data={mapTempMatchDataToMatchData()}

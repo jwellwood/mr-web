@@ -5,8 +5,8 @@ import { getRequiredFields } from '../../../../utils';
 const t = (key: string) => i18n.t(key, { ns: 'inputs' });
 
 export const SignInSchema = z.object({
-  email: z.email(t('VALIDATION.email.invalid')).min(1, t('VALIDATION.required')),
-  password: z.string().min(1, t('VALIDATION.required')),
+  email: z.email(t('VALIDATION.EMAIL.INVALID')).min(1, t('VALIDATION.REQUIRED')),
+  password: z.string().min(1, t('VALIDATION.REQUIRED')),
 });
 
 export const requiredFields = getRequiredFields(SignInSchema);

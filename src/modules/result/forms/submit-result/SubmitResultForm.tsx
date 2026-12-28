@@ -54,21 +54,21 @@ export default function SubmitResultForm({
           <ControlledSelectInput
             control={control}
             name="homeGoals"
-            label={`${homeTeamName} ${t('FORM.LABELS.GOALS')}`}
+            label={`${homeTeamName} ${t('FORMS.LABELS.GOALS')}`}
             options={getNumberOptions(99, 0)}
             required={requiredFields.homeGoals}
           />
           <ControlledSelectInput
             control={control}
             name="awayGoals"
-            label={`${awayTeamName} ${t('FORM.LABELS.GOALS')}`}
+            label={`${awayTeamName} ${t('FORMS.LABELS.GOALS')}`}
             options={getNumberOptions(99, 0)}
             required={requiredFields.awayGoals}
           />
           <ControlledSwitchInput
             control={control}
             name="isForfeit"
-            label={t('FORM.LABELS.FORFEIT')}
+            label={t('FORMS.LABELS.FORFEIT')}
           />
         </FormContainer>
       )}

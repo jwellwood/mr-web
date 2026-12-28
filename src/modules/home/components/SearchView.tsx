@@ -28,7 +28,7 @@ export default function SearchView({
   const { t, i18n } = useTranslation('home');
   return (
     <BottomDrawer
-      title={type === 'org' ? t('SEARCH.MODAL.TITLE.ORG') : t('SEARCH.MODAL.TITLE.TEAM')}
+      title={type === 'org' ? t('HEADERS.SEARCH_ORG') : t('HEADERS.SEARCH_TEAM')}
       buttonElement={buttonElement}
     >
       <SearchForm

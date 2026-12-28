@@ -18,7 +18,7 @@ export default function AddOrgSeason() {
 
   return (
     <AdminButtonWrapper>
-      <FormModal title={t('PAGES.ADD_SEASON')}>
+      <FormModal title={t('PAGE.ADD_SEASON')}>
         {close => <AddOrgSeasonContent close={close} />}
       </FormModal>
     </AdminButtonWrapper>

@@ -1,40 +1,8 @@
 {
-  "PAGES": {
-    "COMPETITION": "Competition",
-    "ADD_COMPETITION": "Add Competition",
-    "EDIT_COMPETITION": "Edit Competition"
-  },
-  "LINKS": {
-    "EDIT_COMPETITION": "Edit Competition"
-  },
-  "FORM": {
-    "SUMMARY": "Once you have added a competition, you can add it to the season configuration so that it can be used in the season.",
-    "LABELS": {
-      "NAME": "Name",
-      "TYPE": "Type",
-      "ACTIVE": "Active",
-      "PLAYERS_PER_TEAM": "Players per Team",
-      "MATCH_LENGTH": "Match Length (minutes)"
-    },
-    "HELPERS": {
-      "TYPE": "Select the type of competition. League competitions are round-robin style, while cup competitions are knockout style."
-    }
-  },
-  "OPTIONS": {
-    "LEAGUE": "League",
-    "CUP": "Cup"
-  },
-  "SECTIONS": {
-    "SUMMARY": "Summary"
-  },
   "LIST": {
-    "NAME": "Name",
     "TYPE": "Type",
-    "ACTIVE": "Active",
     "PLAYERS_PER_TEAM": "Players / Team",
-    "MATCH_LENGTH": "Match Length (minutes)",
-    "YES": "Yes",
-    "NO": "No"
+    "MATCH_LENGTH": "Match Length (minutes)"
   },
   "ALERTS": {
     "ADD_COMPETITION": {
@@ -53,5 +21,27 @@
   "NO_DATA": {
     "COMPETITIONS": "No competitions yet",
     "COMPETITION_DATA": "No competition data available"
+  },
+  "PAGE": {
+    "COMPETITION": "Competition",
+    "ADD_COMPETITION": "Add Competition",
+    "EDIT_COMPETITION": "Edit Competition"
+  },
+  "FORMS": {
+    "SUMMARY": "Once you have added a competition, you can add it to the season configuration so that it can be used in the season.",
+    "LABELS": {
+      "NAME": "Name",
+      "TYPE": "Type",
+      "ACTIVE": "Active",
+      "PLAYERS_PER_TEAM": "Players per Team",
+      "MATCH_LENGTH": "Match Length (minutes)"
+    },
+    "HELPERS": {
+      "TYPE": "Select the type of competition. League competitions are round-robin style, while cup competitions are knockout style."
+    },
+    "OPTIONS": {
+      "LEAGUE": "League",
+      "CUP": "Cup"
+    }
   }
 }

@@ -1,28 +1,4 @@
 {
-  "PAGES": {
-    "PROFILE": "Perfil",
-    "SETTINGS": "Configuración",
-    "CHANGE_PASSWORD": "Cambiar contraseña",
-    "EDIT_PROFILE": "Editar",
-    "EDIT_PROFILE_IMAGE": "Editar imagen"
-  },
-  "LINKS": {
-    "ADD_NEW_ORGANIZATION": "Agregar nueva organización",
-    "EDIT_PROFILE": "Editar perfil",
-    "EDIT_IMAGE": "Editar imagen",
-    "CHANGE_PASSWORD": "Cambiar contraseña"
-  },
-  "FORM": {
-    "LABELS": {
-      "CURRENT_PASSWORD": "Contraseña actual",
-      "NEW_PASSWORD": "Nueva contraseña",
-      "CONFIRM_NEW_PASSWORD": "Confirmar nueva contraseña",
-      "USERNAME": "Nombre de usuario",
-      "EMAIL_ADDRESS": "Correo electrónico",
-      "DATE_OF_BIRTH": "Fecha de nacimiento",
-      "NATIONALITY": "Nacionalidad"
-    }
-  },
   "LABELS": {
     "UNKNOWN": "Desconocido",
     "ADMIN": "Admin",
@@ -43,13 +19,7 @@
       "SUCCESS": "¡Contraseña cambiada!",
       "ERROR": "Hubo un error al cambiar tu contraseña. Por favor, inténtalo de nuevo."
     },
-    "IMAGE_UPDATED": {
-      "SUCCESS": "¡Imagen de perfil actualizada!",
-      "ERROR": "Hubo un error al actualizar tu imagen de perfil. Por favor, inténtalo de nuevo."
-    },
     "DELETE_ACCOUNT": {
-      "TITLE": "Cuenta",
-      "CONFIRM": "¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer.",
       "SUCCESS": "Cuenta eliminada. ¡Lamentamos verte ir!",
       "ERROR": "Hubo un error al eliminar tu cuenta. Por favor, inténtalo de nuevo."
     }
@@ -58,29 +28,37 @@
     "ACTIVE": "Activo",
     "INACTIVE": "Inactivo"
   },
-  "NO_RESULTS": {
-    "TEAM": {
-      "TITLE": "No se encontraron equipos",
-      "FIND_TEAM": "Buscar un equipo",
-      "CREATE_ORG": "Crear una organización"
-    },
-    "ORGANIZATION": {
-      "TITLE": "No se encontraron organizaciones",
-      "FIND_TEAM": "Buscar un equipo",
-      "CREATE_ORG": "Crear una organización"
-    }
+  "NO_DATA": {
+    "TEAM": "No se encontraron equipos",
+    "ORGANIZATION": "No se encontraron organizaciones"
   },
   "GETTING_STARTED": {
     "TITLE": "Primeros pasos",
-    "DESCRIPTION": "¡Bienvenido a tu perfil! Aquí hay algunos pasos para ayudarte a comenzar.",
     "STEPS": {
       "UPDATE_PROFILE": "Actualiza la información de tu perfil.",
-      "UPLOAD_IMAGE": "Sube una imagen de perfil.",
       "JOIN_TEAM": "Únete o crea un equipo u organización."
     }
   },
   "HEADERS": {
     "TEAMS": "Equipos",
     "ORGANIZATIONS": "Organizaciones"
+  },
+  "PAGE": {
+    "PROFILE": "Perfil",
+    "DELETE_ACCOUNT": "Cuenta",
+    "CHANGE_PASSWORD": "Cambiar contraseña",
+    "EDIT_PROFILE": "Editar",
+    "EDIT_PROFILE_IMAGE": "Editar imagen"
+  },
+  "FORMS": {
+    "LABELS": {
+      "CURRENT_PASSWORD": "Contraseña actual",
+      "NEW_PASSWORD": "Nueva contraseña",
+      "CONFIRM_NEW_PASSWORD": "Confirmar nueva contraseña",
+      "USERNAME": "Nombre de usuario",
+      "EMAIL_ADDRESS": "Correo electrónico",
+      "DATE_OF_BIRTH": "Fecha de nacimiento",
+      "NATIONALITY": "Nacionalidad"
+    }
   }
 }

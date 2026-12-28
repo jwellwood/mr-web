@@ -1,22 +1,9 @@
 {
-  "PAGES": {
-    "PLAYER": "Jugador",
-    "ADD_PLAYER": "Agregar Jugador",
-    "EDIT_PLAYER": "Editar Jugador",
-    "EDIT_PLAYER_PHOTO": "Cambiar Foto"
-  },
-  "LINKS": {
-    "ADD_PLAYER": "Agregar Jugador",
-    "EDIT_PLAYER": "Editar Jugador",
-    "EDIT_PLAYER_PHOTO": "Cambiar Foto"
-  },
-  "SECTIONS": {
-    "SQUAD": "Plantilla",
+  "HEADERS": {
     "TROPHIES": "Trofeos",
     "AWARDS": "Premios",
     "WINNER": "Ganador",
     "RUNNER_UP": "Subcampeón",
-    "SEASONS": "Temporadas",
     "SINGLE_SEASON_RECORDS": "Récords de una sola temporada",
     "RECORDS": "Récords",
     "STATS": "Estadísticas",
@@ -46,24 +33,6 @@
     "RECORDS": "Récords",
     "OPPONENTS": "Oponentes",
     "HONORS": "Honores"
-  },
-  "FORM": {
-    "LABELS": {
-      "NAME": "Nombre",
-      "NATIONALITY": "Nacionalidad",
-      "DATE_OF_BIRTH": "Fecha de nacimiento",
-      "YEAR_JOINED": "Año de incorporación",
-      "SQUAD_NUMBER": "Número de camiseta",
-      "SEASONS": "Temporadas",
-      "IS_CAPTAIN": "Es capitán",
-      "IS_VICE_CAPTAIN": "Es vicecapitán",
-      "IS_HALL_OF_FAME": "Es miembro del Salón de la Fama",
-      "DESCRIPTION": "Comentario del Salón de la Fama",
-      "POSITION": "Posición"
-    },
-    "HELPERS": {
-      "DESCRIPTION": "Este comentario aparecerá en el perfil del jugador en el Salón de la Fama."
-    }
   },
   "TABLES": {
     "HEADERS": {
@@ -118,10 +87,6 @@
       "SUCCESS": "Jugador actualizado con éxito",
       "ERROR": "Error al actualizar el jugador. Por favor, inténtelo de nuevo."
     },
-    "EDIT_PLAYER_PHOTO": {
-      "SUCCESS": "Foto del jugador actualizada con éxito",
-      "ERROR": "Error al actualizar la foto del jugador. Por favor, inténtelo de nuevo."
-    },
     "DELETE_PLAYER": {
       "SUCCESS": "Jugador eliminado con éxito",
       "ERROR": "Error al eliminar el jugador. Por favor, inténtelo de nuevo."
@@ -140,12 +105,38 @@
     "STATS": "Aún no hay estadísticas",
     "MATCHES_PLAYED": "Aún no se han jugado partidos"
   },
-  "YEARS": "años",
-  "MOST": "Más",
   "POSITION": {
     "GK": "PT",
     "DF": "DF",
     "MF": "MC",
     "FW": "DL"
+  },
+  "PAGE": {
+    "PLAYER": "Jugador",
+    "ADD_PLAYER": "Agregar Jugador",
+    "EDIT_PLAYER": "Editar Jugador",
+    "EDIT_PLAYER_PHOTO": "Cambiar Foto"
+  },
+  "FORMS": {
+    "LABELS": {
+      "NAME": "Nombre",
+      "NATIONALITY": "Nacionalidad",
+      "DATE_OF_BIRTH": "Fecha de nacimiento",
+      "YEAR_JOINED": "Año de incorporación",
+      "SQUAD_NUMBER": "Número de camiseta",
+      "SEASONS": "Temporadas",
+      "IS_CAPTAIN": "Es capitán",
+      "IS_VICE_CAPTAIN": "Es vicecapitán",
+      "IS_HALL_OF_FAME": "Es miembro del Salón de la Fama",
+      "DESCRIPTION": "Comentario del Salón de la Fama",
+      "POSITION": "Posición"
+    },
+    "HELPERS": {
+      "DESCRIPTION": "Este comentario aparecerá en el perfil del jugador en el Salón de la Fama."
+    }
+  },
+  "LABELS": {
+    "YEARS": "años",
+    "MOST": "Más"
   }
 }

@@ -50,12 +50,12 @@ export default function SeasonForm({
       submitBtn={{ disabled: !isValid || !isDirty }}
       loading={loading}
       error={error}
-      formSummary={t('FORM.SUMMARY')}
+      formSummary={t('FORMS.SUMMARY')}
     >
       <ControlledSelectInput
         control={control}
         name="orgSeasonId"
-        label={t('FORM.LABELS.ORG_SEASON')}
+        label={t('FORMS.LABELS.ORG_SEASON')}
         options={orgSeasonOptions}
         required={requiredFields.orgSeasonId}
       />
@@ -63,30 +63,30 @@ export default function SeasonForm({
       <ControlledDateInput
         control={control}
         name="yearStarted"
-        label={t('FORM.LABELS.YEAR_STARTED')}
+        label={t('FORMS.LABELS.YEAR_STARTED')}
         view="year"
         required={requiredFields.yearStarted}
       />
       <ControlledDateInput
         control={control}
         name="yearEnded"
-        label={t('FORM.LABELS.YEAR_ENDED')}
+        label={t('FORMS.LABELS.YEAR_ENDED')}
         view="year"
         disableFuture={false}
         required={requiredFields.yearEnded}
       />
-      <SectionContainer type="info" subtitle={t('FORM.HELPERS.NUMBER_OF_TEAMS')}>
+      <SectionContainer type="info" subtitle={t('FORMS.HELPERS.NUMBER_OF_TEAMS')}>
         <ControlledSelectInput
           control={control}
           name="division"
-          label={t('FORM.LABELS.DIVISION')}
+          label={t('FORMS.LABELS.DIVISION')}
           options={competitionOptions}
           required={requiredFields.division}
         />
         <ControlledSelectInput
           control={control}
           name="totalFinalPositions"
-          label={t('FORM.LABELS.NUMBER_OF_TEAMS')}
+          label={t('FORMS.LABELS.NUMBER_OF_TEAMS')}
           options={getNumberOptions(50, 0)}
           required={requiredFields.totalFinalPositions}
         />
@@ -94,7 +94,7 @@ export default function SeasonForm({
         <ControlledSelectInput
           control={control}
           name="leaguePosition"
-          label={t('FORM.LABELS.FINAL_POSITION')}
+          label={t('FORMS.LABELS.FINAL_POSITION')}
           options={getNumberOptions(totalTeams, 0)}
           required={requiredFields.leaguePosition}
         />
@@ -103,7 +103,7 @@ export default function SeasonForm({
         multiline
         control={control}
         name="comment"
-        label={t('FORM.LABELS.COMMENT')}
+        label={t('FORMS.LABELS.COMMENT')}
         required={requiredFields.comment}
       />
     </FormContainer>

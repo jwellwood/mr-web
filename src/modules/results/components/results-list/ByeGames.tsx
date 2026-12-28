@@ -20,7 +20,7 @@ export default function ByeGames({ results }: Props) {
   });
 
   return results.length > 0 ? (
-    <SectionContainer key={`bye`} title={t('BYE_GAMES')}>
+    <SectionContainer key={`bye`} title={t('HEADERS.BYE_GAMES')}>
       <LinksList links={links} />
     </SectionContainer>
   ) : null;

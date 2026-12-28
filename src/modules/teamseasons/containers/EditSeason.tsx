@@ -22,7 +22,7 @@ export default function EditSeason({ seasonId }: Props) {
   const { t } = useTranslation('teamseasons');
 
   return (
-    <FormModal title={t('PAGES.EDIT_SEASON')}>
+    <FormModal title={t('PAGE.EDIT_SEASON')}>
       {close => <EditSeasonContent seasonId={seasonId} close={close} />}
     </FormModal>
   );

@@ -21,7 +21,7 @@ export default function PlayerView({ data, loading, error }: Props) {
       value: <PositionText position={data?.player.position || ''} />,
     },
     { label: '', value: `#${data?.player.squadNumber || '-'}` },
-    { label: '', value: `${age} ${t('YEARS')}` },
+    { label: '', value: `${age} ${t('LABELS.YEARS')}` },
   ];
 
   return error ? (

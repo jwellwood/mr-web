@@ -22,7 +22,7 @@ export default function EditPlayer({ playerId }: Props) {
 
   return (
     <AdminButtonWrapper>
-      <FormModal title={t('PAGES.EDIT_PLAYER')}>
+      <FormModal title={t('PAGE.EDIT_PLAYER')}>
         {close => <EditPlayerFormContent playerId={playerId} close={close} />}
       </FormModal>
       <EditPlayerImage playerId={playerId} />

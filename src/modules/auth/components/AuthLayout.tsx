@@ -1,5 +1,5 @@
 import { ReactElement } from 'react';
-import { AppTitleText, CustomTypography, SectionContainer } from '../../../components';
+import { AppTitleText, CustomTypography } from '../../../components';
 
 interface Props {
   children: ReactElement;
@@ -10,12 +10,8 @@ export default function AuthLayout({ children, helpText }: Props) {
   return (
     <div style={{ margin: '100px auto', textAlign: 'center', maxWidth: 300 }}>
       <AppTitleText>Footy Stats</AppTitleText>
-      {helpText ? (
-        <SectionContainer>
-          <CustomTypography color="data">{helpText}</CustomTypography>
-        </SectionContainer>
-      ) : null}
-      <SectionContainer>{children}</SectionContainer>
+      {helpText ? <CustomTypography color="data">{helpText}</CustomTypography> : null}
+      <>{children}</>
     </div>
   );
 }

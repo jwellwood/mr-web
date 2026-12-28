@@ -5,7 +5,7 @@ import { getRequiredFields } from '../../../../utils';
 const t = (key: string) => i18n.t(key, { ns: 'inputs' });
 
 export const ForgotPasswordSchema = z.object({
-  email: z.email().min(1, { message: t('VALIDATION.required') }),
+  email: z.email().min(1, { message: t('VALIDATION.REQUIRED') }),
 });
 
 export type ForgotPasswordFormData = z.infer<typeof ForgotPasswordSchema>;

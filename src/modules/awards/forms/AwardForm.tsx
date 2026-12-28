@@ -43,19 +43,19 @@ export default function AwardForm({
       loading={loading}
       error={error}
       submitBtn={{ disabled: !isDirty || !isValid }}
-      formSummary={t('FORM.SUMMARY')}
+      formSummary={t('FORMS.SUMMARY')}
     >
       <ControlledTextInput
         control={control}
         name="awardName"
-        label={t('FORM.LABELS.AWARD_NAME')}
-        placeholder={t('FORM.LABELS.AWARD_NAME_PLACEHOLDER')}
+        label={t('FORMS.LABELS.AWARD_NAME')}
+        placeholder={t('FORMS.PLACEHOLDERS.AWARD_NAME')}
         required={requiredFields.awardName}
       />
       <ControlledMultiSelectInput
         control={control}
         name="winners"
-        label={t('FORM.LABELS.WINNERS')}
+        label={t('FORMS.LABELS.WINNERS')}
         options={playersOptions}
         showLabels
         required={requiredFields.winners}
@@ -63,14 +63,14 @@ export default function AwardForm({
       <ControlledTextInput
         control={control}
         name="awardValue"
-        label={t('FORM.LABELS.VALUE')}
+        label={t('FORMS.LABELS.VALUE')}
         required={requiredFields.awardValue}
-        helperText={t('FORM.HELPERS.VALUE')}
+        helperText={t('FORMS.HELPERS.VALUE')}
       />
       <ControlledTextInput
         control={control}
         name="comment"
-        label={t('FORM.LABELS.COMMENT')}
+        label={t('FORMS.LABELS.COMMENT')}
         required={requiredFields.comment}
       />
     </FormContainer>

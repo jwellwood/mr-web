@@ -16,7 +16,7 @@ interface Props {
 export default function ForgotPasswordPage({ loading, error, onSubmit, setTurnstileToken }: Props) {
   const { t, i18n } = useTranslation('auth');
   return (
-    <PageContainer title={t('PAGES.FORGOT_PASSWORD_PAGE')}>
+    <PageContainer title={t('PAGE.FORGOT_PASSWORD_PAGE')}>
       <AuthLayout>
         <>
           <ForgotPasswordForm

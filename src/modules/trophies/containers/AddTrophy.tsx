@@ -12,7 +12,7 @@ export default function AddTrophy() {
   const { t } = useTranslation('trophies');
 
   return (
-    <FormModal title={t('PAGES.ADD_TROPHY')}>
+    <FormModal title={t('PAGE.ADD_TROPHY')}>
       {close => <AddTrophyContent close={close} />}
     </FormModal>
   );

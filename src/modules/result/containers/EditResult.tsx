@@ -25,7 +25,7 @@ export default function EditResult({ result }: Props) {
 
   return (
     <FormModal
-      title={t('PAGES.EDIT')}
+      title={t('PAGE.EDIT')}
       onRequestClose={close => {
         if (!submitting) close();
       }}

@@ -28,7 +28,7 @@ export default function EditGameweekResults(props: Props) {
   return (
     <span onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
       <FormModal
-        title={t('PAGES.EDIT_ROUND')}
+        title={t('PAGE.EDIT_ROUND')}
         opener={<AdminButton title={t('LINKS.EDIT_GAMEWEEK')} />}
         onRequestClose={close => {
           if (!submitting) close();

@@ -27,7 +27,7 @@ export default function Team() {
   ];
 
   return (
-    <PageHeader title={t('PAGES.ORG')}>
+    <PageHeader title={t('PAGE.ORG')}>
       <>
         <Org />
         <CustomTabs type={TAB_TYPES.RESULTS} tabs={tabs} level="primary" />

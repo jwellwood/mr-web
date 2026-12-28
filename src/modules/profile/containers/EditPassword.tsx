@@ -14,7 +14,7 @@ export default function ChangePasswordContainer() {
   const { t } = useTranslation('profile');
 
   return (
-    <FormModal title={t('PAGES.CHANGE_PASSWORD')}>
+    <FormModal title={t('PAGE.CHANGE_PASSWORD')}>
       {close => <EditPasswordContent close={close} />}
     </FormModal>
   );

@@ -25,7 +25,7 @@ export default function AddGameweekResults(props: Props) {
 
   return (
     <FormModal
-      title={t('PAGES.ADD_ROUND')}
+      title={t('PAGE.ADD_ROUND')}
       onRequestClose={close => {
         if (!submitting) close();
       }}

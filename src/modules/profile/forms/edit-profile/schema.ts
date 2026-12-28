@@ -9,9 +9,9 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const EditProfileSchema = z.object({
   username: z
     .string()
-    .min(2, { message: t('VALIDATION.too_small', { min: 2 }) })
-    .max(20, { message: t('VALIDATION.too_long', { max: 20 }) }),
-  email: z.email(t('VALIDATION.email.invalid')).min(1, { message: t('VALIDATION.email.required') }),
+    .min(2, { message: t('VALIDATION.TOO_SMALL', { min: 2 }) })
+    .max(20, { message: t('VALIDATION.TOO_LONG', { max: 20 }) }),
+  email: z.email(t('VALIDATION.EMAIL.INVALID')).min(1, { message: t('VALIDATION.EMAIL.REQUIRED') }),
   dateOfBirth: zodDate(true),
   nationality: z.string().optional(),
 });

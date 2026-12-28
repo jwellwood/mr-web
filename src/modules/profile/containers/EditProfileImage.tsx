@@ -14,7 +14,7 @@ export default function EditProfileImage() {
   const { t } = useTranslation('profile');
 
   return (
-    <FormModal title={t('PAGES.EDIT_PROFILE_IMAGE')}>
+    <FormModal title={t('PAGE.EDIT_PROFILE_IMAGE')}>
       {close => <EditProfileImageContent close={close} />}
     </FormModal>
   );

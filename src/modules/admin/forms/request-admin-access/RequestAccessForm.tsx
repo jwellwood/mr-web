@@ -31,13 +31,13 @@ export default function RequestAccessForm({ onSubmit, defaultValues, loading, ty
       onReset={() => reset(defaultValues)}
       loading={loading}
       formSummary={t(
-        type === 'org' ? 'FORM.REQUEST_ACCESS.SUMMARY' : 'FORM.REQUEST_ACCESS.TEAM_SUMMARY'
+        type === 'org' ? 'FORMS.SUMMARY.REQUEST_ACCESS' : 'FORMS.SUMMARY.REQUEST_TEAM_ACCESS'
       )}
     >
       <ControlledTextInput
         control={control}
         name="accessCode"
-        label={t('LABELS.ADMIN_ACCESS_CODE')}
+        label={t('FORMS.LABELS.ADMIN_ACCESS_CODE')}
         required={requiredFields.accessCode}
       />
     </FormContainer>

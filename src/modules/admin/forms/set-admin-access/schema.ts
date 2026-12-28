@@ -8,8 +8,8 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const SetAdminAccessCodeSchema = z.object({
   accessCode: z
     .string()
-    .min(6, t('VALIDATION.min_length', { min: 6 }))
-    .max(30, t('VALIDATION.too_long', { max: 30 })),
+    .min(6, t('VALIDATION.MIN_LENGTH', { min: 6 }))
+    .max(30, t('VALIDATION.TOO_LONG', { max: 30 })),
 });
 
 export const requiredFields = getRequiredFields(SetAdminAccessCodeSchema);

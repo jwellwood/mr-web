@@ -32,5 +32,5 @@ export default function DeleteOrg() {
       });
   };
 
-  return <DeleteModal title={t('PAGES.ORG')} onDelete={onDelete} error={error} loading={loading} />;
+  return <DeleteModal title={t('PAGE.ORG')} onDelete={onDelete} error={error} loading={loading} />;
 }

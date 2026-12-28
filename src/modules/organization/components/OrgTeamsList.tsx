@@ -61,7 +61,7 @@ export default function OrgTeamsList({ teams, isOrgAdmin = false }: Props) {
       component: activeLinks.length ? (
         <LinksList links={activeLinks} />
       ) : (
-        <NoDataText>{t('MESSAGES.NO_ACTIVE_TEAMS')}</NoDataText>
+        <NoDataText>{t('NO_DATA.ACTIVE_TEAMS')}</NoDataText>
       ),
     },
     {
@@ -69,7 +69,7 @@ export default function OrgTeamsList({ teams, isOrgAdmin = false }: Props) {
       component: inactiveLinks.length ? (
         <LinksList links={inactiveLinks} />
       ) : (
-        <NoDataText>{t('MESSAGES.NO_INACTIVE_TEAMS')}</NoDataText>
+        <NoDataText>{t('NO_DATA.INACTIVE_TEAMS')}</NoDataText>
       ),
     },
   ];

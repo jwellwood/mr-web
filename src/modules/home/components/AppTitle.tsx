@@ -11,7 +11,7 @@ export default function AppTitle() {
         <AppTitleText color="primary">Stats</AppTitleText>
 
         <CustomTypography color="data" size="md">
-          {t('SUBTITLE')}
+          {t('PAGE.SUBTITLE')}
         </CustomTypography>
       </CustomStack>
     </div>

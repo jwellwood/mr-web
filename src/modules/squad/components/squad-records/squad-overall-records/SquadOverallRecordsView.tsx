@@ -15,7 +15,7 @@ export default function SquadOverallRecordsView({ data, loading, error }: Props)
   const { t } = useTranslation('squad');
 
   const renderContent = () => (
-    <SectionContainer title={t('SECTION_TITLES.OVERALL_RECORDS')}>
+    <SectionContainer title={t('HEADERS.OVERALL_RECORDS')}>
       {data?.stats && !data.stats.apps?.length ? (
         <NoDataText>{t('NO_DATA.RECORDS')}</NoDataText>
       ) : (

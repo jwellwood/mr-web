@@ -35,25 +35,25 @@ export default function SignUpForm({ onSubmit, defaultValues, loading }: Props) 
       loading={loading}
       minWidth={100}
       submitBtn={{ confirm: { show: false }, disabled: !isValid }}
-      formSummary={t('FORM.SUMMARY.SIGN_UP')}
+      formSummary={t('FORMS.SUMMARY.SIGN_UP')}
     >
       <ControlledTextInput
         control={control}
         name="username"
-        label={t('FORM.LABELS.USERNAME')}
+        label={t('FORMS.LABELS.USERNAME')}
         required={requiredFields.username}
       />
       <ControlledTextInput
         control={control}
         name="email"
-        label={t('FORM.LABELS.EMAIL')}
+        label={t('FORMS.LABELS.EMAIL')}
         required={requiredFields.email}
       />
       <ControlledTextInput
         control={control}
         name="password"
         isPassword={true}
-        label={t('FORM.LABELS.PASSWORD')}
+        label={t('FORMS.LABELS.PASSWORD')}
         required={requiredFields.password}
       />
       <ControlledSwitchInput
@@ -62,10 +62,10 @@ export default function SignUpForm({ onSubmit, defaultValues, loading }: Props) 
         label={
           <span>
             <PresentationModal
-              title={t('FORM.LABELS.TERMS')}
+              title={t('FORMS.LABELS.TERMS')}
               buttonElement={
                 <CustomTypography color="info" size="md" bold>
-                  {t('FORM.LABELS.ACCEPT_TERMS')}
+                  {t('FORMS.LABELS.ACCEPT_TERMS')}
                 </CustomTypography>
               }
             >

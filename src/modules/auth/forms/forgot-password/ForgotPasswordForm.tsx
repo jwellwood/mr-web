@@ -31,12 +31,12 @@ export default function ForgotPasswordForm({ defaultValues, onSubmit, loading, e
       error={error}
       submitBtn={{ confirm: { show: false }, disabled: !isValid }}
       minWidth={100}
-      formSummary={t('FORM.SUMMARY.FORGOT_PASSWORD')}
+      formSummary={t('FORMS.SUMMARY.FORGOT_PASSWORD')}
     >
       <ControlledTextInput
         control={control}
         name="email"
-        label={t('FORM.LABELS.EMAIL')}
+        label={t('FORMS.LABELS.EMAIL')}
         required={requiredFields.email}
       />
     </FormContainer>

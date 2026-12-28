@@ -22,7 +22,7 @@ export default function SeasonPage({ data, loading, error }: Props) {
   const renderContent = () => (loading ? <Spinner /> : <SeasonView season={data?.season} />);
 
   return (
-    <PageHeader title={t('PAGES.SEASON')} links={isTeamAuth ? getSeasonAdminLinks(t) : undefined}>
+    <PageHeader title={t('PAGE.SEASON')} links={isTeamAuth ? getSeasonAdminLinks(t) : undefined}>
       {error ? <DataError error={error} /> : renderContent()}
     </PageHeader>
   );

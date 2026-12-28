@@ -1,22 +1,24 @@
 {
-  "SUBTITLE": "Track your results and stats",
-  "SEARCH": {
-    "BUTTON": "Search",
-    "TEAM": "Team",
-    "ORG": "League",
-    "MODAL": {
-      "TITLE": {
-        "TEAM": "Find a team",
-        "ORG": "Find a league"
-      }
+  "BUTTONS": {
+    "SEARCH": "Search",
+    "SEARCH_TEAM": "Team",
+    "SEARCH_ORG": "League"
+  },
+  "HEADERS": {
+    "SEARCH_TEAM": "Find a team",
+    "SEARCH_ORG": "Find a league"
+  },
+  "FORMS": {
+    "LABELS": {
+      "TEAM_NAME": "Team name",
+      "ORG_NAME": "League name"
     }
   },
-  "LABELS": {
-    "TEAM_NAME": "Team name",
-    "ORG_NAME": "League name"
-  },
-  "NOT_FOUND": {
+  "NO_DATA": {
     "TEAM": "No team found",
     "ORG": "No league found"
+  },
+  "PAGE": {
+    "SUBTITLE": "Track your results and stats"
   }
 }

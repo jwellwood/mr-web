@@ -7,10 +7,10 @@ const t = (key: string, options?: Record<string, unknown>) =>
   i18n.t(key, { ns: 'inputs', ...options });
 
 export const OrganizationSchema = z.object({
-  name: z.string().min(1, t('VALIDATION.required')),
+  name: z.string().min(1, t('VALIDATION.REQUIRED')),
   yearFounded: zodDate(),
-  city: z.string().min(1, t('VALIDATION.required')),
-  country: z.string().min(1, t('VALIDATION.required')),
+  city: z.string().min(1, t('VALIDATION.REQUIRED')),
+  country: z.string().min(1, t('VALIDATION.REQUIRED')),
 });
 
 export const requiredFields = getRequiredFields(OrganizationSchema);

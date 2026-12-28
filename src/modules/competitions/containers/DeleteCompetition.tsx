@@ -41,7 +41,7 @@ export default function DeleteCompetition({ competitionId, seasonId, onDeleted }
 
   return (
     <DeleteModal
-      title={t('PAGES.COMPETITION')}
+      title={t('PAGE.COMPETITION')}
       onDelete={onDelete}
       error={error}
       loading={loading}

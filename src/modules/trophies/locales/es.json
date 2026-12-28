@@ -1,36 +1,6 @@
 {
-  "PAGES": {
-    "TROPHY": "Trofeo",
-    "ADD_TROPHY": "Agregar Trofeo",
-    "ADD_ORG_TROPHY": "Agregar trofeo",
-    "EDIT_TROPHY": "Editar Trofeo",
-    "EDIT_ORG_TROPHY": "Editar trofeo"
-  },
   "LINKS": {
-    "EDIT_TROPHY": "Editar Trofeo",
     "SEE_MORE": "Ver Más"
-  },
-  "FORM": {
-    "SUMMARY": "Utiliza este formulario para agregar trofeos históricos que la organización no haya agregado previamente",
-    "ORG_SUMMARY": "Registra los equipos campeón y subcampeón de una competición",
-    "EDIT_ORG_TROPHY": "Este trofeo está gestionado por la organización, puedes agregar un comentario pero no se puede cambiar los detalles, ni borrarlo.",
-    "HELPERS": {
-      "IS_WINNER": "Marca esta casilla si tu equipo ganó el trofeo, déjala sin seleccionar si el equipo fue subcampeón.",
-      "IS_FINAL": "Marca esta casilla si tu equipo llegó a la final de una competición de copa. Para una competición de liga, déjala sin seleccionar.",
-      "OPPONENT": "Introduce el nombre del equipo contrario en el partido final de la competición."
-    },
-    "LABELS": {
-      "NAME": "Nombre",
-      "SEASON": "Temporada",
-      "COMPETITION": "Competición",
-      "WINNING_TEAM": "Equipo ganador",
-      "RUNNER_UP_TEAM": "Equipo subcampeón",
-      "YEAR": "Año",
-      "IS_WINNER": "¿Es Ganador?",
-      "IS_FINAL": "¿Es una final?",
-      "OPPONENT": "Oponente",
-      "COMMENT": "Comentario"
-    }
   },
   "ALERTS": {
     "ADD_TROPHY": {
@@ -54,24 +24,19 @@
       "ERROR": "Hubo un problema."
     }
   },
-  "VALIDATION": {
-    "NAME_REQUIRED": "El nombre es obligatorio",
-    "SEASON_REQUIRED": "La temporada es obligatoria",
-    "COMPETITION_REQUIRED": "La competición es obligatoria",
-    "WINNING_TEAM_REQUIRED": "El equipo ganador es obligatorio",
-    "RUNNER_UP_TEAM_REQUIRED": "El equipo subcampeón es obligatorio"
-  },
   "NO_DATA": {
     "TROPHIES": "Aún no hay trofeos"
   },
   "HEADERS": {
     "TROPHIES": "Trofeos"
   },
-  "ORDER": {
-    "LABEL": "Ordenar por",
-    "DATE": "Fecha",
-    "COMPETITION": "Competición",
-    "TYPE": "Tipo"
+  "FILTERS": {
+    "ORDER": {
+      "LABEL": "Ordenar por",
+      "DATE": "Fecha",
+      "COMPETITION": "Competición",
+      "TYPE": "Tipo"
+    }
   },
   "TYPE": {
     "WINNER": "Ganador",
@@ -82,5 +47,43 @@
     "TOTAL": "Total",
     "WINS": "Victorias",
     "FINALS": "Finales"
+  },
+  "PAGE": {
+    "TROPHY": "Trofeo",
+    "ADD_TROPHY": "Agregar Trofeo",
+    "ADD_ORG_TROPHY": "Agregar trofeo",
+    "EDIT_TROPHY": "Editar Trofeo",
+    "EDIT_ORG_TROPHY": "Editar trofeo"
+  },
+  "FORMS": {
+    "SUMMARY": {
+      "TEAM": "Utiliza este formulario para agregar trofeos históricos que la organización no haya agregado previamente",
+      "ORGANIZATION": "Registra los equipos campeón y subcampeón de una competición",
+      "MANAGED_BY_ORGANIZATION": "Este trofeo está gestionado por la organización, puedes agregar un comentario pero no se puede cambiar los detalles, ni borrarlo."
+    },
+    "VALIDATION": {
+      "NAME_REQUIRED": "El nombre es obligatorio",
+      "SEASON_REQUIRED": "La temporada es obligatoria",
+      "COMPETITION_REQUIRED": "La competición es obligatoria",
+      "WINNING_TEAM_REQUIRED": "El equipo ganador es obligatorio",
+      "RUNNER_UP_TEAM_REQUIRED": "El equipo subcampeón es obligatorio"
+    },
+    "HELPERS": {
+      "IS_WINNER": "Marca esta casilla si tu equipo ganó el trofeo, déjala sin seleccionar si el equipo fue subcampeón.",
+      "IS_FINAL": "Marca esta casilla si tu equipo llegó a la final de una competición de copa. Para una competición de liga, déjala sin seleccionar.",
+      "OPPONENT": "Introduce el nombre del equipo contrario en el partido final de la competición."
+    },
+    "LABELS": {
+      "NAME": "Nombre",
+      "SEASON": "Temporada",
+      "COMPETITION": "Competición",
+      "WINNING_TEAM": "Equipo ganador",
+      "RUNNER_UP_TEAM": "Equipo subcampeón",
+      "YEAR": "Año",
+      "IS_WINNER": "¿Es Ganador?",
+      "IS_FINAL": "¿Es una final?",
+      "OPPONENT": "Oponente",
+      "COMMENT": "Comentario"
+    }
   }
 }

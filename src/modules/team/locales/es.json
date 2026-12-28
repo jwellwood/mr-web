@@ -1,18 +1,4 @@
 {
-  "PAGES": {
-    "TEAM": "Equipo",
-    "ADD_TEAM": "Agregar Equipo",
-    "EDIT_TEAM": "Editar Equipo",
-    "EDIT_TEAM_BADGE": "Editar Escudo"
-  },
-  "LINKS": {
-    "ADD_MATCH": "Agregar Partido",
-    "ADD_SEASON": "Agregar Temporada",
-    "EDIT_TEAM": "Editar Equipo",
-    "EDIT_TEAM_BADGE": "Editar Escudo",
-    "ADD_TROPHY": "Agregar Trofeo",
-    "TEAM_ADMIN": "Administrador del Equipo"
-  },
   "TABS": {
     "OVERVIEW": "Resumen",
     "PLAYERS": "Jugadores",
@@ -36,50 +22,9 @@
       "ERROR": "¡Error al eliminar el equipo!"
     }
   },
-  "FORM": {
-    "SUMMARY": {
-      "ADD": "Aquí puedes agregar lo básico para iniciar el equipo. Más detalles pueden ser agregados más tarde por un administrador del equipo a través de la página admin > Editar Equipo."
-    },
-    "LABELS": {
-      "TEAM_NAME": "Nombre del equipo",
-      "YEAR_FOUNDED": "Año de fundación",
-      "COUNTRY": "País",
-      "CITY": "Ciudad",
-      "IS_ACTIVE": "¿Está activo?",
-      "ACCESS_CODE": "Código de acceso",
-      "STADIUM": {
-        "NAME": "Nombre del estadio",
-        "LOCATION": "Ubicación del estadio",
-        "SURFACE": "Superficie de juego",
-        "CAPACITY": "Capacidad del estadio"
-      },
-      "KIT": {
-        "BACKGROUND": "Fondo del uniforme",
-        "HOME": {
-          "SHIRT": "Camiseta local",
-          "SHORTS": "Pantalones cortos locales",
-          "SOCKS": "Calcetines locales"
-        },
-        "AWAY": {
-          "SHIRT": "Camiseta visitante",
-          "SHORTS": "Pantalones cortos visitantes",
-          "SOCKS": "Calcetines visitantes"
-        }
-      }
-    },
-    "HELPERS": {
-      "KIT": {
-        "BACKGROUND": "Elige un color de fondo que facilite ver los uniformes locales y visitantes."
-      }
-    }
-  },
   "CHECKLIST": {
     "TITLE": "Lista de configuración",
     "STEPS": {
-      "SEASON": {
-        "LABEL": "Agregar una temporada",
-        "SECONDARY": "{{value}} agregados"
-      },
       "PLAYERS": {
         "LABEL": "Agregar jugadores",
         "SECONDARY": "{{value}} agregados"
@@ -90,22 +35,59 @@
       }
     }
   },
-  "SECTIONS": {
-    "ORGANIZATION": {
-      "HEADER": "Organización"
-    },
+  "HEADERS": {
+    "ORGANIZATION": "Organización",
+    "KITS": "Uniformes",
+    "STADIUM": "Estadio"
+  },
+  "LABELS": {
     "KITS": {
-      "HEADER": "Uniformes",
       "HOME": "Local",
       "AWAY": "Visitante"
     },
     "STADIUM": {
-      "HEADER": "Estadio",
-      "NAME": "Nombre",
-      "LOCATION": "Ubicación",
       "CAPACITY": "Capacidad",
-      "SURFACE": "Superficie",
-      "NO_MAP": "No hay mapa disponible aún"
+      "SURFACE": "Superficie"
+    }
+  },
+  "PAGE": {
+    "TEAM": "Equipo",
+    "ADD_TEAM": "Agregar Equipo",
+    "EDIT_TEAM": "Editar Equipo",
+    "EDIT_TEAM_BADGE": "Editar Escudo"
+  },
+  "FORMS": {
+    "SUMMARY": {
+      "ADD": "Aquí puedes agregar lo básico para iniciar el equipo. Más detalles pueden ser agregados más tarde por un administrador del equipo a través de la página admin > Editar Equipo."
+    },
+    "LABELS": {
+      "TEAM_NAME": "Nombre del equipo",
+      "YEAR_FOUNDED": "Año de fundación",
+      "COUNTRY": "País",
+      "CITY": "Ciudad",
+      "IS_ACTIVE": "¿Está activo?",
+      "STADIUM": {
+        "NAME": "Nombre del estadio",
+        "LOCATION": "Ubicación del estadio",
+        "SURFACE": "Superficie de juego",
+        "CAPACITY": "Capacidad del estadio"
+      },
+      "KIT": {
+        "BACKGROUND": "Fondo del uniforme",
+        "HOME": {
+          "SHIRT": "Camiseta local",
+          "SHORTS": "Pantalones cortos locales"
+        },
+        "AWAY": {
+          "SHIRT": "Camiseta visitante",
+          "SHORTS": "Pantalones cortos visitantes"
+        }
+      }
+    },
+    "HELPERS": {
+      "KIT": {
+        "BACKGROUND": "Elige un color de fondo que facilite ver los uniformes locales y visitantes."
+      }
     }
   }
 }

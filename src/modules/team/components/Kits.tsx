@@ -20,17 +20,17 @@ export default function Kits({ team, loading }: Props) {
 
   const items = [
     {
-      title: t('SECTIONS.KITS.HOME'),
+      title: t('LABELS.KITS.HOME'),
       kit: { shirt: homeShirt, shorts: homeShorts, socks: homeSocks },
     },
     {
-      title: t('SECTIONS.KITS.AWAY'),
+      title: t('LABELS.KITS.AWAY'),
       kit: { shirt: awayShirt, shorts: awayShorts, socks: awaySocks },
     },
   ];
 
   return (
-    <SectionContainer title={t('SECTIONS.KITS.HEADER')}>
+    <SectionContainer title={t('HEADERS.KITS')}>
       <CustomGridContainer>
         {items.map(item => (
           <CustomGridItem size={6} key={item.title}>

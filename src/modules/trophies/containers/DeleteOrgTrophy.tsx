@@ -34,6 +34,6 @@ export default function DeleteOrgTrophy({ orgSeasonId, orgTrophyId, onDeleted }:
   };
 
   return (
-    <DeleteModal title={t('PAGES.TROPHY')} error={error} onDelete={onDelete} loading={loading} />
+    <DeleteModal title={t('PAGE.TROPHY')} error={error} onDelete={onDelete} loading={loading} />
   );
 }

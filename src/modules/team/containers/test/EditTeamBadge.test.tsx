@@ -73,7 +73,7 @@ function renderBadge(mocks: ComponentProps<typeof MockedProvider>['mocks']) {
 }
 
 async function openBadge(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'PAGES.EDIT_TEAM_BADGE' }));
+  await user.click(screen.getByRole('button', { name: 'PAGE.EDIT_TEAM_BADGE' }));
   expect(screen.getByRole('progressbar')).toBeInTheDocument();
   await screen.findByRole('button', { name: 'BUTTONS.CHOOSE_FILE' });
   expect(screen.getByRole('button', { name: 'BUTTONS.DEFAULT' })).toBeInTheDocument();

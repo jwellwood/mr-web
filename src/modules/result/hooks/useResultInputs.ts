@@ -37,13 +37,13 @@ export const useResultInputs = (currentCompetitionId: string, seasonId?: string)
 
   const decisionOptions = [
     { label: '', value: '' },
-    { label: t('FORM.OPTIONS.DECISION.EXTRA_TIME'), value: 'EXTRA_TIME' },
-    { label: t('FORM.OPTIONS.DECISION.PENALTIES'), value: 'PENALTIES' },
+    { label: t('FORMS.OPTIONS.DECISION.EXTRA_TIME'), value: 'EXTRA_TIME' },
+    { label: t('FORMS.OPTIONS.DECISION.PENALTIES'), value: 'PENALTIES' },
   ];
   const winnerSideOptions = [
     { label: '', value: '' },
-    { label: t('FORM.OPTIONS.WINNER_SIDE.HOME'), value: 'HOME' },
-    { label: t('FORM.OPTIONS.WINNER_SIDE.AWAY'), value: 'AWAY' },
+    { label: t('FORMS.OPTIONS.WINNER_SIDE.HOME'), value: 'HOME' },
+    { label: t('FORMS.OPTIONS.WINNER_SIDE.AWAY'), value: 'AWAY' },
   ];
 
   return {

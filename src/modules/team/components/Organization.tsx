@@ -30,7 +30,7 @@ export default function Organization({ team, loading }: Props) {
   ];
 
   return (
-    <SectionContainer title={t('SECTIONS.ORGANIZATION.HEADER')}>
+    <SectionContainer title={t('HEADERS.ORGANIZATION')}>
       <LinksList links={links} loading={loading} />
     </SectionContainer>
   );

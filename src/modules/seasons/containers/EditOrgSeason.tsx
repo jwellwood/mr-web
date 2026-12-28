@@ -19,7 +19,7 @@ export default function EditOrgSeason({ seasonId }: { seasonId: string }) {
   const { t } = useTranslation('seasons');
 
   return (
-    <FormModal title={t('PAGES.EDIT_SEASON')}>
+    <FormModal title={t('PAGE.EDIT_SEASON')}>
       {close => <EditOrgSeasonContent seasonId={seasonId} close={close} />}
     </FormModal>
   );

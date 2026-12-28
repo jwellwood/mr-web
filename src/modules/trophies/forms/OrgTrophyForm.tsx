@@ -73,12 +73,12 @@ export default function OrgTrophyForm({
       submitBtn={{ disabled: !isValid || !isDirty }}
       loading={loading}
       error={error}
-      formSummary={t('FORM.ORG_SUMMARY')}
+      formSummary={t('FORMS.SUMMARY.ORGANIZATION')}
     >
       <ControlledSelectInput
         control={control}
         name="competitionId"
-        label={t('FORM.LABELS.COMPETITION')}
+        label={t('FORMS.LABELS.COMPETITION')}
         options={competitionOptions}
         required={requiredFields.competitionId}
       />
@@ -87,21 +87,21 @@ export default function OrgTrophyForm({
           <ControlledSelectInput
             control={control}
             name="winningTeamId"
-            label={t('FORM.LABELS.WINNING_TEAM')}
+            label={t('FORMS.LABELS.WINNING_TEAM')}
             options={teamOptions}
             required={requiredFields.winningTeamId}
           />
           <ControlledSelectInput
             control={control}
             name="runnerUpTeamId"
-            label={t('FORM.LABELS.RUNNER_UP_TEAM')}
+            label={t('FORMS.LABELS.RUNNER_UP_TEAM')}
             options={teamOptions}
             required={requiredFields.runnerUpTeamId}
           />
           <ControlledTextInput
             control={control}
             name="comment"
-            label={t('FORM.LABELS.COMMENT')}
+            label={t('FORMS.LABELS.COMMENT')}
             required={requiredFields.comment}
             multiline
           />

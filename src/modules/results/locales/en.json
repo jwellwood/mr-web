@@ -1,24 +1,14 @@
 {
-  "PAGES": {
-    "RESULT": "Result",
-    "ADD": "Add Result",
-    "EDIT": "Edit Result",
-    "ADD_ROUND": "Add Round Results",
-    "EDIT_ROUND": "Edit Round Results"
-  },
   "HEADERS": {
-    "STATUS": "Status"
-  },
-  "SECTIONS": {
+    "STATUS": "Status",
+    "BYE_GAMES": "Bye",
     "MATCH_NUMBER": "Match"
   },
   "LINKS": {
-    "EDIT_RESULT": "Edit Result",
     "EDIT_GAMEWEEK": "Edit Round"
   },
   "TABS": {
     "FIXTURES": "Fixtures",
-    "RESULTS": "Results",
     "GOALSCORERS": "Goalscorers",
     "COMPETITIONS": "Competitions"
   },
@@ -35,10 +25,8 @@
       "REFRESH_ERROR": "The result was updated, but the data could not be refreshed. Reload the page."
     },
     "ADD_GAMEWEEK": {
-      "SUCCESS": "Round results added successfully",
       "ADDED": "Added {{count}} results",
-      "PARTIAL": "{{saved}} results were saved and {{failed}} could not be confirmed. Only unconfirmed matches remain; check the results list before retrying.",
-      "ERROR": "Error adding round results. Please try again."
+      "PARTIAL": "{{saved}} results were saved and {{failed}} could not be confirmed. Only unconfirmed matches remain; check the results list before retrying."
     },
     "EDIT_GAMEWEEK": {
       "SUCCESS": "Round results updated successfully",
@@ -68,8 +56,7 @@
       "ERROR": "Error adding goalscorers. Please try again."
     },
     "DISPUTE_RESULT": {
-      "SUCCESS": "Result disputed successfully",
-      "ERROR": "Error disputing result. Please try again."
+      "SUCCESS": "Result disputed successfully"
     }
   },
   "FILTERS": {
@@ -78,50 +65,6 @@
     "COMPETITIONS": "Competitions",
     "ALL_TEAMS": "All Teams",
     "TEAMS": "Teams"
-  },
-  "FORM": {
-    "BUTTONS": {
-      "APPLY": "Apply"
-    },
-    "HEADERS": {
-      "MATCH": "Match Details",
-      "COMPETITION": "Competition Details",
-      "RESULT": "Result Details"
-    },
-    "LABELS": {
-      "HOME_TEAM": "Home",
-      "AWAY_TEAM": "Away",
-      "BYE_TEAM": "Bye Team",
-      "HOME_SCORE": "Home Score",
-      "AWAY_SCORE": "Away Score",
-      "HOME_GOALS": "Home Goals",
-      "AWAY_GOALS": "Away Goals",
-      "KICKOFF_TIME": "Kickoff Time",
-      "CONFIRM_RESULT": "Confirm Result",
-      "DISPUTE_RESULT": "Dispute Result",
-      "DATE": "Date",
-      "SEASON": "Season",
-      "GAME_WEEK": "Round",
-      "COMPETITION": "Competition",
-      "FORFEIT": "Forfeit",
-      "IS_BYE": "Bye",
-      "DECISION": "Tiebreak",
-      "WINNER_SIDE": "Winner",
-      "COMPLETED": "Completed",
-      "GOALS": "Goals",
-      "PLAYER": "Player"
-    },
-    "OPTIONS": {
-      "DECISION": {
-        "NORMAL_TIME": "Normal Time",
-        "EXTRA_TIME": "Extra Time",
-        "PENALTIES": "Penalties"
-      },
-      "WINNER_SIDE": {
-        "HOME": "Home",
-        "AWAY": "Away"
-      }
-    }
   },
   "BUTTONS": {
     "CONFIRM": "Confirm Result",
@@ -154,7 +97,6 @@
   },
   "NO_DATA": {
     "RESULTS": "No results found.",
-    "FIXTURES": "No fixtures found.",
     "RESULT": "No result found.",
     "GOALSCORERS": "No goalscorers yet"
   },
@@ -169,7 +111,8 @@
   },
   "LABELS": {
     "ROUND": "Round",
-    "FORFEIT": "Forfeit"
+    "FORFEIT": "Forfeit",
+    "GAME": "game"
   },
   "CUP_ROUNDS": {
     "FINAL": "Final",
@@ -177,8 +120,50 @@
     "QUARTER_FINAL": "Quarter Final",
     "ROUND": "Round {{number}}"
   },
-  "OTHER_COMPETITION": "Other",
-  "ROUND": "Round",
-  "GAME": "game",
-  "BYE_GAMES": "Bye"
+  "PAGE": {
+    "RESULT": "Result",
+    "ADD": "Add Result",
+    "EDIT": "Edit Result",
+    "ADD_ROUND": "Add Round Results",
+    "EDIT_ROUND": "Edit Round Results"
+  },
+  "FORMS": {
+    "BUTTONS": {
+      "APPLY": "Apply"
+    },
+    "HEADERS": {
+      "MATCH": "Match Details",
+      "COMPETITION": "Competition Details",
+      "RESULT": "Result Details"
+    },
+    "LABELS": {
+      "HOME_TEAM": "Home",
+      "AWAY_TEAM": "Away",
+      "BYE_TEAM": "Bye Team",
+      "HOME_GOALS": "Home Goals",
+      "AWAY_GOALS": "Away Goals",
+      "KICKOFF_TIME": "Kickoff Time",
+      "DATE": "Date",
+      "SEASON": "Season",
+      "GAME_WEEK": "Round",
+      "COMPETITION": "Competition",
+      "FORFEIT": "Forfeit",
+      "IS_BYE": "Bye",
+      "DECISION": "Tiebreak",
+      "WINNER_SIDE": "Winner",
+      "GOALS": "Goals",
+      "PLAYER": "Player"
+    },
+    "OPTIONS": {
+      "DECISION": {
+        "NORMAL_TIME": "Normal Time",
+        "EXTRA_TIME": "Extra Time",
+        "PENALTIES": "Penalties"
+      },
+      "WINNER_SIDE": {
+        "HOME": "Home",
+        "AWAY": "Away"
+      }
+    }
+  }
 }

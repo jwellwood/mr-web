@@ -11,7 +11,7 @@ export default function PlayerMatchesWithMostAssists({ record }: Props) {
   return (
     <PlayerRecordsMatchesModal
       record={record}
-      title={t('SECTIONS.ASSISTS')}
+      title={t('HEADERS.ASSISTS')}
       query={FETCH_PLAYER_MATCHES_WITH_RECORD_ASSISTS}
     />
   );

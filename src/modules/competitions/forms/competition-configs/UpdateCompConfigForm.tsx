@@ -79,7 +79,7 @@ export default function UpdateCompConfigForm({
             label={t('CONFIG.PRIORITY')}
             options={getNumberOptions(numberOfCompetitions, 1)}
             required={requiredFields.priority}
-            helperText={t('CONFIG.FORM.HELPERS.PRIORITY')}
+            helperText={t('CONFIG.FORMS.HELPERS.PRIORITY')}
           />
           <ControlledSelectInput
             control={control}
@@ -87,7 +87,7 @@ export default function UpdateCompConfigForm({
             label={t('CONFIG.ROUNDS')}
             options={getNumberOptions(50, 0)}
             required={requiredFields.rounds}
-            helperText={t('CONFIG.FORM.HELPERS.ROUNDS')}
+            helperText={t('CONFIG.FORMS.HELPERS.ROUNDS')}
           />
           <ControlledSelectInput
             control={control}
@@ -105,7 +105,7 @@ export default function UpdateCompConfigForm({
                 options={getNumberOptions(numberOfTeams, 0)}
                 showLabels
                 required={requiredFields.splitIndexes}
-                helperText={t('CONFIG.FORM.HELPERS.SPLIT')}
+                helperText={t('CONFIG.FORMS.HELPERS.SPLIT')}
               />
               <ControlledMultiSelectInput
                 control={control}
@@ -130,7 +130,7 @@ export default function UpdateCompConfigForm({
                 {`${t('CONFIG.TEAMS')} / ${t('CONFIG.STARTING_POINTS')}`}
               </CustomTypography>
             }
-            subtitle={t('CONFIG.FORM.HELPERS.TEAMS')}
+            subtitle={t('CONFIG.FORMS.HELPERS.TEAMS')}
             type="info"
           >
             {fields.map((field, index) => (

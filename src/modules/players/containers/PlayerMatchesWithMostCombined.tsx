@@ -11,7 +11,7 @@ export default function PlayerMatchesWithMostCombined({ record }: Props) {
   return (
     <PlayerRecordsMatchesModal
       record={record}
-      title={t('SECTIONS.COMBINED')}
+      title={t('HEADERS.COMBINED')}
       query={FETCH_PLAYER_MATCHES_WITH_RECORD_COMBINED}
     />
   );

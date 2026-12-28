@@ -22,7 +22,7 @@ export default function EditTrophy({ trophy, onDeleted }: Props) {
   const { t } = useTranslation('trophies');
 
   return (
-    <FormModal title={t('PAGES.EDIT_TROPHY')}>
+    <FormModal title={t('PAGE.EDIT_TROPHY')}>
       {close => <EditTrophyContent trophy={trophy} onDeleted={onDeleted} close={close} />}
     </FormModal>
   );

@@ -41,7 +41,7 @@ export default function PlayerStatsView({ data, loading, error }: Props) {
       <SectionContainer title={<StatsFilters />}>{renderContent()}</SectionContainer>
       {!error && hasStats ? (
         <>
-          <SectionContainer title={t('SECTIONS.STATS')}>
+          <SectionContainer title={t('HEADERS.STATS')}>
             <CustomTable
               columns={OVERALL_STATS_CONFIG.columns}
               rows={OVERALL_STATS_CONFIG.rows(t, data?.player)}
@@ -50,7 +50,7 @@ export default function PlayerStatsView({ data, loading, error }: Props) {
               loadingRowCount={11}
             />
           </SectionContainer>
-          <SectionContainer title={t('SECTIONS.GAMES_WITH_STATS')}>
+          <SectionContainer title={t('HEADERS.GAMES_WITH_STATS')}>
             <CustomTable
               columns={GAMES_WITH_STAT_CONFIG.columns}
               rows={GAMES_WITH_STAT_CONFIG.rows(t, data?.player)}

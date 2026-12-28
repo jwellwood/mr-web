@@ -28,7 +28,7 @@ export default function EditMatch() {
   const { t } = useTranslation('matches');
 
   return (
-    <MatchFormModal title={t('PAGES.EDIT_MATCH')}>
+    <MatchFormModal title={t('PAGE.EDIT_MATCH')}>
       {(close, setSubmitting) => <EditMatchContent close={close} setSubmitting={setSubmitting} />}
     </MatchFormModal>
   );

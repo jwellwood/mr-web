@@ -35,8 +35,8 @@ describe('AddTeamForm', () => {
   it('blocks an invalid name and submits valid edited details', async () => {
     const user = userEvent.setup();
     const onSubmit = renderForm();
-    const name = screen.getByLabelText(/FORM\.LABELS\.TEAM_NAME/);
-    const city = screen.getByLabelText(/FORM\.LABELS\.CITY/);
+    const name = screen.getByLabelText(/FORMS\.LABELS\.TEAM_NAME/);
+    const city = screen.getByLabelText(/FORMS\.LABELS\.CITY/);
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
 
     await user.type(name, 'A');
@@ -62,8 +62,8 @@ describe('AddTeamForm', () => {
   it('resets edited fields to their defaults', async () => {
     const user = userEvent.setup();
     renderForm();
-    const name = screen.getByLabelText(/FORM\.LABELS\.TEAM_NAME/);
-    const city = screen.getByLabelText(/FORM\.LABELS\.CITY/);
+    const name = screen.getByLabelText(/FORMS\.LABELS\.TEAM_NAME/);
+    const city = screen.getByLabelText(/FORMS\.LABELS\.CITY/);
     const active = screen.getByRole('switch');
 
     await user.type(name, 'United');

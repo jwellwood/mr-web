@@ -43,7 +43,7 @@ export default function OrgList({ entity, searchTerm, loading, type }: Props) {
     : [{ avatar: <></>, label: <></>, secondary: <></> }]; //skeleton item
 
   return isSearchComplete && !loading && !entity?.length ? (
-    <NoDataText>{t(`NOT_FOUND.${type.toUpperCase()}`)}</NoDataText>
+    <NoDataText>{t(`NO_DATA.${type.toUpperCase()}`)}</NoDataText>
   ) : (
     <LinksList links={links} loading={loading} rows={2} />
   );

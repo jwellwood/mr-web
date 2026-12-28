@@ -10,12 +10,9 @@
       "GOALS_FOR": "GF",
       "GOALS_AGAINST": "GA",
       "GOAL_DIFFERENCE": "GD",
-      "POINTS": "Pts",
-      "HOME": "Home",
-      "AWAY": "Away"
+      "POINTS": "Pts"
     }
   },
-
   "NO_DATA": {
     "TABLE": "No table data found."
   },

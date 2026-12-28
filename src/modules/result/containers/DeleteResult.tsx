@@ -94,7 +94,7 @@ export default function DeleteResult({
 
   return (
     <DeleteModal
-      title={t('PAGES.RESULT')}
+      title={t('PAGE.RESULT')}
       onDelete={onDelete}
       error={error}
       loading={loading || disabled}

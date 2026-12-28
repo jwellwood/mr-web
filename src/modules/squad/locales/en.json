@@ -3,8 +3,11 @@
     "GOALS": "Goals",
     "ASSISTS": "Assists",
     "COMBINED": "Combined",
-    "NATIONALITIES": "Nationalities",
-    "PLAYER_PROFILES": "Player Profiles"
+    "PLAYER_PROFILES": "Player Profiles",
+    "OVERALL_RECORDS": "Overall Records",
+    "SINGLE_SEASON_RECORDS": "Single Season Records",
+    "STREAKS": "Streaks",
+    "MOST_IN_MATCH": "Most {{stat}} in Match"
   },
   "BUTTONS": {
     "PROFILES": "Profiles"
@@ -54,17 +57,6 @@
     "SQUAD_PLAYERS": "No players yet",
     "RECORDS": "No records yet",
     "RECORDS_IN_MATCHES": "No records in matches yet"
-  },
-  "SECTION_TITLES": {
-    "OVERALL_RECORDS": "Overall Records",
-    "SINGLE_SEASON_RECORDS": "Single Season Records",
-    "STREAKS": "Streaks",
-    "MOST_IN_MATCH": "Most {{stat}} in Match"
-  },
-  "STATS": {
-    "PLAYERS": "Players",
-    "NATIONALITIES": "Nationalities",
-    "AVERAGE_AGE": "Average Age"
   },
   "RECORDS": {
     "MOST_APPS": "Most Apps",

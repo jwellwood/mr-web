@@ -39,28 +39,32 @@ export default function AddTeamForm({ onSubmit, defaultValues, loading, error }:
       onReset={() => reset(defaultValues)}
       loading={loading}
       error={error}
-      formSummary={t('FORM.SUMMARY.ADD')}
+      formSummary={t('FORMS.SUMMARY.ADD')}
     >
       <ControlledTextInput
         control={control}
         name="teamName"
-        label={t('FORM.LABELS.TEAM_NAME')}
+        label={t('FORMS.LABELS.TEAM_NAME')}
         required={requiredFields.teamName}
       />
       <ControlledTextInput
         control={control}
         name="location"
-        label={t('FORM.LABELS.CITY')}
+        label={t('FORMS.LABELS.CITY')}
         required={requiredFields.location}
       />
       <ControlledSelectInput
         control={control}
         name="country"
-        label={t('FORM.LABELS.COUNTRY')}
+        label={t('FORMS.LABELS.COUNTRY')}
         options={nationalityOptions}
         required={requiredFields.country}
       />
-      <ControlledSwitchInput name="isActive" label={t('FORM.LABELS.IS_ACTIVE')} control={control} />
+      <ControlledSwitchInput
+        name="isActive"
+        label={t('FORMS.LABELS.IS_ACTIVE')}
+        control={control}
+      />
     </FormContainer>
   );
 }

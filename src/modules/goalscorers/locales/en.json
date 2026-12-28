@@ -13,17 +13,6 @@
     "TEAMS": "Teams",
     "APPLY": "Apply"
   },
-  "ALERTS": {
-    "ADD_GOALSCORERS": {
-      "SUCCESS": "Goalscorers added successfully",
-      "ERROR": "Error adding goalscorers. Please try again."
-    }
-  },
-  "BUTTONS": {
-    "ADD_GOALSCORERS": "Add Goalscorers",
-    "ADD_GOALSCORER": "Add Goalscorer"
-  },
-
   "NO_DATA": {
     "GOALSCORERS": "No goalscorers yet"
   }

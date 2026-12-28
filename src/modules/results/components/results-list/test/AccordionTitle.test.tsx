@@ -64,13 +64,13 @@ describe('AccordionTitle', () => {
         makeResult({ _id: 'r-2', competitionId: { _id: 'c-league', name: 'League' } }),
       ],
     });
-    expect(screen.getByText(/ROUND 3/)).toBeInTheDocument();
-    expect(screen.getByText(/2 GAMEs/)).toBeInTheDocument();
+    expect(screen.getByText(/LABELS\.ROUND 3/)).toBeInTheDocument();
+    expect(screen.getByText(/2 LABELS\.GAMEs/)).toBeInTheDocument();
   });
 
   it('uses singular "GAME" (no trailing s) for a single result', () => {
     renderTitle({ gwResults: [makeResult()] });
-    expect(screen.getByText(/1 GAME$/)).toBeInTheDocument();
+    expect(screen.getByText(/1 LABELS\.GAME$/)).toBeInTheDocument();
   });
 
   it('displays the nonzero status counts in the title', () => {

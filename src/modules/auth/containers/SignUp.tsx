@@ -13,7 +13,7 @@ export default function SignUpContainer() {
   const [email, setEmail] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [registerUser, { loading }] = useMutation(REGISTER_USER, {
-    onError: () => dispatch(showAlert({ text: t('ALERTS.RESEND_FAIL'), type: 'error' })),
+    onError: () => dispatch(showAlert({ text: t('ALERTS.RESEND.ERROR'), type: 'error' })),
   });
   const onSubmit = (formData: SignUpFormData) => {
     if (!turnstileToken) {
@@ -31,7 +31,7 @@ export default function SignUpContainer() {
         }
       })
       .catch(() => {
-        dispatch(showAlert({ text: t('ALERTS.RESEND_FAIL'), type: 'error' }));
+        dispatch(showAlert({ text: t('ALERTS.RESEND.ERROR'), type: 'error' }));
       });
   };
 

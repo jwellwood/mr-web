@@ -30,7 +30,7 @@ export default function SquadStreakRecordsView({ data, loading, error }: Props) 
   };
 
   return (
-    <SectionContainer title={t('SECTION_TITLES.STREAKS')}>
+    <SectionContainer title={t('HEADERS.STREAKS')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

@@ -1,25 +1,4 @@
 {
-  "PAGES": {
-    "AWARD": "Award",
-    "ADD_AWARD": "Add Season Award",
-    "EDIT_AWARD": "Edit Season Award"
-  },
-  "LINKS": {
-    "EDIT_AWARD": "Edit Award"
-  },
-  "FORM": {
-    "SUMMARY": "You can add awards for players who are associated with the season. If you have an award that is not associated with a player, you can add it as a comment so it will be displayed in the season awards summary.",
-    "LABELS": {
-      "AWARD_NAME": "Award Name",
-      "AWARD_NAME_PLACEHOLDER": "e.g. Player of the Season",
-      "WINNERS": "Winners",
-      "VALUE": "Value",
-      "COMMENT": "Comment"
-    },
-    "HELPERS": {
-      "VALUE": "Use this field to assign a value to the award. This can be used for awards that have a numeric value such as most goals etc."
-    }
-  },
   "ALERTS": {
     "ADD_AWARD": {
       "SUCCESS": "Award added successfully.",
@@ -34,11 +13,31 @@
       "ERROR": "There was a problem."
     }
   },
-  "VALIDATION": {
-    "NAME_REQUIRED": "Award name is required",
-    "NAME_MAX": "Award name must be at most 50 characters"
-  },
   "NO_DATA": {
     "AWARDS": "No awards yet"
+  },
+  "PAGE": {
+    "AWARD": "Award",
+    "ADD_AWARD": "Add Season Award",
+    "EDIT_AWARD": "Edit Season Award"
+  },
+  "FORMS": {
+    "SUMMARY": "You can add awards for players who are associated with the season. If you have an award that is not associated with a player, you can add it as a comment so it will be displayed in the season awards summary.",
+    "LABELS": {
+      "AWARD_NAME": "Award Name",
+      "WINNERS": "Winners",
+      "VALUE": "Value",
+      "COMMENT": "Comment"
+    },
+    "HELPERS": {
+      "VALUE": "Use this field to assign a value to the award. This can be used for awards that have a numeric value such as most goals etc."
+    },
+    "PLACEHOLDERS": {
+      "AWARD_NAME": "e.g. Player of the Season"
+    },
+    "VALIDATION": {
+      "NAME_REQUIRED": "Award name is required",
+      "NAME_MAX": "Award name must be at most 50 characters"
+    }
   }
 }

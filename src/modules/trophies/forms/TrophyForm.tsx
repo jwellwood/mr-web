@@ -54,7 +54,9 @@ export default function TrophyForm({
       submitBtn={{ disabled: !isValid || !isDirty }}
       loading={loading}
       error={error}
-      formSummary={hasOrgTrophy ? t('FORM.EDIT_ORG_TROPHY') : t('FORM.SUMMARY')}
+      formSummary={
+        hasOrgTrophy ? t('FORMS.SUMMARY.MANAGED_BY_ORGANIZATION') : t('FORMS.SUMMARY.TEAM')
+      }
     >
       {!hasOrgTrophy && (
         <>
@@ -62,47 +64,47 @@ export default function TrophyForm({
             control={control}
             name="name"
             disabled={hasOrgTrophy}
-            label={t('FORM.LABELS.NAME')}
+            label={t('FORMS.LABELS.NAME')}
             required={requiredFields.name}
           />
           <ControlledSelectInput
             control={control}
             name="seasonId"
             disabled={hasOrgTrophy}
-            label={t('FORM.LABELS.SEASON')}
+            label={t('FORMS.LABELS.SEASON')}
             options={seasonOptions}
             required={requiredFields.seasonId}
           />
           <ControlledDateInput
             control={control}
             name="year"
-            label={t('FORM.LABELS.YEAR')}
+            label={t('FORMS.LABELS.YEAR')}
             view="year"
             required={requiredFields.year}
             disabled={hasOrgTrophy}
           />
           <ControlledSwitchInput
             control={control}
-            label={t('FORM.LABELS.IS_WINNER')}
+            label={t('FORMS.LABELS.IS_WINNER')}
             name="isWinner"
-            helperText={t('FORM.HELPERS.IS_WINNER')}
+            helperText={t('FORMS.HELPERS.IS_WINNER')}
             disabled={hasOrgTrophy}
           />
           <ControlledSwitchInput
             control={control}
-            label={t('FORM.LABELS.IS_FINAL')}
+            label={t('FORMS.LABELS.IS_FINAL')}
             name="isFinal"
-            helperText={t('FORM.HELPERS.IS_FINAL')}
+            helperText={t('FORMS.HELPERS.IS_FINAL')}
             disabled={hasOrgTrophy}
           />
           {isFinal && (
             <ControlledTextInput
               control={control}
               name="opponent"
-              label={t('FORM.LABELS.OPPONENT')}
+              label={t('FORMS.LABELS.OPPONENT')}
               required={requiredFields.opponent}
               disabled={hasOrgTrophy}
-              helperText={t('FORM.HELPERS.OPPONENT')}
+              helperText={t('FORMS.HELPERS.OPPONENT')}
             />
           )}
         </>
@@ -111,7 +113,7 @@ export default function TrophyForm({
       <ControlledTextInput
         control={control}
         name="comment"
-        label={t('FORM.LABELS.COMMENT')}
+        label={t('FORMS.LABELS.COMMENT')}
         required={requiredFields.comment}
         multiline
       />

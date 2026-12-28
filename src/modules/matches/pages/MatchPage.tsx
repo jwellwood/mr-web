@@ -20,7 +20,7 @@ export default function MatchPage({ data, loading, error }: Props) {
   const { isTeamAuth } = useAuth(teamId);
 
   return (
-    <PageHeader title={t('PAGES.MATCH')}>
+    <PageHeader title={t('PAGE.MATCH')}>
       <>
         {isTeamAuth && (
           <AdminButtonWrapper>

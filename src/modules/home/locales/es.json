@@ -1,22 +1,24 @@
 {
-  "SUBTITLE": "Sigue tus resultados y estadísticas",
-  "SEARCH": {
-    "BUTTON": "Buscar",
-    "TEAM": "Equipo",
-    "ORG": "Liga",
-    "MODAL": {
-      "TITLE": {
-        "TEAM": "Busca un equipo",
-        "ORG": "Busca una liga"
-      }
+  "BUTTONS": {
+    "SEARCH": "Buscar",
+    "SEARCH_TEAM": "Equipo",
+    "SEARCH_ORG": "Liga"
+  },
+  "HEADERS": {
+    "SEARCH_TEAM": "Busca un equipo",
+    "SEARCH_ORG": "Busca una liga"
+  },
+  "FORMS": {
+    "LABELS": {
+      "TEAM_NAME": "Nombre del equipo",
+      "ORG_NAME": "Nombre de la liga"
     }
   },
-  "LABELS": {
-    "TEAM_NAME": "Nombre del equipo",
-    "ORG_NAME": "Nombre de la liga"
-  },
-  "NOT_FOUND": {
+  "NO_DATA": {
     "TEAM": "No se encontró equipo",
     "ORG": "No se encontró liga"
+  },
+  "PAGE": {
+    "SUBTITLE": "Sigue tus resultados y estadísticas"
   }
 }

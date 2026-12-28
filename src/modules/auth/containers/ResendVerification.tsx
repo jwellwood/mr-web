@@ -30,12 +30,12 @@ export default function ResendVerification({ email }: Props) {
     if (!email) return;
     resendVerificationEmail({ variables: { email, turnstileToken } })
       .then(() => {
-        dispatch(showAlert({ text: t('ALERTS.RESEND_SUCCESS', { email }), type: 'success' }));
+        dispatch(showAlert({ text: t('ALERTS.RESEND.SUCCESS', { email }), type: 'success' }));
         navigate(PROFILE_PATHS.PROFILE);
       })
       .catch((err: Error) => {
         console.error(err);
-        dispatch(showAlert({ text: t('ALERTS.RESEND_FAIL'), type: 'error' }));
+        dispatch(showAlert({ text: t('ALERTS.RESEND.ERROR'), type: 'error' }));
       });
   };
 

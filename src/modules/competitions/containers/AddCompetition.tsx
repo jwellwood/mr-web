@@ -16,7 +16,7 @@ export default function AddCompetition() {
 
   return (
     <AdminButtonWrapper>
-      <FormModal title={t('PAGES.ADD_COMPETITION')}>
+      <FormModal title={t('PAGE.ADD_COMPETITION')}>
         {close => <AddCompetitionContent close={close} />}
       </FormModal>
     </AdminButtonWrapper>

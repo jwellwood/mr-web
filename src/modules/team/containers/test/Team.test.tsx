@@ -91,8 +91,8 @@ describe('Team', () => {
         '/org/org-1'
       );
 
-      const edit = screen.queryByRole('button', { name: 'PAGES.EDIT_TEAM' });
-      const badge = screen.queryByRole('button', { name: 'PAGES.EDIT_TEAM_BADGE' });
+      const edit = screen.queryByRole('button', { name: 'PAGE.EDIT_TEAM' });
+      const badge = screen.queryByRole('button', { name: 'PAGE.EDIT_TEAM_BADGE' });
       const admin = screen.queryByRole('button', { name: 'HEADERS.ADMIN_USERS' });
       if (canEdit) {
         expect(edit).toBeInTheDocument();
@@ -112,6 +112,6 @@ describe('Team', () => {
 
     expect(await screen.findByText('Team unavailable')).toBeInTheDocument();
     expect(screen.queryByText('United')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'PAGES.EDIT_TEAM' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.EDIT_TEAM' })).not.toBeInTheDocument();
   });
 });

@@ -41,6 +41,6 @@ export default function DeleteOrgSeason({
   };
 
   return (
-    <DeleteModal title={t('PAGES.SEASON')} onDelete={onDelete} error={error} loading={loading} />
+    <DeleteModal title={t('PAGE.SEASON')} onDelete={onDelete} error={error} loading={loading} />
   );
 }

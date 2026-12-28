@@ -32,13 +32,13 @@ export default function SignInForm({ defaultValues, onSubmit, loading }: Props) 
       <ControlledTextInput
         control={control}
         name="email"
-        label={t('FORM.LABELS.EMAIL')}
+        label={t('FORMS.LABELS.EMAIL')}
         required={requiredFields.email}
       />
       <ControlledTextInput
         control={control}
         name="password"
-        label={t('FORM.LABELS.PASSWORD')}
+        label={t('FORMS.LABELS.PASSWORD')}
         isPassword={true}
         required={requiredFields.password}
       />

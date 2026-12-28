@@ -14,7 +14,7 @@ export default function UpdateOrgBadge() {
   const { t } = useTranslation('organization');
 
   return (
-    <FormModal title={t('PAGES.EDIT_BADGE')}>
+    <FormModal title={t('PAGE.EDIT_BADGE')}>
       {close => <UpdateOrgBadgeContent close={close} />}
     </FormModal>
   );

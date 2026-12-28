@@ -53,7 +53,7 @@ export default function PlayerBestSeasonView({ data, loading, error }: Props) {
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.SINGLE_SEASON_RECORDS')} secondaryAction={seasonModal()}>
+    <SectionContainer title={t('HEADERS.SINGLE_SEASON_RECORDS')} secondaryAction={seasonModal()}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

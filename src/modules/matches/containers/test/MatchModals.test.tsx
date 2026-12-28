@@ -250,12 +250,12 @@ function renderMatch({
 }
 
 async function openAdd(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(await screen.findByRole('button', { name: 'PAGES.ADD_MATCH' }));
+  await user.click(await screen.findByRole('button', { name: 'PAGE.ADD_MATCH' }));
   await screen.findByRole('button', { name: 'Save details' });
 }
 
 async function openEdit(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'PAGES.EDIT_MATCH' }));
+  await user.click(screen.getByRole('button', { name: 'PAGE.EDIT_MATCH' }));
   await screen.findByRole('button', { name: 'Save details' });
 }
 
@@ -264,7 +264,7 @@ async function goToReview(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Save players' }));
   await user.click(screen.getByText('Player One'));
   await user.click(screen.getByRole('button', { name: 'Save stats' }));
-  await user.click(await screen.findByRole('button', { name: 'FORM.BUTTONS.NEXT' }));
+  await user.click(await screen.findByRole('button', { name: 'FORMS.BUTTONS.NEXT' }));
   expect(screen.getByText('Match review')).toBeInTheDocument();
 }
 
@@ -273,21 +273,21 @@ afterEach(() => vi.restoreAllMocks());
 describe('match form modals', () => {
   it('only shows Add in empty fixtures and Edit on the match page to team admins', () => {
     const { unmount } = renderMatch({ admin: false });
-    expect(screen.queryByRole('button', { name: 'PAGES.ADD_MATCH' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.ADD_MATCH' })).not.toBeInTheDocument();
     unmount();
     const second = renderMatch();
     expect(screen.getByText('NO_DATA.MATCHES')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'PAGES.ADD_MATCH' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PAGE.ADD_MATCH' })).toBeInTheDocument();
     second.unmount();
     const third = renderMatch({
       view: 'match',
       path: '/org/org-1/team/team-1/match/match-1',
       admin: false,
     });
-    expect(screen.queryByRole('button', { name: 'PAGES.EDIT_MATCH' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.EDIT_MATCH' })).not.toBeInTheDocument();
     third.unmount();
     renderMatch({ view: 'match', path: '/org/org-1/team/team-1/match/match-1' });
-    expect(screen.getByRole('button', { name: 'PAGES.EDIT_MATCH' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PAGE.EDIT_MATCH' })).toBeInTheDocument();
   });
 
   it('preserves the draft when cancellation is declined and discards it when confirmed', async () => {
@@ -296,9 +296,11 @@ describe('match form modals', () => {
     await openAdd(user);
     await user.type(screen.getByLabelText('Draft note'), 'unfinished');
     await user.keyboard('{Escape}');
-    expect(screen.getByText('FORM.DISCARD.MESSAGE')).toBeInTheDocument();
+    expect(screen.getByText('FORMS.DISCARD.MESSAGE')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'BUTTONS.CANCEL' }));
-    await waitFor(() => expect(screen.queryByText('FORM.DISCARD.MESSAGE')).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByText('FORMS.DISCARD.MESSAGE')).not.toBeInTheDocument()
+    );
     expect(screen.getByLabelText('Draft note')).toHaveValue('unfinished');
     await user.click(await screen.findByRole('button', { name: 'Save details' }));
     expect(store.getState().matchesReducer.opponentId).toBe('opponent-1');
@@ -330,8 +332,8 @@ describe('match form modals', () => {
     await user.click(screen.getByText('Player One'));
     screen.getByRole('button', { name: 'Save stats' }).focus();
     await user.keyboard('{Escape}');
-    expect(await screen.findByRole('button', { name: 'FORM.BUTTONS.NEXT' })).toBeInTheDocument();
-    expect(screen.queryByText('FORM.DISCARD.MESSAGE')).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'FORMS.BUTTONS.NEXT' })).toBeInTheDocument();
+    expect(screen.queryByText('FORMS.DISCARD.MESSAGE')).not.toBeInTheDocument();
     expect(store.getState().matchesReducer.opponentId).toBe('opponent-1');
   });
 
@@ -403,7 +405,7 @@ describe('match form modals', () => {
     await goToReview(user);
     await user.click(screen.getByRole('button', { name: 'BUTTONS.SUBMIT' }));
     await user.keyboard('{Escape}');
-    expect(screen.queryByText('FORM.DISCARD.MESSAGE')).not.toBeInTheDocument();
+    expect(screen.queryByText('FORMS.DISCARD.MESSAGE')).not.toBeInTheDocument();
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
     expect(screen.getByText('Match review')).toBeInTheDocument();
     expect(store.getState().playersReducer.matchPlayers[0].goals).toBe(1);

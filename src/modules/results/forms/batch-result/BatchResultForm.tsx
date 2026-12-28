@@ -81,7 +81,7 @@ export default function BatchResultForm({
   } = useResultInputs(currentCompetitionId, fixedSeasonQueryId || currentSeasonId);
 
   const showGameWeek = Boolean(currentCompetitionId);
-  const gameWeekLabel = isCup ? t('LABELS.ROUND') : t('FORM.LABELS.GAME_WEEK');
+  const gameWeekLabel = isCup ? t('LABELS.ROUND') : t('FORMS.LABELS.GAME_WEEK');
   const removedCount =
     originalCount !== undefined
       ? originalCount - matches.filter((m: MatchRow) => m._id).length
@@ -111,14 +111,14 @@ export default function BatchResultForm({
       <ControlledDateInput
         control={control}
         name="date"
-        label={t('FORM.LABELS.DATE')}
+        label={t('FORMS.LABELS.DATE')}
         disableFuture={false}
         required={requiredFields.date}
       />
       <ControlledSelectInput
         control={control}
         name="orgSeasonId"
-        label={t('FORM.LABELS.SEASON')}
+        label={t('FORMS.LABELS.SEASON')}
         options={orgSeasonOptions}
         required={requiredFields.orgSeasonId}
         disabled={!!fixedSeasonQueryId}
@@ -126,7 +126,7 @@ export default function BatchResultForm({
       <ControlledSelectInput
         control={control}
         name="competitionId"
-        label={t('FORM.LABELS.COMPETITION')}
+        label={t('FORMS.LABELS.COMPETITION')}
         options={competitionOptions || []}
         required={requiredFields.competitionId}
         disabled={!!fixedSeasonQueryId}

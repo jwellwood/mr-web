@@ -1,25 +1,4 @@
 {
-  "PAGES": {
-    "AWARD": "Premio",
-    "ADD_AWARD": "Agregar Premio de Temporada",
-    "EDIT_AWARD": "Editar Premio de Temporada"
-  },
-  "LINKS": {
-    "EDIT_AWARD": "Editar Premio"
-  },
-  "FORM": {
-    "SUMMARY": "Puede agregar premios para los jugadores que están asociados con la temporada. Si tiene un premio que no está asociado con un jugador, puede agregarlo como un comentario para que se muestre en el resumen de premios de la temporada.",
-    "LABELS": {
-      "AWARD_NAME": "Nombre del Premio",
-      "AWARD_NAME_PLACEHOLDER": "ej. Jugador de la Temporada",
-      "WINNERS": "Ganadores",
-      "VALUE": "Valor",
-      "COMMENT": "Comentario"
-    },
-    "HELPERS": {
-      "VALUE": "Use este campo para asignar un valor al premio. Esto se puede usar para premios que tienen un valor numérico, como la mayoría de los goles, etc."
-    }
-  },
   "ALERTS": {
     "ADD_AWARD": {
       "SUCCESS": "Premio agregado con éxito.",
@@ -34,11 +13,31 @@
       "ERROR": "Hubo un problema."
     }
   },
-  "VALIDATION": {
-    "NAME_REQUIRED": "El nombre del premio es obligatorio",
-    "NAME_MAX": "El nombre del premio no puede superar los 50 caracteres"
-  },
   "NO_DATA": {
     "AWARDS": "Aún no hay premios"
+  },
+  "PAGE": {
+    "AWARD": "Premio",
+    "ADD_AWARD": "Agregar Premio de Temporada",
+    "EDIT_AWARD": "Editar Premio de Temporada"
+  },
+  "FORMS": {
+    "SUMMARY": "Puede agregar premios para los jugadores que están asociados con la temporada. Si tiene un premio que no está asociado con un jugador, puede agregarlo como un comentario para que se muestre en el resumen de premios de la temporada.",
+    "LABELS": {
+      "AWARD_NAME": "Nombre del Premio",
+      "WINNERS": "Ganadores",
+      "VALUE": "Valor",
+      "COMMENT": "Comentario"
+    },
+    "HELPERS": {
+      "VALUE": "Use este campo para asignar un valor al premio. Esto se puede usar para premios que tienen un valor numérico, como la mayoría de los goles, etc."
+    },
+    "PLACEHOLDERS": {
+      "AWARD_NAME": "ej. Jugador de la Temporada"
+    },
+    "VALIDATION": {
+      "NAME_REQUIRED": "El nombre del premio es obligatorio",
+      "NAME_MAX": "El nombre del premio no puede superar los 50 caracteres"
+    }
   }
 }

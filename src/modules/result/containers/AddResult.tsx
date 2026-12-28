@@ -24,7 +24,7 @@ export default function AddResult(props: Props) {
 
   return (
     <FormModal
-      title={t('PAGES.ADD')}
+      title={t('PAGE.ADD')}
       onRequestClose={close => {
         if (!submitting) close();
       }}

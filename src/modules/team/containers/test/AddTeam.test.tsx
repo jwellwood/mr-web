@@ -115,14 +115,14 @@ describe('AddTeam', () => {
     ]);
 
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/FORM\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/FORMS\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
     expect(fetchOrg).not.toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_TEAM' }));
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
-    expect(screen.queryByLabelText(/FORM\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
-    const name = await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/);
-    expect(screen.getByLabelText(/FORM\.LABELS\.CITY/)).toHaveValue('London');
-    expect(screen.getByRole('combobox', { name: 'FORM.LABELS.COUNTRY' })).toHaveTextContent(
+    expect(screen.queryByLabelText(/FORMS\.LABELS\.TEAM_NAME/)).not.toBeInTheDocument();
+    const name = await screen.findByLabelText(/FORMS\.LABELS\.TEAM_NAME/);
+    expect(screen.getByLabelText(/FORMS\.LABELS\.CITY/)).toHaveValue('London');
+    expect(screen.getByRole('combobox', { name: 'FORMS.LABELS.COUNTRY' })).toHaveTextContent(
       'United Kingdom'
     );
 
@@ -165,8 +165,8 @@ describe('AddTeam', () => {
       },
     ]);
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
-    await user.type(await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/), 'United');
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_TEAM' }));
+    await user.type(await screen.findByLabelText(/FORMS\.LABELS\.TEAM_NAME/), 'United');
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     await waitFor(() => expect(submit).toBeEnabled());
     await user.click(submit);
@@ -186,9 +186,9 @@ describe('AddTeam', () => {
     const user = userEvent.setup();
     renderAddTeam([{ request: orgRequest, error: new Error('Organization unavailable') }]);
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_TEAM' }));
     expect(await screen.findByText('Organization unavailable')).toBeInTheDocument();
-    expect(screen.getByLabelText(/FORM\.LABELS\.TEAM_NAME/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/FORMS\.LABELS\.TEAM_NAME/)).toBeInTheDocument();
   });
 
   it('keeps the form open and shows an error when a list refresh fails', async () => {
@@ -213,8 +213,8 @@ describe('AddTeam', () => {
       { request: { query: FETCH_TEAMS_BY_USER }, result: { data: { teams: [] } } },
     ]);
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TEAM' }));
-    await user.type(await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/), 'United');
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_TEAM' }));
+    await user.type(await screen.findByLabelText(/FORMS\.LABELS\.TEAM_NAME/), 'United');
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     await waitFor(() => expect(submit).toBeEnabled());
     await user.click(submit);

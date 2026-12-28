@@ -32,7 +32,7 @@ export default function DeleteAccount() {
 
   return (
     <DeleteModal
-      title={t('ALERTS.DELETE_ACCOUNT.TITLE')}
+      title={t('PAGE.DELETE_ACCOUNT')}
       onDelete={onDelete}
       loading={loading}
       error={error}

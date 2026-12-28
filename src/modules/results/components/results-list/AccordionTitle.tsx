@@ -34,10 +34,10 @@ export default function AccordionTitle({ gameWeek, gwResults, statusCounts }: Pr
         <CustomTypography color="data" bold>
           {isCup
             ? `${getCupRoundLabel(Number(gameWeek), totalRounds ?? 0, t)} `
-            : `${t('ROUND')} ${gameWeek} `}{' '}
+            : `${t('LABELS.ROUND')} ${gameWeek} `}{' '}
           {' - '}
           <CustomTypography color="label">
-            {`${nonByeGames.length} ${t('GAME')}${nonByeGames.length !== 1 ? 's' : ''}`}
+            {`${nonByeGames.length} ${t('LABELS.GAME')}${nonByeGames.length !== 1 ? 's' : ''}`}
           </CustomTypography>
         </CustomTypography>
       </div>

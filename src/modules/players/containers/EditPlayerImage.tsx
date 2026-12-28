@@ -20,7 +20,7 @@ export default function EditPlayerImage({ playerId }: Props) {
   const { t } = useTranslation('players');
 
   return (
-    <FormModal title={t('PAGES.EDIT_PLAYER_PHOTO')}>
+    <FormModal title={t('PAGE.EDIT_PLAYER_PHOTO')}>
       {close => <EditPlayerImageContent playerId={playerId} close={close} />}
     </FormModal>
   );

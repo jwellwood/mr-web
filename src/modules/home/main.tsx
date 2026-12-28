@@ -9,7 +9,7 @@ export default function HomeContainer() {
   const { t } = useTranslation('home');
   const buttonElement = (type: 'team' | 'org') => (
     <CustomButton variant={type === 'team' ? 'contained' : 'outlined'} color="primary">
-      {type === 'team' ? t('SEARCH.TEAM') : t('SEARCH.ORG')}
+      {type === 'team' ? t('BUTTONS.SEARCH_TEAM') : t('BUTTONS.SEARCH_ORG')}
     </CustomButton>
   );
 

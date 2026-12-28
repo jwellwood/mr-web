@@ -48,26 +48,26 @@ export default function OrgForm({
       <ControlledTextInput
         control={control}
         name="name"
-        label={t('FORM.LABELS.NAME')}
+        label={t('FORMS.LABELS.NAME')}
         required={requiredFields.name}
       />
       <ControlledDateInput
         control={control}
         name="yearFounded"
-        label={t('FORM.LABELS.YEAR_FOUNDED')}
+        label={t('FORMS.LABELS.YEAR_FOUNDED')}
         view="year"
         required={requiredFields.yearFounded}
       />
       <ControlledTextInput
         control={control}
         name="city"
-        label={t('FORM.LABELS.CITY')}
+        label={t('FORMS.LABELS.CITY')}
         required={requiredFields.city}
       />
       <ControlledSelectInput
         control={control}
         name="country"
-        label={t('FORM.LABELS.COUNTRY')}
+        label={t('FORMS.LABELS.COUNTRY')}
         options={countryOptions}
         required={requiredFields.country}
       />

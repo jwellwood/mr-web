@@ -52,7 +52,7 @@ export default function PlayerTabs() {
   ];
 
   return (
-    <PageContainer title={t('PAGES.PLAYER')}>
+    <PageContainer title={t('PAGE.PLAYER')}>
       <>
         <Player />
         {isTeamAuth && playerId && <EditPlayer playerId={playerId} />}

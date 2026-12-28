@@ -44,7 +44,7 @@ export default function TeamPage() {
   ];
 
   return (
-    <PageContainer title={t('PAGES.TEAM')}>
+    <PageContainer title={t('PAGE.TEAM')}>
       <CustomTabs type={TAB_TYPES.TEAM} tabs={tabs} level="primary" />
     </PageContainer>
   );

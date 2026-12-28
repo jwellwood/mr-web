@@ -17,7 +17,7 @@ export default function ValidatedEmail({ data }: Props) {
   return (
     <CustomStack spacing={3}>
       <CustomTypography color={success ? 'primary' : 'error'}>
-        {success ? t('EMAIL_VALIDATION.SUCCESS') : t('EMAIL_VALIDATION.ERROR')}
+        {success ? t('MESSAGES.EMAIL_VALIDATION.SUCCESS') : t('MESSAGES.EMAIL_VALIDATION.ERROR')}
       </CustomTypography>
       <AppIcon
         icon={success ? 'check' : 'cross'}

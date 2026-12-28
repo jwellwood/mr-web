@@ -40,7 +40,7 @@ export default function MatchRecordsView({ data, loading, error }: Props) {
             </SectionContainer>
           );
         })}
-        <SectionContainer title={t('SECTIONS.STREAKS')}>
+        <SectionContainer title={t('HEADERS.STREAKS')}>
           <MatchesStreaks />
         </SectionContainer>
       </>

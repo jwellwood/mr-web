@@ -53,13 +53,13 @@ export default function PlayerForm({
       <ControlledTextInput
         control={control}
         name="name"
-        label={t('FORM.LABELS.NAME')}
+        label={t('FORMS.LABELS.NAME')}
         required={requiredFields.name}
       />
       <ControlledSelectInput
         control={control}
         name="nationality"
-        label={t('FORM.LABELS.NATIONALITY')}
+        label={t('FORMS.LABELS.NATIONALITY')}
         options={countryOptions}
         required={requiredFields.nationality}
       />
@@ -68,7 +68,7 @@ export default function PlayerForm({
           <ControlledDateInput
             control={control}
             name="dateOfBirth"
-            label={t('FORM.LABELS.DATE_OF_BIRTH')}
+            label={t('FORMS.LABELS.DATE_OF_BIRTH')}
             required={requiredFields.dateOfBirth}
           />
         </CustomGridItem>
@@ -76,7 +76,7 @@ export default function PlayerForm({
           <ControlledDateInput
             control={control}
             name="yearJoined"
-            label={t('FORM.LABELS.YEAR_JOINED')}
+            label={t('FORMS.LABELS.YEAR_JOINED')}
             required={requiredFields.yearJoined}
             view="year"
           />
@@ -87,7 +87,7 @@ export default function PlayerForm({
           <ControlledSelectInput
             control={control}
             name="position"
-            label={t('FORM.LABELS.POSITION')}
+            label={t('FORMS.LABELS.POSITION')}
             required={requiredFields.position}
             options={positionOptions}
           />
@@ -96,7 +96,7 @@ export default function PlayerForm({
           <ControlledSelectInput
             control={control}
             name="squadNumber"
-            label={t('FORM.LABELS.SQUAD_NUMBER')}
+            label={t('FORMS.LABELS.SQUAD_NUMBER')}
             required={requiredFields.squadNumber}
             options={getNumberOptions(99)}
           />
@@ -106,30 +106,30 @@ export default function PlayerForm({
         control={control}
         name="seasonIds"
         options={seasonOptions}
-        label={t('FORM.LABELS.SEASONS')}
+        label={t('FORMS.LABELS.SEASONS')}
         required={requiredFields.seasonIds}
       />
       <ControlledSwitchInput
         control={control}
         name="isCaptain"
-        label={t('FORM.LABELS.IS_CAPTAIN')}
+        label={t('FORMS.LABELS.IS_CAPTAIN')}
       />
       <ControlledSwitchInput
         control={control}
         name="isViceCaptain"
-        label={t('FORM.LABELS.IS_VICE_CAPTAIN')}
+        label={t('FORMS.LABELS.IS_VICE_CAPTAIN')}
       />
       <ControlledSwitchInput
         control={control}
         name="isHallOfFame"
-        label={t('FORM.LABELS.IS_HALL_OF_FAME')}
+        label={t('FORMS.LABELS.IS_HALL_OF_FAME')}
       />
       {isHallOfFame && (
         <ControlledTextInput
           control={control}
           name="description"
-          label={t('FORM.LABELS.DESCRIPTION')}
-          helperText={t('FORM.HELPERS.DESCRIPTION')}
+          label={t('FORMS.LABELS.DESCRIPTION')}
+          helperText={t('FORMS.HELPERS.DESCRIPTION')}
           required={requiredFields.description}
         />
       )}

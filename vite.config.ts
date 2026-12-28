@@ -26,8 +26,9 @@ export default defineConfig(({ mode }) => {
       setupFiles: './vitest.setup.ts',
       css: true,
       // Worker start has a fixed 60s timeout; fewer workers avoids CPU starvation during coverage runs
-      maxWorkers: '50%',
+      maxWorkers: 2,
       testTimeout: 20000,
+      hookTimeout: 20000,
       coverage: {
         provider: 'v8',
         reporter: ['text', 'json', 'html', 'clover'],

@@ -104,8 +104,8 @@ function renderSeasons({
 
 async function openEdit(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: /2023\/24/ }));
-  await user.click(await screen.findByRole('button', { name: 'PAGES.EDIT_SEASON' }));
-  return screen.findByLabelText(/FORM\.LABELS\.COMMENT/);
+  await user.click(await screen.findByRole('button', { name: 'PAGE.EDIT_SEASON' }));
+  return screen.findByLabelText(/FORMS\.LABELS\.COMMENT/);
 }
 
 async function submitEdit(user: ReturnType<typeof userEvent.setup>) {
@@ -124,11 +124,11 @@ afterEach(() => {
 describe('team season modals', () => {
   it('only shows Add to a team administrator, including in the empty state', () => {
     renderSeasons({ adminTeamIds: ['team-2'], positions: [] });
-    expect(screen.queryByRole('button', { name: 'PAGES.ADD_SEASON' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.ADD_SEASON' })).not.toBeInTheDocument();
     cleanup();
 
     renderSeasons({ positions: [] });
-    expect(screen.getByRole('button', { name: 'PAGES.ADD_SEASON' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PAGE.ADD_SEASON' })).toBeInTheDocument();
     expect(screen.getByText('NO_DATA.SEASONS')).toBeInTheDocument();
   });
 
@@ -137,12 +137,12 @@ describe('team season modals', () => {
     renderSeasons({ adminTeamIds: ['team-2'] });
     await user.click(screen.getByRole('button', { name: /2023\/24/ }));
     expect(await screen.findByText('HEADERS.SUMMARY')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'PAGES.EDIT_SEASON' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.EDIT_SEASON' })).not.toBeInTheDocument();
     cleanup();
 
     renderSeasons();
     await user.click(screen.getByRole('button', { name: /2023\/24/ }));
-    expect(await screen.findByRole('button', { name: 'PAGES.EDIT_SEASON' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'PAGE.EDIT_SEASON' })).toBeInTheDocument();
   });
 
   it('adds a season and closes the modal after success', async () => {
@@ -161,8 +161,8 @@ describe('team season modals', () => {
       ],
     });
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_SEASON' }));
-    const comment = await screen.findByLabelText(/FORM\.LABELS\.COMMENT/);
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_SEASON' }));
+    const comment = await screen.findByLabelText(/FORMS\.LABELS\.COMMENT/);
     await user.type(comment, 'New season');
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     await waitFor(() => expect(submit).toBeEnabled());
@@ -183,14 +183,14 @@ describe('team season modals', () => {
       ],
     });
 
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_SEASON' }));
-    await user.type(await screen.findByLabelText(/FORM\.LABELS\.COMMENT/), 'New season');
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_SEASON' }));
+    await user.type(await screen.findByLabelText(/FORMS\.LABELS\.COMMENT/), 'New season');
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     await waitFor(() => expect(submit).toBeEnabled());
     await user.click(submit);
 
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.COMMENT/)).toHaveValue('New season');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.COMMENT/)).toHaveValue('New season');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
@@ -236,7 +236,7 @@ describe('team season modals', () => {
     await submitEdit(user);
 
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.COMMENT/)).toHaveValue('Updated comment');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.COMMENT/)).toHaveValue('Updated comment');
   });
 
   it('deletes a season and closes the edit modal', async () => {

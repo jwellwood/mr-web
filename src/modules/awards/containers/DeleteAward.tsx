@@ -36,6 +36,6 @@ export default function DeleteAward({ awardId, seasonId, onDeleted }: Props) {
   };
 
   return (
-    <DeleteModal title={t('PAGES.AWARD')} error={error} onDelete={onDelete} loading={loading} />
+    <DeleteModal title={t('PAGE.AWARD')} error={error} onDelete={onDelete} loading={loading} />
   );
 }

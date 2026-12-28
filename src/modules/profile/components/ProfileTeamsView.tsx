@@ -69,7 +69,7 @@ export default function ProfileTeamsView({ data, loading, error }: Props) {
             </SectionContainer>
           ))
         ) : (
-          <NoDataText>{t('NO_RESULTS.TEAM.TITLE')}</NoDataText>
+          <NoDataText>{t('NO_DATA.TEAM')}</NoDataText>
         )}
       </>
     );
@@ -90,7 +90,7 @@ export default function ProfileTeamsView({ data, loading, error }: Props) {
 
   const renderContent = () => {
     if (!activeGrouped.length && !inactiveGrouped.length) {
-      return <NoDataText>{t('NO_RESULTS.TEAM.TITLE')}</NoDataText>;
+      return <NoDataText>{t('NO_DATA.TEAM')}</NoDataText>;
     }
     if (activeGrouped.length && !inactiveGrouped.length) {
       return ActiveTeams;

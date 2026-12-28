@@ -1,55 +1,16 @@
 {
-  "PAGES": {
-    "SEASON": "Season",
-    "ADD_SEASON": "Add Season",
-    "EDIT_SEASON": "Edit Season",
-    "SEASON_ADMIN": "Season Admin"
-  },
   "TABS": {
     "TABLES": "Tables",
-    "RESULTS": "Results",
-    "FIXTURES": "Fixtures",
-    "CONFIGURATION": "Configuration"
+    "FIXTURES": "Fixtures"
   },
   "LINKS": {
-    "ADD_RESULT": "Add Result",
-    "ADD_GAMEWEEK": "Add Round",
-    "EDIT_SEASON": "Edit Season",
-    "SEASON_ADMIN": "Season Admin",
     "SEE_MORE": "Go to Season"
   },
-  "FORM": {
-    "SUMMARY": "Add the teams and competitions that will be part of this season. Configure each competition in its Details tab.",
-    "LABELS": {
-      "YEAR_STARTED": "Year Started",
-      "YEAR_ENDED": "Year Ended",
-      "IS_CURRENT": "Is current season?",
-      "TEAMS": "Teams in this season",
-      "COMPETITIONS": "Competitions in this season",
-      "COMMENT": "Comment"
-    }
-  },
   "LIST": {
-    "NAME": "Name",
-    "START_DATE": "Start Date",
-    "END_DATE": "End Date",
-    "CURRENT_SEASON": "Current Season",
-    "PAST_SEASON": "Past Season",
     "NUM_TEAMS": "Number of Teams",
-    "NUM_COMPETITIONS": "Number of Competitions",
-    "YES": "Yes",
-    "NO": "No"
+    "NUM_COMPETITIONS": "Number of Competitions"
   },
   "CONFIG": {
-    "FORM": {
-      "HELPERS": {
-        "ROUNDS": "Add the number of rounds that will be played in this competition. For example, if there are 10 teams and each team play home and away, there will be 18 rounds (9 home and 9 away).",
-        "TEAMS": "Add the teams that will be part of this competition. You can also set starting points for each team.",
-        "SPLIT": "Select this if your table splits. You will see a line in the table after the position you select",
-        "PRIORITY": "The priority determines the order that the competitions will be displayed in the season"
-      }
-    },
-    "TYPE": "Type",
     "ROUNDS": "Rounds",
     "RELEGATION": "Relegation Positions",
     "RELEGATION_FORM": "Relegation Spots",
@@ -68,9 +29,14 @@
     "TEAM": "Team",
     "STARTING_POINTS": "Points",
     "ADD_TEAM": "Add Team",
-    "NO_TEAMS": "No teams added yet.",
-    "CUP": "Cup",
-    "LEAGUE": "League"
+    "FORMS": {
+      "HELPERS": {
+        "ROUNDS": "Add the number of rounds that will be played in this competition. For example, if there are 10 teams and each team play home and away, there will be 18 rounds (9 home and 9 away).",
+        "TEAMS": "Add the teams that will be part of this competition. You can also set starting points for each team.",
+        "SPLIT": "Select this if your table splits. You will see a line in the table after the position you select",
+        "PRIORITY": "The priority determines the order that the competitions will be displayed in the season"
+      }
+    }
   },
   "MESSAGES": {
     "INCLUDED": "Included: {{count}}"
@@ -98,6 +64,22 @@
     "UPDATE_COMP_CONFIG": {
       "SUCCESS": "Configuration updated successfully.",
       "ERROR": "There was an error updating the configuration. Please try again."
+    }
+  },
+  "PAGE": {
+    "SEASON": "Season",
+    "ADD_SEASON": "Add Season",
+    "EDIT_SEASON": "Edit Season"
+  },
+  "FORMS": {
+    "SUMMARY": "Add the teams and competitions that will be part of this season. Configure each competition in its Details tab.",
+    "LABELS": {
+      "YEAR_STARTED": "Year Started",
+      "YEAR_ENDED": "Year Ended",
+      "IS_CURRENT": "Is current season?",
+      "TEAMS": "Teams in this season",
+      "COMPETITIONS": "Competitions in this season",
+      "COMMENT": "Comment"
     }
   }
 }

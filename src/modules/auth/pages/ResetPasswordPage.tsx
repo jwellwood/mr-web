@@ -12,7 +12,7 @@ interface Props {
 export default function ResetPasswordPage({ loading, onSubmit }: Props) {
   const { t, i18n } = useTranslation('auth');
   return (
-    <PageContainer title={t('PAGES.RESET_PASSWORD_PAGE')}>
+    <PageContainer title={t('PAGE.RESET_PASSWORD_PAGE')}>
       <AuthLayout>
         <ResetPasswordForm
           key={i18n.language}

@@ -1,55 +1,16 @@
 {
-  "PAGES": {
-    "SEASON": "Temporada",
-    "ADD_SEASON": "Agregar Temporada",
-    "EDIT_SEASON": "Editar Temporada",
-    "SEASON_ADMIN": "Admin"
-  },
   "TABS": {
     "TABLES": "Tablas",
-    "RESULTS": "Resultados",
-    "FIXTURES": "Partidos",
-    "CONFIGURATION": "Configuración"
+    "FIXTURES": "Partidos"
   },
   "LINKS": {
-    "ADD_RESULT": "Agregar Resultado",
-    "ADD_GAMEWEEK": "Agregar Jornada",
-    "EDIT_SEASON": "Editar Temporada",
-    "SEASON_ADMIN": "Admin",
     "SEE_MORE": "Ir a Temporada"
   },
-  "FORM": {
-    "SUMMARY": "Agrega los equipos y competiciones que formarán parte de esta temporada. Configura cada competición en su pestaña Detalles.",
-    "LABELS": {
-      "YEAR_STARTED": "Año de Inicio",
-      "YEAR_ENDED": "Año de Fin",
-      "IS_CURRENT": "¿Es la temporada actual?",
-      "TEAMS": "Equipos en esta temporada",
-      "COMPETITIONS": "Competiciones en esta temporada",
-      "COMMENT": "Comentario"
-    }
-  },
   "LIST": {
-    "NAME": "Nombre",
-    "START_DATE": "Fecha de Inicio",
-    "END_DATE": "Fecha de Fin",
-    "CURRENT_SEASON": "Temporada Actual",
-    "PAST_SEASON": "Temporada Pasada",
     "NUM_TEAMS": "Número de Equipos",
-    "NUM_COMPETITIONS": "Número de Competiciones",
-    "YES": "Sí",
-    "NO": "No"
+    "NUM_COMPETITIONS": "Número de Competiciones"
   },
   "CONFIG": {
-    "FORM": {
-      "HELPERS": {
-        "ROUNDS": "Agrega el número de rondas que se jugarán en esta competición. Por ejemplo, si hay 10 equipos y cada equipo juega en casa y fuera, habrá 18 rondas (9 en casa y 9 fuera).",
-        "TEAMS": "Agrega los equipos que formarán parte de esta competición. También puedes establecer los puntos iniciales para cada equipo.",
-        "SPLIT": "Selecciona esto si tu tabla se divide. Verás una línea en la tabla después de la posición que selecciones",
-        "PRIORITY": "La prioridad determina el orden en que se mostrarán las competiciones en la temporada"
-      }
-    },
-    "TYPE": "Tipo",
     "ROUNDS": "Rondas",
     "RELEGATION": "Posiciones de Descenso",
     "RELEGATION_FORM": "Plazas de Descenso",
@@ -68,9 +29,14 @@
     "TEAM": "Equipo",
     "STARTING_POINTS": "Puntos",
     "ADD_TEAM": "Agregar Equipo",
-    "NO_TEAMS": "Aún no hay equipos agregados.",
-    "CUP": "Copa",
-    "LEAGUE": "Liga"
+    "FORMS": {
+      "HELPERS": {
+        "ROUNDS": "Agrega el número de rondas que se jugarán en esta competición. Por ejemplo, si hay 10 equipos y cada equipo juega en casa y fuera, habrá 18 rondas (9 en casa y 9 fuera).",
+        "TEAMS": "Agrega los equipos que formarán parte de esta competición. También puedes establecer los puntos iniciales para cada equipo.",
+        "SPLIT": "Selecciona esto si tu tabla se divide. Verás una línea en la tabla después de la posición que selecciones",
+        "PRIORITY": "La prioridad determina el orden en que se mostrarán las competiciones en la temporada"
+      }
+    }
   },
   "MESSAGES": {
     "INCLUDED": "Incluido"
@@ -98,6 +64,22 @@
     "UPDATE_COMP_CONFIG": {
       "SUCCESS": "Configuración actualizada correctamente.",
       "ERROR": "Hubo un error al actualizar la configuración. Por favor, inténtelo de nuevo."
+    }
+  },
+  "PAGE": {
+    "SEASON": "Temporada",
+    "ADD_SEASON": "Agregar Temporada",
+    "EDIT_SEASON": "Editar Temporada"
+  },
+  "FORMS": {
+    "SUMMARY": "Agrega los equipos y competiciones que formarán parte de esta temporada. Configura cada competición en su pestaña Detalles.",
+    "LABELS": {
+      "YEAR_STARTED": "Año de Inicio",
+      "YEAR_ENDED": "Año de Fin",
+      "IS_CURRENT": "¿Es la temporada actual?",
+      "TEAMS": "Equipos en esta temporada",
+      "COMPETITIONS": "Competiciones en esta temporada",
+      "COMMENT": "Comentario"
     }
   }
 }

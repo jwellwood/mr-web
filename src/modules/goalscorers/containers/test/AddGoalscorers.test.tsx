@@ -82,13 +82,13 @@ function renderContainer(mutationMock: {
 
 async function changeScorerAndSubmit(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: title.toUpperCase() }));
-  const player = await screen.findByRole('combobox', { name: 'FORM.LABELS.PLAYER' });
+  const player = await screen.findByRole('combobox', { name: 'FORMS.LABELS.PLAYER' });
   expect(player).toHaveTextContent('Alice');
-  expect(screen.getByRole('combobox', { name: 'FORM.LABELS.GOALS' })).toHaveTextContent('1');
+  expect(screen.getByRole('combobox', { name: 'FORMS.LABELS.GOALS' })).toHaveTextContent('1');
 
   await user.click(player);
   await user.click(screen.getByRole('option', { name: 'Bob' }));
-  await user.click(screen.getByRole('combobox', { name: 'FORM.LABELS.GOALS' }));
+  await user.click(screen.getByRole('combobox', { name: 'FORMS.LABELS.GOALS' }));
   await user.click(screen.getByRole('option', { name: '2' }));
 
   const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
@@ -105,7 +105,9 @@ describe('AddGoalscorers', () => {
     await changeScorerAndSubmit(user);
 
     await waitFor(() =>
-      expect(screen.queryByRole('combobox', { name: 'FORM.LABELS.PLAYER' })).not.toBeInTheDocument()
+      expect(
+        screen.queryByRole('combobox', { name: 'FORMS.LABELS.PLAYER' })
+      ).not.toBeInTheDocument()
     );
     expect(screen.getByText(title)).toBeInTheDocument();
 

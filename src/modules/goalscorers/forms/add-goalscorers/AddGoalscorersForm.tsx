@@ -85,7 +85,7 @@ export default function AddGoalscorersForm({
               <ControlledSelectInput
                 control={control}
                 name={`goalscorers.${index}.playerId`}
-                label={t('FORM.LABELS.PLAYER')}
+                label={t('FORMS.LABELS.PLAYER')}
                 options={availablePlayerOptions}
                 required
               />
@@ -94,7 +94,7 @@ export default function AddGoalscorersForm({
               <ControlledSelectInput
                 control={control}
                 name={`goalscorers.${index}.goals`}
-                label={t('FORM.LABELS.GOALS')}
+                label={t('FORMS.LABELS.GOALS')}
                 options={getNumberOptions(maxGoals, 1)}
                 required
               />

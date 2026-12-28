@@ -8,12 +8,12 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const ChangePasswordSchema = z
   .object({
     password: z.string(),
-    newPassword: z.string().min(6, t('VALIDATION.password.new', { min: 6 })),
-    confirmPassword: z.string().min(6, t('VALIDATION.password.confirm', { min: 6 })),
+    newPassword: z.string().min(6, t('VALIDATION.PASSWORD.NEW', { min: 6 })),
+    confirmPassword: z.string().min(6, t('VALIDATION.PASSWORD.CONFIRM', { min: 6 })),
   })
   .refine(data => data.newPassword === data.confirmPassword, {
     path: ['confirmPassword'],
-    message: t('VALIDATION.password.no_match'),
+    message: t('VALIDATION.PASSWORD.NO_MATCH'),
   });
 
 export const requiredFields = getRequiredFields(ChangePasswordSchema);

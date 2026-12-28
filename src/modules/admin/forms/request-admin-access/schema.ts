@@ -6,7 +6,7 @@ const t = (key: string, options?: Record<string, unknown>) =>
   i18n.t(key, { ns: 'inputs', ...options });
 
 export const RequestAccessSchema = z.object({
-  accessCode: z.string().min(6, t('VALIDATION.too_small', { min: 6 })),
+  accessCode: z.string().min(6, t('VALIDATION.TOO_SMALL', { min: 6 })),
 });
 
 export const requiredFields = getRequiredFields(RequestAccessSchema);

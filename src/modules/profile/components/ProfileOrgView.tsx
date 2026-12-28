@@ -42,7 +42,7 @@ export default function ProfileOrgsView({ data, loading, error }: Props) {
       {error ? null : links.length ? (
         <LinksList links={links} loading={loading} />
       ) : (
-        <NoDataText>{t('NO_RESULTS.ORGANIZATION.TITLE')}</NoDataText>
+        <NoDataText>{t('NO_DATA.ORGANIZATION')}</NoDataText>
       )}
     </EntityListWrapper>
   );

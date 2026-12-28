@@ -30,7 +30,7 @@ export default function OpponentsFiltersForm({ onSubmit, onReset, defaultValues 
         <FormContainer
           loading={false}
           onSubmit={handleSubmit(values => submitHandler(values, close))}
-          submitBtn={{ text: t('FORM.BUTTONS.APPLY'), confirm: { show: false } }}
+          submitBtn={{ text: t('FORMS.BUTTONS.APPLY'), confirm: { show: false } }}
           onReset={resetForm}
         >
           <ControlledSwitchInput

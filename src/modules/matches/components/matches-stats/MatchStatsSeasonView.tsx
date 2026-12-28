@@ -32,7 +32,7 @@ export default function MatchStatsSeasonView({ data, loading, error, seasonReady
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.CURRENT_SEASON')}>
+    <SectionContainer title={t('HEADERS.CURRENT_SEASON')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

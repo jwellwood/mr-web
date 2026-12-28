@@ -38,7 +38,7 @@ describe('AddGoalscorersForm', () => {
     renderForm();
 
     await user.click(screen.getByRole('button', { name: 'BUTTONS.ADD_GOALSCORER' }));
-    const players = screen.getAllByRole('combobox', { name: 'FORM.LABELS.PLAYER' });
+    const players = screen.getAllByRole('combobox', { name: 'FORMS.LABELS.PLAYER' });
     expect(players).toHaveLength(2);
 
     const row = players[0].closest('.MuiGrid-container');
@@ -46,7 +46,7 @@ describe('AddGoalscorersForm', () => {
     if (!removeControl) throw new Error('Goalscorer remove control not found');
     await user.click(removeControl);
 
-    expect(screen.getAllByRole('combobox', { name: 'FORM.LABELS.PLAYER' })).toHaveLength(1);
+    expect(screen.getAllByRole('combobox', { name: 'FORMS.LABELS.PLAYER' })).toHaveLength(1);
   });
 
   it('restricts player and goal options and submits the assigned scorers', async () => {
@@ -55,17 +55,17 @@ describe('AddGoalscorersForm', () => {
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
     expect(submit).toBeDisabled();
 
-    await user.click(screen.getByRole('combobox', { name: 'FORM.LABELS.PLAYER' }));
+    await user.click(screen.getByRole('combobox', { name: 'FORMS.LABELS.PLAYER' }));
     await user.click(screen.getByRole('option', { name: 'Alice' }));
     await user.click(screen.getByRole('button', { name: 'BUTTONS.ADD_GOALSCORER' }));
     expect(submit).toBeDisabled();
 
-    await user.click(screen.getAllByRole('combobox', { name: 'FORM.LABELS.PLAYER' })[1]);
+    await user.click(screen.getAllByRole('combobox', { name: 'FORMS.LABELS.PLAYER' })[1]);
     const playerList = screen.getByRole('listbox');
     expect(within(playerList).queryByRole('option', { name: 'Alice' })).not.toBeInTheDocument();
     await user.click(within(playerList).getByRole('option', { name: 'Bob' }));
 
-    await user.click(screen.getAllByRole('combobox', { name: 'FORM.LABELS.GOALS' })[0]);
+    await user.click(screen.getAllByRole('combobox', { name: 'FORMS.LABELS.GOALS' })[0]);
     const goalsList = screen.getByRole('listbox');
     expect(within(goalsList).queryByRole('option', { name: '3' })).not.toBeInTheDocument();
     await user.click(within(goalsList).getByRole('option', { name: '2' }));

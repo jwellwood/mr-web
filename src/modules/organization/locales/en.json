@@ -1,12 +1,4 @@
 {
-  "PAGES": {
-    "ORG": "League",
-    "ADMIN": "Admin",
-    "ADD": "Add League",
-    "EDIT": "Edit League",
-    "EDIT_BADGE": "Edit Badge",
-    "DELETE": "Delete League"
-  },
   "BUTTONS": {
     "ADMIN": "ADMIN"
   },
@@ -19,16 +11,8 @@
     "COMPETITIONS": "Competitions",
     "GOALSCORERS": "Goalscorers",
     "DETAILS": "Details",
-    "USERS": "Users",
     "ACTIVE": "Active",
     "INACTIVE": "Inactive"
-  },
-  "LINKS": {
-    "ADD_TEAM": "Add Team",
-    "ADD_COMPETITION": "Add Competition",
-    "ADD_SEASON": "Add Season",
-    "EDIT_ORGANIZATION": "Edit Organization",
-    "EDIT_ORG_BADGE": "Edit Org Badge"
   },
   "CHECKLIST": {
     "TITLE": "Setup checklist",
@@ -48,15 +32,7 @@
       "COMP_CONFIG": {
         "LABEL": "Configure each competition",
         "SECONDARY": "{{value}}/{{total}} valid configurations added"
-      },
-      "RESULTS": {
-        "LABEL": "Add results/rounds",
-        "SECONDARY": "{{value}} added"
       }
-    },
-    "STATUS": {
-      "COMPLETED": "Completed",
-      "PENDING": "Pending"
     }
   },
   "ALERTS": {
@@ -68,25 +44,27 @@
       "SUCCESS": "Organization updated successfully!",
       "ERROR": "Something went wrong"
     },
-    "EDIT_BADGE": {
-      "ERROR": "Something went wrong"
-    },
     "DELETE": {
       "SUCCESS": "Organization deleted successfully!",
       "ERROR": "Something went wrong"
     }
   },
-  "FORM": {
+  "NO_DATA": {
+    "ACTIVE_TEAMS": "No active teams",
+    "INACTIVE_TEAMS": "No inactive teams"
+  },
+  "PAGE": {
+    "ORG": "League",
+    "ADD": "Add League",
+    "EDIT": "Edit League",
+    "EDIT_BADGE": "Edit Badge"
+  },
+  "FORMS": {
     "LABELS": {
       "NAME": "Organization Name",
       "YEAR_FOUNDED": "Year Founded",
       "CITY": "City",
       "COUNTRY": "Country"
     }
-  },
-
-  "MESSAGES": {
-    "NO_ACTIVE_TEAMS": "No active teams",
-    "NO_INACTIVE_TEAMS": "No inactive teams"
   }
 }

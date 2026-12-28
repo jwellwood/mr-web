@@ -28,7 +28,7 @@ export default function EditAward({ award, seasonId, onDeleted }: Props) {
   const { t } = useTranslation('awards');
 
   return (
-    <FormModal title={t('PAGES.EDIT_AWARD')}>
+    <FormModal title={t('PAGE.EDIT_AWARD')}>
       {close => (
         <EditAwardContent award={award} seasonId={seasonId} onDeleted={onDeleted} close={close} />
       )}

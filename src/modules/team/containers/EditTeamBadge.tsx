@@ -14,7 +14,7 @@ export default function EditTeamBadge() {
   const { t } = useTranslation('team');
 
   return (
-    <FormModal title={t('PAGES.EDIT_TEAM_BADGE')}>
+    <FormModal title={t('PAGE.EDIT_TEAM_BADGE')}>
       {close => <EditTeamBadgeContent close={close} />}
     </FormModal>
   );

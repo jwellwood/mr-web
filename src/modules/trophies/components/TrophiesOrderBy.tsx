@@ -17,9 +17,9 @@ export default function TrophiesOrderBy({ trophies, loading }: Props) {
   const { t } = useTranslation('trophies');
   const [order, setOrder] = useState('date');
   const options: ISelectOptions[] = [
-    { label: t('ORDER.DATE'), value: 'date' },
-    { label: t('ORDER.COMPETITION'), value: 'competition' },
-    { label: t('ORDER.TYPE'), value: 'trophyType' },
+    { label: t('FILTERS.ORDER.DATE'), value: 'date' },
+    { label: t('FILTERS.ORDER.COMPETITION'), value: 'competition' },
+    { label: t('FILTERS.ORDER.TYPE'), value: 'trophyType' },
   ];
 
   const onChange = (event: { target: { value: string | number } }) => {
@@ -47,7 +47,7 @@ export default function TrophiesOrderBy({ trophies, loading }: Props) {
     <SectionContainer>
       <SelectInput
         inputName="trophiesOrder"
-        label={t('ORDER.LABEL')}
+        label={t('FILTERS.ORDER.LABEL')}
         onChange={onChange}
         options={options}
         errors={[]}

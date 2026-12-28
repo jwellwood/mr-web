@@ -30,7 +30,7 @@ export default function SearchForm({ defaultValues, onSubmit, loading, error, ty
     <FormContainer
       onSubmit={handleSubmit(onSubmit)}
       onReset={() => reset({ teamName: '' })}
-      submitBtn={{ text: t('SEARCH.BUTTON'), disabled: !isValid, confirm: { show: false } }}
+      submitBtn={{ text: t('BUTTONS.SEARCH'), disabled: !isValid, confirm: { show: false } }}
       loading={loading}
       error={error}
       minWidth={200} // 300 is too wide for mobile, 200 makes it use 100%
@@ -38,7 +38,7 @@ export default function SearchForm({ defaultValues, onSubmit, loading, error, ty
       <ControlledTextInput
         control={control}
         name="teamName"
-        label={type === 'org' ? t('LABELS.ORG_NAME') : t('LABELS.TEAM_NAME')}
+        label={type === 'org' ? t('FORMS.LABELS.ORG_NAME') : t('FORMS.LABELS.TEAM_NAME')}
       />
     </FormContainer>
   );

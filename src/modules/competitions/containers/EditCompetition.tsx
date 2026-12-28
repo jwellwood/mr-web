@@ -25,7 +25,7 @@ export default function EditCompetition(props: Props) {
   const { t } = useTranslation('competitions');
 
   return (
-    <FormModal title={t('PAGES.EDIT_COMPETITION')}>
+    <FormModal title={t('PAGE.EDIT_COMPETITION')}>
       {close => <EditCompetitionContent {...props} close={close} />}
     </FormModal>
   );

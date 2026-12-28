@@ -127,8 +127,8 @@ function renderAwards({
 
 async function openEdit(user: ReturnType<typeof userEvent.setup>) {
   await user.click(await screen.findByRole('button', { name: /Player of the Year/ }));
-  await user.click(await screen.findByRole('button', { name: 'PAGES.EDIT_AWARD' }));
-  return screen.findByLabelText(/FORM\.LABELS\.COMMENT/);
+  await user.click(await screen.findByRole('button', { name: 'PAGE.EDIT_AWARD' }));
+  return screen.findByLabelText(/FORMS\.LABELS\.COMMENT/);
 }
 
 afterEach(() => {
@@ -151,10 +151,10 @@ describe('award modals', () => {
   it('only offers add to the team administrator in an empty season', async () => {
     renderAwards({ admin: false, empty: true });
     expect(await screen.findByText('NO_DATA.AWARDS')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'PAGES.ADD_AWARD' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.ADD_AWARD' })).not.toBeInTheDocument();
     cleanup();
     renderAwards({ empty: true });
-    expect(await screen.findByRole('button', { name: 'PAGES.ADD_AWARD' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'PAGE.ADD_AWARD' })).toBeInTheDocument();
   });
 
   it.each(['season', 'season-page'] as const)(
@@ -165,11 +165,11 @@ describe('award modals', () => {
       await user.click(await screen.findByRole('button', { name: /Player of the Year/ }));
       const dialog = await screen.findByRole('dialog');
       expect(await within(dialog).findByText('Original comment')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'PAGES.EDIT_AWARD' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'PAGE.EDIT_AWARD' })).not.toBeInTheDocument();
       cleanup();
       renderAwards({ view });
       await user.click(await screen.findByRole('button', { name: /Player of the Year/ }));
-      expect(await screen.findByRole('button', { name: 'PAGES.EDIT_AWARD' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'PAGE.EDIT_AWARD' })).toBeInTheDocument();
     }
   );
 
@@ -183,7 +183,7 @@ describe('award modals', () => {
       expect(await within(dialog).findByText('Alex - 2023/24')).toBeInTheDocument();
       expect(within(dialog).getByText('Original comment')).toBeInTheDocument();
       expect(
-        within(dialog).queryByRole('button', { name: 'PAGES.EDIT_AWARD' })
+        within(dialog).queryByRole('button', { name: 'PAGE.EDIT_AWARD' })
       ).not.toBeInTheDocument();
     }
   );
@@ -206,14 +206,14 @@ describe('award modals', () => {
         { ...awardsMock, result: refetch },
       ],
     });
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_AWARD' }));
-    await user.type(await screen.findByLabelText(/FORM\.LABELS\.AWARD_NAME/), 'MVP');
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_AWARD' }));
+    await user.type(await screen.findByLabelText(/FORMS\.LABELS\.AWARD_NAME/), 'MVP');
     await user.click(screen.getByRole('button', { name: 'BUTTONS.SUBMIT' }));
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('success'));
     await waitFor(() => expect(refetch).toHaveBeenCalled());
     expect(variables).toHaveBeenCalled();
     await waitFor(() =>
-      expect(screen.queryByLabelText(/FORM\.LABELS\.AWARD_NAME/)).not.toBeInTheDocument()
+      expect(screen.queryByLabelText(/FORMS\.LABELS\.AWARD_NAME/)).not.toBeInTheDocument()
     );
   });
 
@@ -224,11 +224,11 @@ describe('award modals', () => {
       empty: true,
       mocks: [{ request: { query: ADD_AWARD, variables: () => true }, error: new Error('Failed') }],
     });
-    await user.click(screen.getByRole('button', { name: 'PAGES.ADD_AWARD' }));
-    await user.type(await screen.findByLabelText(/FORM\.LABELS\.AWARD_NAME/), 'MVP');
+    await user.click(screen.getByRole('button', { name: 'PAGE.ADD_AWARD' }));
+    await user.type(await screen.findByLabelText(/FORMS\.LABELS\.AWARD_NAME/), 'MVP');
     await user.click(screen.getByRole('button', { name: 'BUTTONS.SUBMIT' }));
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.AWARD_NAME/)).toHaveValue('MVP');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.AWARD_NAME/)).toHaveValue('MVP');
   });
 
   it.each(['season', 'season-page'] as const)(
@@ -277,7 +277,7 @@ describe('award modals', () => {
     await user.type(comment, 'Updated');
     await user.click(screen.getByRole('button', { name: 'BUTTONS.SUBMIT' }));
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.COMMENT/)).toHaveValue('Updated');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.COMMENT/)).toHaveValue('Updated');
   });
 
   it('deletes an award and closes both modals without navigating', async () => {

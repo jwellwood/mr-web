@@ -16,7 +16,7 @@ export default function EditProfile() {
   const { t } = useTranslation('profile');
 
   return (
-    <FormModal title={t('PAGES.EDIT_PROFILE')}>
+    <FormModal title={t('PAGE.EDIT_PROFILE')}>
       {close => <EditProfileContent close={close} />}
     </FormModal>
   );

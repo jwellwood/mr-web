@@ -19,17 +19,17 @@ export default function Stadium({ team, loading }: Props) {
 
   const data = [
     {
-      label: t('SECTIONS.STADIUM.CAPACITY'),
+      label: t('LABELS.STADIUM.CAPACITY'),
       value: team?.stadiumCapacity || '-',
     },
     {
-      label: t('SECTIONS.STADIUM.SURFACE'),
+      label: t('LABELS.STADIUM.SURFACE'),
       value: team?.stadiumSurface || '-',
     },
   ];
 
   return (
-    <SectionContainer title={t('SECTIONS.STADIUM.HEADER')}>
+    <SectionContainer title={t('HEADERS.STADIUM')}>
       <SectionContainer>
         <CustomStack direction="row" align="center" justify="space-between">
           <div>

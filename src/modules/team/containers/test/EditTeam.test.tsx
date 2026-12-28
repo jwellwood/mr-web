@@ -66,9 +66,9 @@ function matchTeamVariables(variables: Record<string, unknown>) {
 }
 
 async function editTeamName(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'PAGES.EDIT_TEAM' }));
+  await user.click(screen.getByRole('button', { name: 'PAGE.EDIT_TEAM' }));
   expect(screen.getByRole('progressbar')).toBeInTheDocument();
-  const name = await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/);
+  const name = await screen.findByLabelText(/FORMS\.LABELS\.TEAM_NAME/);
   expect(name).toHaveValue('United');
   await user.clear(name);
   await user.type(name, 'City');
@@ -125,7 +125,7 @@ describe('EditTeam', () => {
         type: 'error',
       })
     );
-    expect(await screen.findByLabelText(/FORM\.LABELS\.TEAM_NAME/)).toHaveValue('City');
+    expect(await screen.findByLabelText(/FORMS\.LABELS\.TEAM_NAME/)).toHaveValue('City');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });

@@ -10,9 +10,9 @@ export const AddMatchDetailsSchema = z.object({
   date: zodDate(),
   isHome: z.boolean(),
   isForfeit: z.boolean(),
-  opponentId: z.string().min(1, t('VALIDATION.required')),
-  competitionId: z.string().min(1, t('VALIDATION.required')),
-  seasonId: z.string().min(1, t('VALIDATION.required')),
+  opponentId: z.string().min(1, t('VALIDATION.REQUIRED')),
+  competitionId: z.string().min(1, t('VALIDATION.REQUIRED')),
+  seasonId: z.string().min(1, t('VALIDATION.REQUIRED')),
   decision: z
     .union([z.literal('EXTRA_TIME'), z.literal('PENALTIES'), z.literal(''), z.null()])
     .optional()
@@ -24,13 +24,13 @@ export const AddMatchDetailsSchema = z.object({
   teamGoals: z.coerce
     .number()
     .int()
-    .min(0, t('VALIDATION.low', { min: 0 }))
-    .max(99, t('VALIDATION.high', { max: 99 })),
+    .min(0, t('VALIDATION.LOW', { min: 0 }))
+    .max(99, t('VALIDATION.HIGH', { max: 99 })),
   opponentGoals: z.coerce
     .number()
     .int()
-    .min(0, t('VALIDATION.low', { min: 0 }))
-    .max(99, t('VALIDATION.high', { max: 99 })),
+    .min(0, t('VALIDATION.LOW', { min: 0 }))
+    .max(99, t('VALIDATION.HIGH', { max: 99 })),
 });
 
 export const requiredFields = getRequiredFields(AddMatchDetailsSchema);

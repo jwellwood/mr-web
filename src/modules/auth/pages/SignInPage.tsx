@@ -18,7 +18,7 @@ export default function SignInPage({ loading, onSubmit, showResendLink, email }:
   const { t, i18n } = useTranslation('auth');
 
   return (
-    <PageContainer title={t('PAGES.SIGN_IN_PAGE')}>
+    <PageContainer title={t('PAGE.SIGN_IN_PAGE')}>
       <AuthLayout>
         <>
           <SignInForm

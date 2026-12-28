@@ -100,34 +100,34 @@ export default function ResultForm({
       loading={loading || inputsLoading}
       error={error || inputsError}
     >
-      <SectionContainer title={t('FORM.HEADERS.MATCH')} type="form">
+      <SectionContainer title={t('FORMS.HEADERS.MATCH')} type="form">
         <ControlledDateInput
           control={control}
           name="date"
-          label={t('FORM.LABELS.DATE')}
+          label={t('FORMS.LABELS.DATE')}
           disableFuture={false}
           required={requiredFields.date}
         />
         <ControlledSelectInput
           control={control}
           name="kickoffTime"
-          label={t('FORM.LABELS.KICKOFF_TIME')}
+          label={t('FORMS.LABELS.KICKOFF_TIME')}
           options={getKickoffTimeOptions()}
           required={requiredFields.kickoffTime}
         />
         <ControlledSelectInput
           control={control}
           name="orgSeasonId"
-          label={t('FORM.LABELS.SEASON')}
+          label={t('FORMS.LABELS.SEASON')}
           options={orgSeasonOptions}
           required={requiredFields.orgSeasonId}
           disabled={!!fixedSeasonQueryId}
         />
-        <SectionContainer title={t('FORM.HEADERS.COMPETITION')} type="info">
+        <SectionContainer title={t('FORMS.HEADERS.COMPETITION')} type="info">
           <ControlledSelectInput
             control={control}
             name="competitionId"
-            label={t('FORM.LABELS.COMPETITION')}
+            label={t('FORMS.LABELS.COMPETITION')}
             options={competitionOptions || []}
             required={requiredFields.competitionId}
             disabled={!!fixedSeasonQueryId}
@@ -137,25 +137,29 @@ export default function ResultForm({
             <ControlledSelectInput
               control={control}
               name="gameWeek"
-              label={t('FORM.LABELS.GAME_WEEK')}
+              label={t('FORMS.LABELS.GAME_WEEK')}
               options={roundOptions}
               required={requiredFields.gameWeek}
             />
           ) : null}
           {isCup ? (
-            <ControlledSwitchInput control={control} name="isBye" label={t('FORM.LABELS.IS_BYE')} />
+            <ControlledSwitchInput
+              control={control}
+              name="isBye"
+              label={t('FORMS.LABELS.IS_BYE')}
+            />
           ) : null}
         </SectionContainer>
       </SectionContainer>
 
       {currentCompetitionId && currentSeasonId && currentGameweek ? (
-        <SectionContainer title={t('FORM.HEADERS.RESULT')} type="info">
+        <SectionContainer title={t('FORMS.HEADERS.RESULT')} type="info">
           <CustomGridContainer>
             <CustomGridItem size={isBye ? 12 : 9}>
               <ControlledSelectInput
                 control={control}
                 name="homeTeam"
-                label={t(isBye ? 'FORM.LABELS.BYE_TEAM' : 'FORM.LABELS.HOME_TEAM')}
+                label={t(isBye ? 'FORMS.LABELS.BYE_TEAM' : 'FORMS.LABELS.HOME_TEAM')}
                 options={teamOptions}
                 required={requiredFields.homeTeam}
               />
@@ -166,7 +170,7 @@ export default function ResultForm({
                   control={control}
                   disabled={isBye}
                   name="homeGoals"
-                  label={t('FORM.LABELS.HOME_GOALS')}
+                  label={t('FORMS.LABELS.HOME_GOALS')}
                   options={getNumberOptions(50, 0)}
                   required={requiredFields.homeGoals}
                 />
@@ -179,7 +183,7 @@ export default function ResultForm({
                     control={control}
                     disabled={isBye}
                     name="awayTeam"
-                    label={t('FORM.LABELS.AWAY_TEAM')}
+                    label={t('FORMS.LABELS.AWAY_TEAM')}
                     options={teamOptions}
                     required={requiredFields.awayTeam}
                   />
@@ -193,7 +197,7 @@ export default function ResultForm({
                     control={control}
                     disabled={isBye}
                     name="awayGoals"
-                    label={t('FORM.LABELS.AWAY_GOALS')}
+                    label={t('FORMS.LABELS.AWAY_GOALS')}
                     options={getNumberOptions(50, 0)}
                     required={requiredFields.awayGoals}
                   />
@@ -206,7 +210,7 @@ export default function ResultForm({
             <ControlledSwitchInput
               control={control}
               name="isForfeit"
-              label={t('FORM.LABELS.FORFEIT')}
+              label={t('FORMS.LABELS.FORFEIT')}
             />
           ) : null}
           {isCup && !isBye && currentValues.homeGoals === currentValues.awayGoals ? (
@@ -214,14 +218,14 @@ export default function ResultForm({
               <ControlledSelectInput
                 control={control}
                 name="decision"
-                label={t('FORM.LABELS.DECISION')}
+                label={t('FORMS.LABELS.DECISION')}
                 options={decisionOptions}
                 required={requiredFields.decision}
               />
               <ControlledSelectInput
                 control={control}
                 name="winnerSide"
-                label={t('FORM.LABELS.WINNER_SIDE')}
+                label={t('FORMS.LABELS.WINNER_SIDE')}
                 options={winnerSideOptions}
                 required={requiredFields.winnerSide}
               />

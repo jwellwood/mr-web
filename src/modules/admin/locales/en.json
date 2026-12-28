@@ -23,33 +23,13 @@
       "ERROR": "Failed to set admin access code"
     }
   },
-  "FORM": {
-    "CHECKLIST": {
-      "STEP_1": "1 - Find your team",
-      "STEP_1_ORG": "1 - Find your league",
-      "STEP_2": "2 - Enter the admin code"
-    },
-    "REQUEST_ACCESS": {
-      "SUMMARY": "Ask a current admin for an access code",
-      "TEAM_SUMMARY": "Ask a current admin for an access code",
-      "NOT_FOUND_ORG": "No organizations found",
-      "NOT_FOUND_TEAM": "No teams found",
-      "CHANGE": "Change"
-    }
-  },
-  "LABELS": {
-    "ADMIN_ACCESS_CODE": "Admin Access Code",
-    "ADMIN_ACCESS_ENABLED": "Admin Access Enabled"
-  },
-  "HELPERS": {
+  "MESSAGES": {
     "COPY_ADMIN_CODE": "Copy this code and share it with the relevant user. The code can only be used once. After it is used, a new one will be generated automatically.",
     "NOT_SET": "Not set"
   },
   "BUTTONS": {
     "GENERATE_ADMIN_CODE": "Generate Admin Code",
     "SET_ADMIN_ACCESS_CODE": "Set Admin Access Code",
-    "JOIN_TEAM": "Team Admin Access",
-    "JOIN_ORG": "League Admin Access",
     "COPY": "Copy",
     "COPIED": "Copied"
   },
@@ -60,5 +40,24 @@
     "ORG_ADMIN_ACCESS_DISABLED": "League admin access is disabled",
     "ORG_ADMIN_ACCESS_CODE_NOT_SET": "League admin access code is not set",
     "TEAM_ADMIN_ACCESS_CODE_NOT_SET": "Team admin access is disabled"
+  },
+  "FORMS": {
+    "LABELS": {
+      "ADMIN_ACCESS_CODE": "Admin Access Code",
+      "ADMIN_ACCESS_ENABLED": "Admin Access Enabled"
+    },
+    "SUMMARY": {
+      "REQUEST_ACCESS": "Ask a current admin for an access code",
+      "REQUEST_TEAM_ACCESS": "Ask a current admin for an access code"
+    },
+    "CHECKLIST": {
+      "STEP_1": "1 - Find your team",
+      "STEP_1_ORG": "1 - Find your league",
+      "STEP_2": "2 - Enter the admin code"
+    }
+  },
+  "NO_DATA": {
+    "ORGANIZATIONS": "No organizations found",
+    "TEAMS": "No teams found"
   }
 }

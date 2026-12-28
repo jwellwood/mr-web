@@ -16,7 +16,7 @@ export default function VerifiedEmailPage({ loading, error, data }: Props) {
   const { t } = useTranslation('auth');
 
   return (
-    <PageContainer title={t('PAGES.VALIDATED_EMAIL_PAGE')}>
+    <PageContainer title={t('PAGE.VALIDATED_EMAIL_PAGE')}>
       <AuthLayout>
         <>
           {error ? <MutationError error={error} /> : null}

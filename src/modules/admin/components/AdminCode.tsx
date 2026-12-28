@@ -17,11 +17,11 @@ export default function AdminCode({ accessCode, type, teamId }: Props) {
   return (
     <SectionContainer title={t('HEADERS.ADMIN_CODE')}>
       <SectionContainer>
-        <CustomTypography color="label">{t('HELPERS.COPY_ADMIN_CODE')}</CustomTypography>
+        <CustomTypography color="label">{t('MESSAGES.COPY_ADMIN_CODE')}</CustomTypography>
       </SectionContainer>
       <CustomStack>
         <CustomTypography color="data" bold size="lg">
-          {accessCode || t('HELPERS.NOT_SET')}
+          {accessCode || t('MESSAGES.NOT_SET')}
         </CustomTypography>
         {accessCode && (
           <CustomButton color={!copied ? 'tertiary' : 'success'} onClick={onCopy}>

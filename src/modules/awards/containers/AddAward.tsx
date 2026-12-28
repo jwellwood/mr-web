@@ -18,7 +18,7 @@ export default function AddAward({ seasonId }: Props) {
   const { t } = useTranslation('awards');
 
   return (
-    <FormModal title={t('PAGES.ADD_AWARD')}>
+    <FormModal title={t('PAGE.ADD_AWARD')}>
       {close => <AddAwardContent seasonId={seasonId} close={close} />}
     </FormModal>
   );

@@ -14,7 +14,7 @@ export default function AddMatch() {
   const { t } = useTranslation('matches');
 
   return (
-    <MatchFormModal title={t('PAGES.ADD_MATCH')}>
+    <MatchFormModal title={t('PAGE.ADD_MATCH')}>
       {(close, setSubmitting) => <AddMatchContent close={close} setSubmitting={setSubmitting} />}
     </MatchFormModal>
   );

@@ -26,17 +26,17 @@ export default function MatchOverview() {
   const awayScore = !isHome ? teamGoals : opponentGoals;
   const translatedWinnerSideLabel =
     winnerSide === 'HOME'
-      ? t('FORM.OPTIONS.WINNER_SIDE.HOME')
+      ? t('FORMS.OPTIONS.WINNER_SIDE.HOME')
       : winnerSide === 'AWAY'
-        ? t('FORM.OPTIONS.WINNER_SIDE.AWAY')
+        ? t('FORMS.OPTIONS.WINNER_SIDE.AWAY')
         : '';
   const translatedDecisionLabel =
     decision === 'NORMAL_TIME'
-      ? t('FORM.OPTIONS.DECISION.NORMAL_TIME')
+      ? t('FORMS.OPTIONS.DECISION.NORMAL_TIME')
       : decision === 'EXTRA_TIME'
-        ? t('FORM.OPTIONS.DECISION.EXTRA_TIME')
+        ? t('FORMS.OPTIONS.DECISION.EXTRA_TIME')
         : decision === 'PENALTIES'
-          ? t('FORM.OPTIONS.DECISION.PENALTIES')
+          ? t('FORMS.OPTIONS.DECISION.PENALTIES')
           : '';
 
   return (
@@ -53,12 +53,12 @@ export default function MatchOverview() {
         </div>
         {translatedDecisionLabel ? (
           <CustomTypography color="label">
-            {t('FORM.LABELS.DECISION')}: {translatedDecisionLabel}
+            {t('FORMS.LABELS.DECISION')}: {translatedDecisionLabel}
           </CustomTypography>
         ) : null}
         {translatedWinnerSideLabel ? (
           <CustomTypography color="label">
-            {t('FORM.LABELS.WINNER_SIDE')}: {translatedWinnerSideLabel}
+            {t('FORMS.LABELS.WINNER_SIDE')}: {translatedWinnerSideLabel}
           </CustomTypography>
         ) : null}
       </CustomStack>

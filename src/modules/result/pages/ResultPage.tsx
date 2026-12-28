@@ -30,7 +30,7 @@ export default function ResultPage({ data, loading, error }: Props) {
   const renderContent = () => (loading ? <Spinner /> : renderData);
 
   return (
-    <PageHeader title={t('PAGES.RESULT')}>
+    <PageHeader title={t('PAGE.RESULT')}>
       {error ? <DataError error={error} /> : renderContent()}
     </PageHeader>
   );

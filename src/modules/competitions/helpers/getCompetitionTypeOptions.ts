@@ -1,6 +1,6 @@
 import { TFunction } from 'i18next';
 
 export const getCompetitionTypeOptions = (t: TFunction<'competitions'>) => [
-  { label: t('OPTIONS.LEAGUE'), value: 'League' },
-  { label: t('OPTIONS.CUP'), value: 'Cup' },
+  { label: t('FORMS.OPTIONS.LEAGUE'), value: 'League' },
+  { label: t('FORMS.OPTIONS.CUP'), value: 'Cup' },
 ];

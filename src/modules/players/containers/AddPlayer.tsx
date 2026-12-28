@@ -52,7 +52,7 @@ export default function AddPlayer() {
 
   return (
     <AdminButtonWrapper>
-      <FormModal title={t('PAGES.ADD_PLAYER')}>{renderContent}</FormModal>
+      <FormModal title={t('PAGE.ADD_PLAYER')}>{renderContent}</FormModal>
     </AdminButtonWrapper>
   );
 }

@@ -13,7 +13,7 @@ export default function ProfileContainer() {
   const { t } = useTranslation('profile');
 
   return (
-    <PageContainer title={t('PAGES.PROFILE')}>
+    <PageContainer title={t('PAGE.PROFILE')}>
       <>
         <ProfileView data={data} loading={loading} error={error} />
         <ProfileOrganizations />

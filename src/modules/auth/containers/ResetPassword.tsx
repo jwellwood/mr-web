@@ -15,7 +15,7 @@ export default function ResetPasswordContainer() {
   const navigate = useNavigate();
 
   const [resetPassword, { loading }] = useMutation(RESET_PASSWORD, {
-    onError: () => dispatch(showAlert({ text: t('ALERTS.PASSWORD_RESET_FAIL'), type: 'error' })),
+    onError: () => dispatch(showAlert({ text: t('ALERTS.PASSWORD_RESET.ERROR'), type: 'error' })),
   });
 
   const onSubmit = (formData: ResetPasswordFormData) => {
@@ -23,14 +23,14 @@ export default function ResetPasswordContainer() {
       .then(() => {
         dispatch(
           showAlert({
-            text: t('ALERTS.PASSWORD_RESET_SUCCESS'),
+            text: t('ALERTS.PASSWORD_RESET.SUCCESS'),
             type: 'success',
           })
         );
         navigate(AUTH_PATHS.SIGN_IN);
       })
       .catch(() => {
-        dispatch(showAlert({ text: t('ALERTS.PASSWORD_RESET_FAIL'), type: 'error' }));
+        dispatch(showAlert({ text: t('ALERTS.PASSWORD_RESET.ERROR'), type: 'error' }));
       });
   };
 

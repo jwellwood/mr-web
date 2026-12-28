@@ -1,12 +1,4 @@
 {
-  "PAGES": {
-    "ORG": "Organización",
-    "ADMIN": "Admin",
-    "ADD": "Agregar organización",
-    "EDIT": "Editar",
-    "EDIT_BADGE": "Editar escudo",
-    "DELETE": "Eliminar organización"
-  },
   "BUTTONS": {
     "ADMIN": "ADMIN"
   },
@@ -19,16 +11,8 @@
     "COMPETITIONS": "Competiciones",
     "GOALSCORERS": "Goleadores",
     "DETAILS": "Detalles",
-    "USERS": "Usuarios",
     "ACTIVE": "Activos",
     "INACTIVE": "Inactivos"
-  },
-  "LINKS": {
-    "ADD_TEAM": "Agregar equipo",
-    "ADD_COMPETITION": "Agregar competición",
-    "ADD_SEASON": "Agregar temporada",
-    "EDIT_ORGANIZATION": "Editar",
-    "EDIT_ORG_BADGE": "Editar escudo"
   },
   "CHECKLIST": {
     "TITLE": "Lista de verificación de configuración",
@@ -48,15 +32,7 @@
       "COMP_CONFIG": {
         "LABEL": "Configurar cada competición con equipos y rondas",
         "SECONDARY": "{{value}}/{{total}} configuraciones válidas agregadas"
-      },
-      "RESULTS": {
-        "LABEL": "Agregar resultados/rondas",
-        "SECONDARY": "{{value}} agregados"
       }
-    },
-    "STATUS": {
-      "COMPLETED": "Completado",
-      "PENDING": "Pendiente"
     }
   },
   "ALERTS": {
@@ -68,25 +44,27 @@
       "SUCCESS": "¡Organización actualizada con éxito!",
       "ERROR": "Algo salió mal"
     },
-    "EDIT_BADGE": {
-      "ERROR": "Algo salió mal"
-    },
     "DELETE": {
       "SUCCESS": "¡Organización eliminada con éxito!",
       "ERROR": "Algo salió mal"
     }
   },
-  "FORM": {
+  "NO_DATA": {
+    "ACTIVE_TEAMS": "No hay equipos activos",
+    "INACTIVE_TEAMS": "No hay equipos inactivos"
+  },
+  "PAGE": {
+    "ORG": "Organización",
+    "ADD": "Agregar organización",
+    "EDIT": "Editar",
+    "EDIT_BADGE": "Editar escudo"
+  },
+  "FORMS": {
     "LABELS": {
       "NAME": "Nombre de la organización",
       "YEAR_FOUNDED": "Año de fundación",
       "CITY": "Ciudad",
       "COUNTRY": "País"
     }
-  },
-
-  "MESSAGES": {
-    "NO_ACTIVE_TEAMS": "No hay equipos activos",
-    "NO_INACTIVE_TEAMS": "No hay equipos inactivos"
   }
 }

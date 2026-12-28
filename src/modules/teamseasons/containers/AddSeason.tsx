@@ -15,7 +15,7 @@ export default function AddSeason() {
   const { t } = useTranslation('teamseasons');
 
   return (
-    <FormModal title={t('PAGES.ADD_SEASON')}>
+    <FormModal title={t('PAGE.ADD_SEASON')}>
       {close => <AddSeasonContent close={close} />}
     </FormModal>
   );

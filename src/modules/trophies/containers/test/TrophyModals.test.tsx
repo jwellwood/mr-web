@@ -156,9 +156,9 @@ function renderTrophies({
 }
 
 async function submitAdd(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'PAGES.ADD_TROPHY' }));
-  await user.type(await screen.findByLabelText(/FORM\.LABELS\.NAME/), 'New Cup');
-  await user.click(screen.getByRole('combobox', { name: 'FORM.LABELS.SEASON' }));
+  await user.click(screen.getByRole('button', { name: 'PAGE.ADD_TROPHY' }));
+  await user.type(await screen.findByLabelText(/FORMS\.LABELS\.NAME/), 'New Cup');
+  await user.click(screen.getByRole('combobox', { name: 'FORMS.LABELS.SEASON' }));
   await user.click(screen.getByRole('option', { name: '2023/24' }));
   const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
   await waitFor(() => expect(submit).toBeEnabled());
@@ -168,8 +168,8 @@ async function submitAdd(user: ReturnType<typeof userEvent.setup>) {
 async function openEdit(user: ReturnType<typeof userEvent.setup>) {
   await user.click(await screen.findByRole('button', { name: /Cup/ }));
   await screen.findByText('Original comment');
-  await user.click(screen.getByRole('button', { name: 'PAGES.EDIT_TROPHY' }));
-  return screen.findByLabelText(/FORM\.LABELS\.COMMENT/);
+  await user.click(screen.getByRole('button', { name: 'PAGE.EDIT_TROPHY' }));
+  return screen.findByLabelText(/FORMS\.LABELS\.COMMENT/);
 }
 
 async function submitEdit(user: ReturnType<typeof userEvent.setup>) {
@@ -195,11 +195,11 @@ afterEach(() => {
 describe('team trophy modals', () => {
   it('only shows Add to a team administrator, including in the empty state', () => {
     renderTrophies({ view: 'list', adminTeamIds: ['team-2'] });
-    expect(screen.queryByRole('button', { name: 'PAGES.ADD_TROPHY' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'PAGE.ADD_TROPHY' })).not.toBeInTheDocument();
     cleanup();
 
     renderTrophies({ view: 'list' });
-    expect(screen.getByRole('button', { name: 'PAGES.ADD_TROPHY' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PAGE.ADD_TROPHY' })).toBeInTheDocument();
     expect(screen.getByText('NO_DATA.TROPHIES')).toBeInTheDocument();
   });
 
@@ -210,12 +210,12 @@ describe('team trophy modals', () => {
       renderTrophies({ view, adminTeamIds: ['team-2'] });
       await user.click(screen.getByRole('button', { name: /Cup/ }));
       expect(await screen.findByText('Original comment')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'PAGES.EDIT_TROPHY' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'PAGE.EDIT_TROPHY' })).not.toBeInTheDocument();
       cleanup();
 
       renderTrophies({ view });
       await user.click(screen.getByRole('button', { name: /Cup/ }));
-      expect(await screen.findByRole('button', { name: 'PAGES.EDIT_TROPHY' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'PAGE.EDIT_TROPHY' })).toBeInTheDocument();
     }
   );
 
@@ -236,10 +236,10 @@ describe('team trophy modals', () => {
       });
 
       if (order !== 'date') {
-        await user.click(screen.getByRole('combobox', { name: 'ORDER.LABEL' }));
+        await user.click(screen.getByRole('combobox', { name: 'FILTERS.ORDER.LABEL' }));
         await user.click(
           screen.getByRole('option', {
-            name: order === 'competition' ? 'ORDER.COMPETITION' : 'ORDER.TYPE',
+            name: order === 'competition' ? 'FILTERS.ORDER.COMPETITION' : 'FILTERS.ORDER.TYPE',
           })
         );
       }
@@ -297,7 +297,7 @@ describe('team trophy modals', () => {
     await submitAdd(user);
 
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.NAME/)).toHaveValue('New Cup');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.NAME/)).toHaveValue('New Cup');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
@@ -332,7 +332,7 @@ describe('team trophy modals', () => {
     await submitEdit(user);
 
     await waitFor(() =>
-      expect(screen.queryByLabelText(/FORM\.LABELS\.COMMENT/)).not.toBeInTheDocument()
+      expect(screen.queryByLabelText(/FORMS\.LABELS\.COMMENT/)).not.toBeInTheDocument()
     );
     await waitFor(() => {
       expect(refetchTrophies).toHaveBeenCalled();
@@ -356,7 +356,7 @@ describe('team trophy modals', () => {
     await submitEdit(user);
 
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.COMMENT/)).toHaveValue('Updated comment');
+    expect(screen.getByLabelText(/FORMS\.LABELS\.COMMENT/)).toHaveValue('Updated comment');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
@@ -365,9 +365,9 @@ describe('team trophy modals', () => {
     renderTrophies({ view: 'detail', managed: true, mocks: [seasonsMock] });
 
     expect(await openEdit(user)).toHaveValue('Original comment');
-    expect(screen.queryByLabelText(/FORM\.LABELS\.NAME/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/FORMS\.LABELS\.NAME/)).not.toBeInTheDocument();
     expect(screen.queryByTestId('delete-modal-trigger')).not.toBeInTheDocument();
-    expect(screen.getByText('FORM.EDIT_ORG_TROPHY')).toBeInTheDocument();
+    expect(screen.getByText('FORMS.SUMMARY.MANAGED_BY_ORGANIZATION')).toBeInTheDocument();
   });
 
   it('shows a season loading error instead of leaving the edit modal spinning', async () => {
@@ -378,7 +378,7 @@ describe('team trophy modals', () => {
     });
 
     await user.click(screen.getByRole('button', { name: /Cup/ }));
-    await user.click(await screen.findByRole('button', { name: 'PAGES.EDIT_TROPHY' }));
+    await user.click(await screen.findByRole('button', { name: 'PAGE.EDIT_TROPHY' }));
     expect(await screen.findByText('Seasons unavailable')).toBeInTheDocument();
   });
 
@@ -390,7 +390,7 @@ describe('team trophy modals', () => {
     });
 
     await user.click(screen.getByRole('button', { name: /Cup/ }));
-    await user.click(await screen.findByRole('button', { name: 'PAGES.EDIT_TROPHY' }));
+    await user.click(await screen.findByRole('button', { name: 'PAGE.EDIT_TROPHY' }));
     expect(await screen.findByText('NO_DATA.SEASONS')).toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
@@ -441,7 +441,7 @@ describe('team trophy modals', () => {
     await confirmDelete(user);
 
     await waitFor(() => expect(store.getState().alertsReducer.type).toBe('error'));
-    expect(screen.getByLabelText(/FORM\.LABELS\.COMMENT/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/FORMS\.LABELS\.COMMENT/)).toBeInTheDocument();
   });
 
   it('refreshes player honors after deleting from a player trophy', async () => {
@@ -535,7 +535,7 @@ describe('team trophy modals', () => {
       await submitEdit(user);
 
       await waitFor(() =>
-        expect(screen.queryByLabelText(/FORM\.LABELS\.COMMENT/)).not.toBeInTheDocument()
+        expect(screen.queryByLabelText(/FORMS\.LABELS\.COMMENT/)).not.toBeInTheDocument()
       );
       await waitFor(() => expect(refetchList).toHaveBeenCalled());
       expect(await screen.findByText('Updated comment')).toBeInTheDocument();

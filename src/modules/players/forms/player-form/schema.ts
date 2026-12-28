@@ -9,8 +9,8 @@ const t = (key: string, options?: Record<string, unknown>) =>
 export const PlayerSchema = z.object({
   name: z
     .string()
-    .min(2, t('VALIDATION.too_small', { min: 2 }))
-    .max(50, t('VALIDATION.too_long', { max: 50 })),
+    .min(2, t('VALIDATION.TOO_SMALL', { min: 2 }))
+    .max(50, t('VALIDATION.TOO_LONG', { max: 50 })),
   squadNumber: z.union([z.string(), z.number()]),
   position: z.string(),
   image: z.any().optional(),
@@ -22,9 +22,9 @@ export const PlayerSchema = z.object({
   isHallOfFame: z.boolean(),
   description: z
     .string()
-    .max(200, t('VALIDATION.too_long', { max: 200 }))
+    .max(200, t('VALIDATION.TOO_LONG', { max: 200 }))
     .optional(),
-  seasonIds: z.array(z.string()).min(1, t('VALIDATION.too_small', { min: 1 })),
+  seasonIds: z.array(z.string()).min(1, t('VALIDATION.TOO_SMALL', { min: 1 })),
 });
 
 export const requiredFields = getRequiredFields(PlayerSchema);

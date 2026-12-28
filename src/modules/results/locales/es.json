@@ -1,24 +1,14 @@
 {
-  "PAGES": {
-    "RESULT": "Resultado",
-    "ADD": "Agregar Resultado",
-    "EDIT": "Editar Resultado",
-    "ADD_ROUND": "Agregar Jornada",
-    "EDIT_ROUND": "Editar Jornada"
-  },
   "HEADERS": {
-    "STATUS": "Estado"
-  },
-  "SECTIONS": {
+    "STATUS": "Estado",
+    "BYE_GAMES": "Pase directo",
     "MATCH_NUMBER": "Partido"
   },
   "LINKS": {
-    "EDIT_RESULT": "Editar Resultado",
     "EDIT_GAMEWEEK": "Editar Jornada"
   },
   "TABS": {
     "FIXTURES": "Partidos",
-    "RESULTS": "Resultados",
     "GOALSCORERS": "Goleadores",
     "COMPETITIONS": "Competiciones"
   },
@@ -35,10 +25,8 @@
       "REFRESH_ERROR": "El resultado se actualizó, pero no se pudieron actualizar los datos. Recarga la página."
     },
     "ADD_GAMEWEEK": {
-      "SUCCESS": "Resultados de la jornada agregados correctamente",
       "ADDED": "Se agregaron {{count}} resultados",
-      "PARTIAL": "Se guardaron {{saved}} resultados y no se pudieron confirmar {{failed}}. Solo quedan los partidos sin confirmar; comprueba la lista antes de reintentar.",
-      "ERROR": "Error al agregar los resultados de la jornada. Por favor, inténtelo de nuevo."
+      "PARTIAL": "Se guardaron {{saved}} resultados y no se pudieron confirmar {{failed}}. Solo quedan los partidos sin confirmar; comprueba la lista antes de reintentar."
     },
     "EDIT_GAMEWEEK": {
       "SUCCESS": "Resultados de la jornada actualizados correctamente",
@@ -64,8 +52,7 @@
       "ERROR": "Error al enviar el resultado. Por favor, inténtelo de nuevo."
     },
     "DISPUTE_RESULT": {
-      "SUCCESS": "Resultado disputado correctamente",
-      "ERROR": "Error al disputar el resultado. Por favor, inténtelo de nuevo."
+      "SUCCESS": "Resultado disputado correctamente"
     },
     "ADD_GOALSCORERS": {
       "SUCCESS": "Goleadores agregados con éxito",
@@ -78,50 +65,6 @@
     "COMPETITIONS": "Competiciones",
     "ALL_TEAMS": "Todos los Equipos",
     "TEAMS": "Equipos"
-  },
-  "FORM": {
-    "BUTTONS": {
-      "APPLY": "Aplicar"
-    },
-    "HEADERS": {
-      "MATCH": "Detalles del Partido",
-      "COMPETITION": "Detalles de la Competición",
-      "RESULT": "Detalles del Resultado"
-    },
-    "LABELS": {
-      "HOME_TEAM": "Local",
-      "AWAY_TEAM": "Visitante",
-      "BYE_TEAM": "Equipo con pase directo",
-      "HOME_SCORE": "Goles Local",
-      "AWAY_SCORE": "Goles Visitante",
-      "HOME_GOALS": "Goles Local",
-      "AWAY_GOALS": "Goles Visitante",
-      "KICKOFF_TIME": "Hora de Inicio",
-      "CONFIRM_RESULT": "Confirmar Resultado",
-      "DISPUTE_RESULT": "Disputar Resultado",
-      "DATE": "Fecha",
-      "SEASON": "Temporada",
-      "GAME_WEEK": "Jornada",
-      "COMPETITION": "Competición",
-      "FORFEIT": "Incomparecencia",
-      "IS_BYE": "Paso Directo",
-      "DECISION": "Desempate",
-      "WINNER_SIDE": "Ganador",
-      "COMPLETED": "Completado",
-      "GOALS": "Goles",
-      "PLAYER": "Jugador"
-    },
-    "OPTIONS": {
-      "DECISION": {
-        "NORMAL_TIME": "Tiempo reglamentario",
-        "EXTRA_TIME": "Prórroga",
-        "PENALTIES": "Penaltis"
-      },
-      "WINNER_SIDE": {
-        "HOME": "Local",
-        "AWAY": "Visitante"
-      }
-    }
   },
   "BUTTONS": {
     "CONFIRM": "Confirmar Resultado",
@@ -154,7 +97,6 @@
   },
   "NO_DATA": {
     "RESULTS": "No se encontraron resultados.",
-    "FIXTURES": "No se encontraron partidos.",
     "RESULT": "No se encontró el resultado.",
     "GOALSCORERS": "No hay goleadores aún"
   },
@@ -169,7 +111,8 @@
   },
   "LABELS": {
     "ROUND": "Jornada",
-    "FORFEIT": "Incomparecencia"
+    "FORFEIT": "Incomparecencia",
+    "GAME": "Partido"
   },
   "CUP_ROUNDS": {
     "FINAL": "Final",
@@ -177,8 +120,50 @@
     "QUARTER_FINAL": "Cuartos de Final",
     "ROUND": "Ronda {{number}}"
   },
-  "OTHER_COMPETITION": "Otro",
-  "ROUND": "Jornada",
-  "GAME": "Partido",
-  "BYE_GAMES": "Pase directo"
+  "PAGE": {
+    "RESULT": "Resultado",
+    "ADD": "Agregar Resultado",
+    "EDIT": "Editar Resultado",
+    "ADD_ROUND": "Agregar Jornada",
+    "EDIT_ROUND": "Editar Jornada"
+  },
+  "FORMS": {
+    "BUTTONS": {
+      "APPLY": "Aplicar"
+    },
+    "HEADERS": {
+      "MATCH": "Detalles del Partido",
+      "COMPETITION": "Detalles de la Competición",
+      "RESULT": "Detalles del Resultado"
+    },
+    "LABELS": {
+      "HOME_TEAM": "Local",
+      "AWAY_TEAM": "Visitante",
+      "BYE_TEAM": "Equipo con pase directo",
+      "HOME_GOALS": "Goles Local",
+      "AWAY_GOALS": "Goles Visitante",
+      "KICKOFF_TIME": "Hora de Inicio",
+      "DATE": "Fecha",
+      "SEASON": "Temporada",
+      "GAME_WEEK": "Jornada",
+      "COMPETITION": "Competición",
+      "FORFEIT": "Incomparecencia",
+      "IS_BYE": "Paso Directo",
+      "DECISION": "Desempate",
+      "WINNER_SIDE": "Ganador",
+      "GOALS": "Goles",
+      "PLAYER": "Jugador"
+    },
+    "OPTIONS": {
+      "DECISION": {
+        "NORMAL_TIME": "Tiempo reglamentario",
+        "EXTRA_TIME": "Prórroga",
+        "PENALTIES": "Penaltis"
+      },
+      "WINNER_SIDE": {
+        "HOME": "Local",
+        "AWAY": "Visitante"
+      }
+    }
+  }
 }

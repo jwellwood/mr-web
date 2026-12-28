@@ -24,10 +24,10 @@ export default function PlayerTrophiesView({ data, loading, error }: Props) {
     }
     return (
       <>
-        <SectionContainer type="winner" subtitle={t('SECTIONS.WINNER')}>
+        <SectionContainer type="winner" subtitle={t('HEADERS.WINNER')}>
           <TrophyList items={winner()} loading={loading} />
         </SectionContainer>
-        <SectionContainer subtitle={t('SECTIONS.RUNNER_UP')}>
+        <SectionContainer subtitle={t('HEADERS.RUNNER_UP')}>
           <TrophyList items={runnerUp()} loading={loading} />
         </SectionContainer>
       </>
@@ -35,7 +35,7 @@ export default function PlayerTrophiesView({ data, loading, error }: Props) {
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.TROPHIES')}>
+    <SectionContainer title={t('HEADERS.TROPHIES')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

@@ -47,8 +47,8 @@ describe('EditTeamForm', () => {
   it('rejects an overlong capacity and submits valid edits', async () => {
     const user = userEvent.setup();
     const onSubmit = renderForm();
-    const stadium = screen.getByLabelText(/FORM\.LABELS\.STADIUM\.NAME/);
-    const capacity = screen.getByLabelText(/FORM\.LABELS\.STADIUM\.CAPACITY/);
+    const stadium = screen.getByLabelText(/FORMS\.LABELS\.STADIUM\.NAME/);
+    const capacity = screen.getByLabelText(/FORMS\.LABELS\.STADIUM\.CAPACITY/);
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
 
     expect(submit).toBeDisabled();
@@ -75,8 +75,8 @@ describe('EditTeamForm', () => {
   it('restores edited details when reset', async () => {
     const user = userEvent.setup();
     renderForm();
-    const name = screen.getByLabelText(/FORM\.LABELS\.TEAM_NAME/);
-    const capacity = screen.getByLabelText(/FORM\.LABELS\.STADIUM\.CAPACITY/);
+    const name = screen.getByLabelText(/FORMS\.LABELS\.TEAM_NAME/);
+    const capacity = screen.getByLabelText(/FORMS\.LABELS\.STADIUM\.CAPACITY/);
     const submit = screen.getByRole('button', { name: 'BUTTONS.SUBMIT' });
 
     await user.clear(name);

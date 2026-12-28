@@ -30,7 +30,7 @@ export default function MatchStatsAllTimeView({ data, loading, error }: Props) {
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.ALL_TIME')}>
+    <SectionContainer title={t('HEADERS.ALL_TIME')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

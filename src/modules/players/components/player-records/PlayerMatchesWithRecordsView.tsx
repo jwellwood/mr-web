@@ -29,7 +29,7 @@ export default function PlayerMatchesWithRecordsView({ data, loading, error }: P
   };
 
   return (
-    <SectionContainer title={t('SECTIONS.RECORDS')}>
+    <SectionContainer title={t('HEADERS.RECORDS')}>
       {error ? <DataError error={error} /> : renderContent()}
     </SectionContainer>
   );

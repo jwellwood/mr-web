@@ -18,7 +18,7 @@ export default function MatchPlayersTable({ currentPlayers, showHelperText = tru
     <SectionContainer>
       {showHelperText && (
         <SectionContainer type="admin">
-          <CustomTypography color="data">{t('FORM.SUMMARY')}</CustomTypography>
+          <CustomTypography color="data">{t('FORMS.SUMMARY')}</CustomTypography>
         </SectionContainer>
       )}
       <CustomTable

@@ -26,14 +26,6 @@
       }
     }
   },
-  "PAGES": {
-    "MATCH": "Match",
-    "ADD_MATCH": "Add Match",
-    "EDIT_MATCH": "Edit Match"
-  },
-  "LINKS": {
-    "EDIT_MATCH": "Edit Match"
-  },
   "TABS": {
     "FIXTURES": "Fixtures",
     "STATS": "Stats",
@@ -42,61 +34,7 @@
     "PLAYERS": "Players",
     "HEAD_TO_HEAD": "Head to Head"
   },
-  "FORM": {
-    "DISCARD": {
-      "TITLE": "Discard match changes?",
-      "MESSAGE": "Your unsaved match details and player statistics will be lost."
-    },
-    "SUMMARY": "Click on the players in the list to add their stats for this match",
-    "LABELS": {
-      "DATE": "Date",
-      "IS_HOME": "Home?",
-      "IS_FORFEIT": "Forfeit?",
-      "OPPONENT": "Opponent",
-      "COMPETITION": "Competition",
-      "SEASON": "Season",
-      "GOALS_SCORED": "Goals Scored",
-      "GOALS_CONCEDED": "Goals Conceded",
-      "LEAGUE_POSITION": "League Position",
-      "DECISION": "Decided By",
-      "WINNER_SIDE": "Winner Side",
-      "PLAYERS": "Players",
-      "IS_STARTER": "Is starter?",
-      "POSITION": "Position",
-      "GOALS": "Goals",
-      "PENS_SCORED": "Pens Scored",
-      "ASSISTS": "Assists",
-      "OWN_GOALS": "Own Goals",
-      "PENS_MISSED": "Pens Missed",
-      "PENS_SAVED": "Pens Saved",
-      "CONCEDED": "Conceded",
-      "YELLOW_CARDS": "Yellow Cards",
-      "IS_MVP": "Is MVP?",
-      "RED_CARD": "Red Card?",
-      "CLEAN_SHEET": "Clean Sheet?",
-      "FORFEITED_MATCH": "Forfeited Match"
-    },
-    "HELPERS": {
-      "PENS_SCORED": "If any of the goals scored were penalties, select how many of them were penalties. If none of the goals scored were penalties, leave this field blank."
-    },
-    "BUTTONS": {
-      "APPLY": "Apply",
-      "NEXT": "Next",
-      "ADD": "Add"
-    },
-    "OPTIONS": {
-      "DECISION": {
-        "NORMAL_TIME": "Normal Time",
-        "EXTRA_TIME": "Extra Time",
-        "PENALTIES": "Penalties"
-      },
-      "WINNER_SIDE": {
-        "HOME": "Home",
-        "AWAY": "Away"
-      }
-    }
-  },
-  "SECTIONS": {
+  "HEADERS": {
     "ALL_TIME": "All Time",
     "CURRENT_SEASON": "Season",
     "STREAKS": "Streaks",
@@ -137,7 +75,6 @@
     "ADD_COMPETITION_FIRST": "Please add a competition before adding a match.",
     "ADD_PLAYERS": "Add some players",
     "MATCH_FORFEITED": "This match was forfeited",
-    "YES": "Yes",
     "NO": "No",
     "CUP_DRAW_WINNER": {
       "EXTRA_TIME": "{{team}} wins after extra time",
@@ -145,7 +82,64 @@
     }
   },
   "NO_DATA": {
-    "MATCHES": "No matches yet",
-    "MATCH_DATA": "No match data available"
+    "MATCHES": "No matches yet"
+  },
+  "PAGE": {
+    "MATCH": "Match",
+    "ADD_MATCH": "Add Match",
+    "EDIT_MATCH": "Edit Match"
+  },
+  "FORMS": {
+    "DISCARD": {
+      "TITLE": "Discard match changes?",
+      "MESSAGE": "Your unsaved match details and player statistics will be lost."
+    },
+    "SUMMARY": "Click on the players in the list to add their stats for this match",
+    "LABELS": {
+      "DATE": "Date",
+      "IS_HOME": "Home?",
+      "IS_FORFEIT": "Forfeit?",
+      "OPPONENT": "Opponent",
+      "COMPETITION": "Competition",
+      "SEASON": "Season",
+      "GOALS_SCORED": "Goals Scored",
+      "GOALS_CONCEDED": "Goals Conceded",
+      "DECISION": "Decided By",
+      "WINNER_SIDE": "Winner Side",
+      "PLAYERS": "Players",
+      "IS_STARTER": "Is starter?",
+      "POSITION": "Position",
+      "GOALS": "Goals",
+      "PENS_SCORED": "Pens Scored",
+      "ASSISTS": "Assists",
+      "OWN_GOALS": "Own Goals",
+      "PENS_MISSED": "Pens Missed",
+      "PENS_SAVED": "Pens Saved",
+      "CONCEDED": "Conceded",
+      "YELLOW_CARDS": "Yellow Cards",
+      "IS_MVP": "Is MVP?",
+      "RED_CARD": "Red Card?",
+      "CLEAN_SHEET": "Clean Sheet?",
+      "FORFEITED_MATCH": "Forfeited Match"
+    },
+    "HELPERS": {
+      "PENS_SCORED": "If any of the goals scored were penalties, select how many of them were penalties. If none of the goals scored were penalties, leave this field blank."
+    },
+    "BUTTONS": {
+      "APPLY": "Apply",
+      "NEXT": "Next",
+      "ADD": "Add"
+    },
+    "OPTIONS": {
+      "DECISION": {
+        "NORMAL_TIME": "Normal Time",
+        "EXTRA_TIME": "Extra Time",
+        "PENALTIES": "Penalties"
+      },
+      "WINNER_SIDE": {
+        "HOME": "Home",
+        "AWAY": "Away"
+      }
+    }
   }
 }

@@ -60,19 +60,19 @@ export default function OrgSeasonForm({
       submitBtn={{ disabled: !isDirty || !isValid }}
       loading={loading}
       error={error}
-      formSummary={t('FORM.SUMMARY')}
+      formSummary={t('FORMS.SUMMARY')}
     >
       <ControlledDateInput
         control={control}
         name="yearStarted"
-        label={t('FORM.LABELS.YEAR_STARTED')}
+        label={t('FORMS.LABELS.YEAR_STARTED')}
         view="year"
         required={requiredFields.yearStarted}
       />
       <ControlledDateInput
         control={control}
         name="yearEnded"
-        label={t('FORM.LABELS.YEAR_ENDED')}
+        label={t('FORMS.LABELS.YEAR_ENDED')}
         view="year"
         disableFuture={false}
         required={requiredFields.yearEnded}
@@ -80,12 +80,12 @@ export default function OrgSeasonForm({
       <ControlledSwitchInput
         control={control}
         name="isCurrent"
-        label={t('FORM.LABELS.IS_CURRENT')}
+        label={t('FORMS.LABELS.IS_CURRENT')}
       />
       <ControlledMultiSelectInput
         control={control}
         name="teamIds"
-        label={t('FORM.LABELS.TEAMS')}
+        label={t('FORMS.LABELS.TEAMS')}
         options={teamOptions}
         required={requiredFields.teamIds}
       />
@@ -93,7 +93,7 @@ export default function OrgSeasonForm({
       <ControlledMultiSelectInput
         control={control}
         name="competitionIds"
-        label={t('FORM.LABELS.COMPETITIONS')}
+        label={t('FORMS.LABELS.COMPETITIONS')}
         options={competitionOptions}
         required={requiredFields.competitionIds}
       />
@@ -102,7 +102,7 @@ export default function OrgSeasonForm({
         multiline
         control={control}
         name="comment"
-        label={t('FORM.LABELS.COMMENT')}
+        label={t('FORMS.LABELS.COMMENT')}
         required={requiredFields.comment}
       />
     </FormContainer>
