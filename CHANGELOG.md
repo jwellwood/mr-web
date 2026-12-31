@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.63.0](https://github.com/jwellwood/mr-web/compare/v0.62.0...v0.63.0) (2026-12-31)
+
+### Features
+
+* improve accordions/results ([6aa1aa6](https://github.com/jwellwood/mr-web/commit/6aa1aa65e34217e8c85fd2cb03be1c0937980382))
+
 ## [0.62.0](https://github.com/jwellwood/mr-web/compare/v0.61.0...v0.62.0) (2026-12-31)
 
 ### Features
