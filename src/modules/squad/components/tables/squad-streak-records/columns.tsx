@@ -34,7 +34,7 @@ export const columns: readonly ColumnConfig[] = [
     id: 'more',
     label: <></>,
     styles: {
-      width: 60,
+      width: 70,
     },
   },
 ] as const;

@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
+import { CustomButton } from '../../../../../components';
 import { PresentationModal } from '../../../../../components/modals';
-import { CustomTypography } from '../../../../../components/typography';
 import RecordPlayers from '../../../components/squad-records/RecordPlayers';
 import SquadTopStreaks from '../../../containers/SquadTopStreaks';
 import { T_FETCH_SQUAD_STREAKS_QUERY } from '../../../graphql';
@@ -48,9 +48,9 @@ export const rows = (t: TFunction, data?: T_FETCH_SQUAD_STREAKS_QUERY['streaks']
         <PresentationModal
           title={t('STREAKS.TOP_10_TITLE', { label: item.label })}
           buttonElement={
-            <CustomTypography bold size="xs" color="primary">
+            <CustomButton size="xs" textColor="primary" variant="text">
               Top 10
-            </CustomTypography>
+            </CustomButton>
           }
         >
           <SquadTopStreaks streakType={item.type} />

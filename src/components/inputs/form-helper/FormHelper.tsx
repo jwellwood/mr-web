@@ -15,9 +15,7 @@ export default function FormHelper({ helperText, inputName }: Props) {
       title={inputName}
     >
       <SectionContainer type="form">
-        <CustomTypography bold color="data">
-          {helperText}
-        </CustomTypography>
+        <CustomTypography color="label">{helperText}</CustomTypography>
       </SectionContainer>
     </BottomDrawer>
   );

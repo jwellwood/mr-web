@@ -14,6 +14,7 @@ export default function LanguageSelector() {
     <CustomStack divider direction="row">
       <CustomButton
         variant={current === 'en' ? 'contained' : 'text'}
+        textColor={current === 'en' ? 'primary' : 'label'}
         onClick={() => changeLanguage('en')}
         aria-pressed={current === 'en'}
       >
@@ -21,6 +22,7 @@ export default function LanguageSelector() {
       </CustomButton>
       <CustomButton
         variant={current === 'es' ? 'contained' : 'text'}
+        textColor={current === 'es' ? 'primary' : 'label'}
         onClick={() => changeLanguage('es')}
         aria-pressed={current === 'es'}
       >

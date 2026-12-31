@@ -28,6 +28,7 @@ export default function SectionContainer({
         elevation={10}
         sx={{
           margin: spacing(1),
+          borderRadius: spacing(1),
           background,
           border,
         }}
@@ -36,7 +37,8 @@ export default function SectionContainer({
           <div
             style={{
               borderBottom: border,
-              padding: spacing(0.5),
+              borderRadius: spacing(1),
+              padding: spacing(1),
               background: titleBackground,
               display: 'flex',
               justifyContent: 'space-between',
@@ -62,7 +64,7 @@ export default function SectionContainer({
             </CustomTypography>
           </div>
         )}
-        <Box sx={{ p: spacing(0.5) }}>{children}</Box>
+        <Box sx={{ p: spacing(1) }}>{children}</Box>
       </Paper>
     </Fade>
   );

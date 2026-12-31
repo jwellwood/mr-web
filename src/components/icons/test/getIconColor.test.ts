@@ -60,10 +60,6 @@ describe('getIconColor', () => {
     expect(getIconColor('silver')).toBe(theme.palette.silver.main);
   });
 
-  test('returns bronze color', () => {
-    expect(getIconColor('bronze')).toBe(theme.palette.bronze.main);
-  });
-
   test('returns empty string for undefined color', () => {
     expect(getIconColor()).toBe('');
   });
@@ -92,7 +88,6 @@ describe('getIconColor', () => {
       'white',
       'gold',
       'silver',
-      'bronze',
     ];
 
     colors.forEach(color => {

@@ -74,7 +74,7 @@ describe('TeamAdminView', () => {
       </TestWrapper>
     );
 
-    const copyButton = screen.getByRole('button', { name: 'Copied' });
+    const copyButton = screen.getByRole('button', { name: 'Copied!' });
     await user.click(copyButton);
 
     expect(onCopy).toHaveBeenCalledTimes(1);

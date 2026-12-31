@@ -20,9 +20,6 @@ declare module '@mui/material/styles' {
     silver: {
       main: string;
     };
-    bronze: {
-      main: string;
-    };
   }
 
   interface PaletteOptions {
@@ -32,7 +29,6 @@ declare module '@mui/material/styles' {
     tertiary?: Palette['tertiary'];
     gold?: Palette['gold'];
     silver?: Palette['silver'];
-    bronze?: Palette['bronze'];
   }
 }
 

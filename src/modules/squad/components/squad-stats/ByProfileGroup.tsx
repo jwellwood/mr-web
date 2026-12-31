@@ -98,10 +98,7 @@ export default function ByProfileGroup({ players, loading }: Props) {
 
   return (
     <>
-      <SectionContainer
-        type="success"
-        title={loading ? '-' : `${players?.length} ${t('GROUP_BY.PLAYERS')}`}
-      >
+      <SectionContainer title={loading ? '-' : `${players?.length} ${t('GROUP_BY.PLAYERS')}`}>
         <SelectInput
           inputName="groupBy"
           value={groupBy}

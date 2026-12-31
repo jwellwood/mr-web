@@ -10,7 +10,6 @@ export type ColorToken =
   | 'white'
   | 'gold'
   | 'silver'
-  | 'bronze'
   | (string & {});
 
 export type SizeToken = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {});

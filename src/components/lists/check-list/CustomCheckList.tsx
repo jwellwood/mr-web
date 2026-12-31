@@ -54,7 +54,7 @@ export default function CustomCheckList({
         }))}
       />
       <AdminButtonWrapper>
-        <CustomButton onClick={onDismiss} variant="text" color="primary">
+        <CustomButton onClick={onDismiss} textColor="tertiary">
           {t('MENU.DISMISS')}
         </CustomButton>
       </AdminButtonWrapper>

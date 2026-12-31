@@ -14,7 +14,7 @@ export default function AuthorizationLinks({ links }: Props) {
           <CustomTypography color="label" size="sm">
             {item.label as string}
           </CustomTypography>
-          <CustomButton variant="text" color="warning" link={item?.link as string}>
+          <CustomButton variant="text" textColor="warning" link={item?.link as string}>
             {item.value as string}
           </CustomButton>
         </div>

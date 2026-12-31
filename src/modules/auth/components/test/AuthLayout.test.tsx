@@ -14,7 +14,7 @@ describe('AuthLayout', () => {
       </TestWrapper>
     );
 
-    expect(screen.getByText('Footy Stats')).toBeInTheDocument();
+    expect(screen.getByText('footy stats')).toBeInTheDocument();
   });
 
   it('renders children', () => {

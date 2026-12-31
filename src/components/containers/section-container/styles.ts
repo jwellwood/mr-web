@@ -7,7 +7,7 @@ export const getTypeStyles = (theme: Theme, type: string) => {
   > = {
     winner: {
       background: `linear-gradient(315deg, ${theme.palette.warning.light} 0%, ${theme.palette.secondary.dark} 12%, ${theme.palette.dark.main} 100%)`,
-      border: 'rgba(234,162,33, 1) 1px solid',
+      border: 'rgba(234,162,33, 1) 0px solid',
       titleBackground: `linear-gradient(315deg, ${theme.palette.warning.light} 0%, ${theme.palette.secondary.dark} 12%, ${theme.palette.dark.main} 100%)`,
       titleTextColor: 'data',
     },
@@ -49,9 +49,9 @@ export const getTypeStyles = (theme: Theme, type: string) => {
     },
     default: {
       background: theme.palette.secondary.dark,
-      border: `${theme.palette.secondary.light} 0px solid`,
-      titleBackground: theme.palette.secondary.main,
-      titleTextColor: 'data',
+      border: `${theme.palette.dark.main} 0px solid`,
+      titleBackground: `rgba(0, 0, 0, 0.1)`,
+      titleTextColor: 'label',
     },
   };
 

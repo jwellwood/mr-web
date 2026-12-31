@@ -94,7 +94,7 @@ export default function NavMenu({ username }: Props) {
             <>
               <Divider sx={{ m: '20px' }} />
               <Stack onClick={handleClose}>
-                <CustomButton variant="text" color="tertiary" onClick={onLogout}>
+                <CustomButton textColor="tertiary" variant="text" onClick={onLogout}>
                   {t('MENU.LOGOUT')}
                 </CustomButton>
               </Stack>

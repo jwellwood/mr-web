@@ -1,7 +1,7 @@
 import { theme } from '../../theme';
 
 const {
-  palette: { primary, secondary, tertiary, success, warning, error, gold, silver, bronze },
+  palette: { primary, secondary, tertiary, success, warning, error, gold, silver },
 } = theme;
 
 export function getThemeColorByType(background?: string): string {
@@ -30,9 +30,6 @@ export function getThemeColorByType(background?: string): string {
       break;
     case 'silver':
       backgroundColor = silver.main;
-      break;
-    case 'bronze':
-      backgroundColor = bronze.main;
       break;
     default:
       break;

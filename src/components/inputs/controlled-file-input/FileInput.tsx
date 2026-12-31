@@ -1,6 +1,6 @@
-import Button from '@mui/material/Button';
 import { ChangeEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import CustomButton from '../../buttons/custom-button/CustomButton';
 import { CustomTypography } from '../../typography';
 import FormErrorMessage from '../form-error-message/FormErrorMessage';
 import { TypedFormError } from '../types';
@@ -27,9 +27,9 @@ export default function FileInput({ inputName, onChange, errors, accept, fileNam
         onChange={onChange}
         style={{ display: 'none' }}
       />
-      <Button variant="outlined" color="primary" onClick={() => inputRef.current?.click()}>
+      <CustomButton textColor="success" onClick={() => inputRef.current?.click()}>
         {t('BUTTONS.CHOOSE_FILE')}
-      </Button>
+      </CustomButton>
       {fileName && (
         <CustomTypography bold color="label">
           {fileName}

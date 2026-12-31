@@ -10,7 +10,7 @@ describe('AppTitle', () => {
         <AppTitle />
       </TestWrapper>
     );
-    expect(screen.getByText('Footy')).toBeInTheDocument();
+    expect(screen.getByText('footy')).toBeInTheDocument();
   });
 
   it('renders the app subtitle', () => {
@@ -19,7 +19,7 @@ describe('AppTitle', () => {
         <AppTitle />
       </TestWrapper>
     );
-    expect(screen.getByText('Stats')).toBeInTheDocument();
+    expect(screen.getByText('stats')).toBeInTheDocument();
   });
 
   it('renders the tagline', () => {

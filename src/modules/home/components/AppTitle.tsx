@@ -5,10 +5,10 @@ import { AppTitleText, CustomTypography } from '../../../components/typography';
 export default function AppTitle() {
   const { t } = useTranslation('home');
   return (
-    <div style={{ textAlign: 'center', marginTop: '200px' }}>
+    <div style={{ textAlign: 'center', marginTop: '200px', marginBottom: '20px' }}>
       <CustomStack>
-        <AppTitleText>Footy</AppTitleText>
-        <AppTitleText color="primary">Stats</AppTitleText>
+        <AppTitleText>footy</AppTitleText>
+        <AppTitleText color="primary">stats</AppTitleText>
 
         <CustomTypography color="data" size="md">
           {t('PAGE.SUBTITLE')}

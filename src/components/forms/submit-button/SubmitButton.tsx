@@ -1,7 +1,6 @@
-import Button from '@mui/material/Button';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { theme } from '../../../theme';
+import { CustomButton } from '../..';
 import CustomSkeleton from '../../loaders/custom-skeleton/CustomSkeleton';
 import ConfirmationModal from '../../modals/confirmation-modal/ConfirmationModal';
 
@@ -23,9 +22,9 @@ export default function SubmitButton({
   children,
   disabled,
   loading,
+  type = 'submit',
   onClick = () => {},
   confirm,
-  type = 'submit',
 }: Props) {
   const { t } = useTranslation('components');
   const loadingComp = () => {
@@ -36,24 +35,15 @@ export default function SubmitButton({
 
   const confirmEnabled = !!(confirm && confirm.show);
 
-  const btn = (
-    <Button
-      fullWidth
+  const btnElement = (
+    <CustomButton
       type={confirmEnabled ? 'button' : type}
-      variant="text"
-      color="primary"
       disabled={disabled}
+      textColor={disabled ? 'secondary' : 'success'}
       onClick={confirmEnabled ? () => {} : onClick}
-      sx={{
-        '&.Mui-disabled': {
-          backgroundColor: theme.palette.secondary.light, // your custom color
-          color: theme.palette.text.disabled, // your custom text color
-          opacity: 1, // override default opacity if needed
-        },
-      }}
     >
       {children || t('BUTTONS.SUBMIT')}
-    </Button>
+    </CustomButton>
   );
 
   if (confirmEnabled) {
@@ -66,12 +56,12 @@ export default function SubmitButton({
           onClick();
         }}
         disabled={disabled}
-        btn={btn}
+        btn={btnElement}
       >
         {confirmProps.content}
       </ConfirmationModal>
     );
   }
 
-  return btn;
+  return btnElement;
 }

@@ -34,9 +34,8 @@ describe('get theme color by type tests', () => {
   test('should return error as error', () => {
     expect(getThemeColorByType('error')).toBe(error.main);
   });
-  test('should return gold/silver/bronze correctly', () => {
+  test('should return gold/silver correctly', () => {
     expect(getThemeColorByType('gold')).toBe(theme.palette.gold.main);
     expect(getThemeColorByType('silver')).toBe(theme.palette.silver.main);
-    expect(getThemeColorByType('bronze')).toBe(theme.palette.bronze.main);
   });
 });

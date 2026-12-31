@@ -27,7 +27,7 @@ export default function CustomSwitch({
   checked,
   defaultChecked,
   disabled,
-  color = 'primary',
+  color = 'success',
   errors,
   helperText,
 }: Props) {

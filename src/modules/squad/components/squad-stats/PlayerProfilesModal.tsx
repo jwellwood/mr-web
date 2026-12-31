@@ -1,7 +1,7 @@
 import { useLazyQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
+import { CustomButton } from '../../../../components';
 import { PresentationModal } from '../../../../components/modals';
-import { CustomTypography } from '../../../../components/typography';
 import { useCustomParams } from '../../../../hooks';
 import { FETCH_PLAYER_PROFILES } from '../../graphql';
 import ByProfileGroup from './ByProfileGroup';
@@ -21,9 +21,7 @@ export default function PlayerProfilesModal() {
       title={t('HEADERS.PLAYER_PROFILES')}
       buttonElement={
         <span onClick={() => fetchProfiles({ variables: { teamId: teamId! } })}>
-          <CustomTypography color="primary" size="sm" bold>
-            {t('BUTTONS.PROFILES')}
-          </CustomTypography>
+          <CustomButton textColor="primary">{t('BUTTONS.PROFILES')}</CustomButton>
         </span>
       }
     >

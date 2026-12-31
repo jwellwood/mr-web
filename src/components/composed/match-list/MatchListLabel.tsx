@@ -15,7 +15,7 @@ export default function MatchListLabel({ match, loading, showComp = true }: Prop
   const { date, isHome, opponentName, competition, isForfeit } = match || {};
 
   const homeOrAway = (
-    <CustomTypography size="xs" bold color={isHome ? 'primary' : 'label'}>
+    <CustomTypography size="xs" bold color="label">
       {isHome ? t('MATCH_TABLES.HOME') : t('MATCH_TABLES.AWAY')}
       {'  '}
     </CustomTypography>

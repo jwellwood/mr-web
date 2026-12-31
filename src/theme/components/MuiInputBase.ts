@@ -1,24 +1,31 @@
-import { teal, blueGrey } from '@mui/material/colors';
+import { blueGrey } from '@mui/material/colors';
+import type { Theme } from '@mui/material/styles';
 
 export const MuiInputBase = {
   styleOverrides: {
-    root: {
+    root: ({ theme }: { theme: Theme }) => ({
       fontWeight: 'bold',
-      color: teal['A400'],
+      color: '#fff',
+      '&.Mui-focused:after': {
+        borderBottomColor: theme.palette.success.main,
+      },
       '& input.Mui-disabled': {
         color: blueGrey[700],
         WebkitTextFillColor: blueGrey[700],
       },
-    },
+    }),
   },
 };
 
 export const MuiPickersInputBase = {
   styleOverrides: {
-    root: {
+    root: ({ theme }: { theme: Theme }) => ({
       fontWeight: 'bold',
-      color: teal['A400'],
+      color: '#fff',
       backgroundColor: 'green',
+      '&.Mui-focused:after': {
+        borderBottomColor: theme.palette.success.main,
+      },
       '& input.Mui-disabled': {
         color: blueGrey[700],
         WebkitTextFillColor: blueGrey[700],
@@ -26,6 +33,6 @@ export const MuiPickersInputBase = {
       '&.Mui-disabled .MuiPickersSectionList-sectionContent': {
         color: blueGrey[700],
       },
-    },
+    }),
   },
 };

@@ -1,6 +1,6 @@
 {
-  "name": "Footy Stats",
-  "short_name": "Footy Stats",
+  "name": "footy stats",
+  "short_name": "footy stats",
   "icons": [
     {
       "src": "./android-chrome-192x192.png",

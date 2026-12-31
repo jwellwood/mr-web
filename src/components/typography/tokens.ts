@@ -13,7 +13,6 @@ export const colorMap = {
   white: String(theme.palette.common.white),
   gold: String(theme.palette.gold.main),
   silver: String(theme.palette.silver.main),
-  bronze: String(theme.palette.bronze.main),
 } as const;
 
 export const sizeMap = {

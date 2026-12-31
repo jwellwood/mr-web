@@ -65,7 +65,7 @@ export default function FormContainer({
   return (
     <Container maxWidth="sm" disableGutters style={{ marginBottom: '4px' }}>
       {formSummary ? (
-        <SectionContainer type="form">
+        <SectionContainer>
           <AppIcon icon={APP_ICONS.INFO} color="data" size="24px" />
           {'  '}
           <CustomTypography color="label">{formSummary}</CustomTypography>
@@ -77,7 +77,7 @@ export default function FormContainer({
         }}
         onReset={handleReset}
       >
-        <SectionContainer type="form">
+        <SectionContainer>
           {loading ? (
             <Spinner />
           ) : (

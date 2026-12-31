@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { TApolloError } from '../../../types/apollo';
 import ImageAvatar from '../../avatars/image-avatar/ImageAvatar';
 import { CustomButton } from '../../buttons';
+import AdminButtonWrapper from '../../buttons/admin-buttons/AdminButtonWrapper';
 import { CustomGridContainer, CustomStack } from '../../grids';
 import { AppIconType } from '../../icons';
 import { ControlledFileInput } from '../../inputs';
@@ -50,51 +51,53 @@ export default function ImageForm({
       error={error}
       submitBtn={{ disabled: currentUrl === imageUrl }}
     >
-      <ControlledFileInput
-        control={control}
-        name="imageFile"
-        onFileChange={url => setImageUrl(url)}
-        accept="image/jpeg,image/png,image/webp,image/gif"
-      />
       <CustomGridContainer>
-        <ImageAvatar
-          imageUrl={imageUrl}
-          size="150px"
-          fallbackIcon={fallbackIcon}
-          iconSize="100px"
-          centered
-        />
-
-        <CustomStack direction="row" spacing={2} justify="center">
-          {currentUrl && imageUrl !== 'default' && (
-            <CustomButton onClick={resetImage} color="info">
-              {t('BUTTONS.DEFAULT')}
-            </CustomButton>
-          )}
-          {currentUrl !== imageUrl && (
-            <CustomButton
-              color="warning"
-              onClick={() => {
-                reset();
-                if (currentUrl) {
-                  setImageUrl(currentUrl);
+        <CustomStack spacing={4}>
+          <ImageAvatar
+            imageUrl={imageUrl}
+            size="150px"
+            fallbackIcon={fallbackIcon}
+            iconSize="100px"
+            centered
+          />
+          <AdminButtonWrapper>
+            <ControlledFileInput
+              control={control}
+              name="imageFile"
+              onFileChange={url => setImageUrl(url)}
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            />
+            {currentUrl && imageUrl !== 'default' && (
+              <CustomButton onClick={resetImage} textColor="info">
+                {t('BUTTONS.DEFAULT')}
+              </CustomButton>
+            )}
+            {currentUrl !== imageUrl && (
+              <CustomButton
+                textColor="warning"
+                onClick={() => {
+                  reset();
+                  if (currentUrl) {
+                    setImageUrl(currentUrl);
+                  }
+                }}
+              >
+                {t('BUTTONS.CANCEL')}
+              </CustomButton>
+            )}
+            {currentUrl && currentUrl !== 'default' && imageUrl !== 'default' && (
+              <ConfirmationModal
+                title={t('FORMS.IMAGE.REMOVE.TITLE')}
+                loading={loading}
+                onConfirm={removeImage}
+                btn={
+                  <CustomButton textColor="error">{t('FORMS.IMAGE.REMOVE.BUTTON')}</CustomButton>
                 }
-              }}
-            >
-              {t('BUTTONS.CANCEL')}
-            </CustomButton>
-          )}
-
-          {currentUrl && currentUrl !== 'default' && imageUrl !== 'default' && (
-            <ConfirmationModal
-              title={t('FORMS.IMAGE.REMOVE.TITLE')}
-              loading={loading}
-              onConfirm={removeImage}
-              btn={<CustomButton color="error">{t('FORMS.IMAGE.REMOVE.BUTTON')}</CustomButton>}
-            >
-              {t('FORMS.IMAGE.REMOVE.MESSAGE')}
-            </ConfirmationModal>
-          )}
+              >
+                {t('FORMS.IMAGE.REMOVE.MESSAGE')}
+              </ConfirmationModal>
+            )}
+          </AdminButtonWrapper>
         </CustomStack>
       </CustomGridContainer>
     </FormContainer>

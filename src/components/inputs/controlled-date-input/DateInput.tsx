@@ -71,6 +71,52 @@ export default function DateInput({
                 },
               },
             },
+            mobilePaper: {
+              sx: {
+                backgroundColor: theme.palette.common.white,
+                p: 1,
+                '& .MuiPickersLayout-root': {
+                  backgroundColor: theme.palette.secondary.main,
+                  color: theme.palette.common.white,
+                  fontWeight: 'bold',
+                },
+                '& .MuiPickersToolbar-root': {
+                  backgroundColor: theme.palette.common.white,
+                  color: theme.palette.dark.main,
+                  '& .MuiTypography-root': {
+                    color: theme.palette.dark.main,
+                  },
+                },
+                '& .MuiPickersCalendarHeader-label, & .MuiDayCalendar-weekDayLabel, & .MuiPickersArrowSwitcher-button, & .MuiYearCalendar-button':
+                  {
+                    color: theme.palette.common.white,
+                  },
+                '& .MuiYearCalendar-button.Mui-disabled:not(.Mui-selected)': {
+                  color: theme.palette.label.main,
+                  opacity: 1,
+                },
+              },
+            },
+            day: {
+              sx: {
+                color: theme.palette.common.white,
+                '&.Mui-disabled:not(.Mui-selected)': {
+                  color: theme.palette.label.main,
+                  opacity: 1,
+                },
+              },
+            },
+            actionBar: {
+              actions: ['cancel', 'accept'],
+              sx: {
+                '& .MuiButton-root:first-of-type': {
+                  color: theme.palette.tertiary.main,
+                },
+                '& .MuiButton-root:last-of-type': {
+                  color: theme.palette.primary.main,
+                },
+              },
+            },
             openPickerButton: {
               style: { color: theme.palette.label.main },
             },

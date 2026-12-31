@@ -24,7 +24,7 @@ export default function NoDataText({ children, link }: Props) {
       }}
     >
       <CustomStack>
-        <CustomTypography color="label" bold link={link} align="center">
+        <CustomTypography color="label" link={link} align="center">
           {children}
         </CustomTypography>
         <AppIcon icon="loading" color="secondary" size="50px" />

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
+import { theme } from '../../../../theme';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
 import DateInput from '../DateInput';
 
@@ -119,6 +120,59 @@ describe('DateInput', () => {
     await user.click(openPickerButton);
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('styles the toolbar and disabled days for the dark calendar', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <TestWrapper>
+        <DateInput
+          inputName="dob"
+          label="Date"
+          value={new Date('2030-01-15')}
+          onChange={vi.fn()}
+          disableFuture={true}
+        />
+      </TestWrapper>
+    );
+
+    await user.click(screen.getByRole('button', { name: /choose date/i }));
+    const dialog = screen.getByRole('dialog');
+    const toolbar = dialog.querySelector('.MuiPickersToolbar-root');
+    const disabledDay = dialog.querySelector(
+      '.MuiPickersDay-root.Mui-disabled:not(.MuiPickersDay-hiddenDaySpacingFiller)'
+    );
+
+    expect(toolbar).not.toBeNull();
+    expect(disabledDay).not.toBeNull();
+    expect(getComputedStyle(toolbar!).backgroundColor).toBe('rgb(255, 255, 255)');
+    expect(disabledDay).toHaveStyle({ color: theme.palette.label.main, opacity: '1' });
+  });
+
+  it('styles disabled future years', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <TestWrapper>
+        <DateInput
+          inputName="year"
+          label="Year"
+          value={new Date('2030-01-15')}
+          onChange={vi.fn()}
+          disableFuture={true}
+          view="year"
+        />
+      </TestWrapper>
+    );
+
+    await user.click(screen.getByRole('button', { name: /choose date/i }));
+    const disabledYear = screen
+      .getByRole('dialog')
+      .querySelector('.MuiYearCalendar-button.Mui-disabled:not(.Mui-selected)');
+
+    expect(disabledYear).not.toBeNull();
+    expect(disabledYear).toHaveStyle({ color: theme.palette.label.main });
   });
 
   it('renders with disableFuture true', () => {

@@ -97,7 +97,7 @@ export default function PresentationModal({
           </SectionContainer>
         </DialogContent>
         <DialogActions>
-          <CustomButton onClick={handleClose} variant="text" color="tertiary">
+          <CustomButton onClick={handleClose} textColor="tertiary">
             {t('BUTTONS.CLOSE')}
           </CustomButton>
         </DialogActions>

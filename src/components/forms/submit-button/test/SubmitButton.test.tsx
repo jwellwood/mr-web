@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { describe, it, expect, vi } from 'vitest';
+import { theme } from '../../../../theme';
 import TestWrapper from '../../../../utils/test-helpers/TestWrapper';
 import SubmitButton from '../SubmitButton';
 
@@ -76,6 +77,11 @@ describe('SubmitButton', () => {
   it('renders disabled button when disabled prop is true', () => {
     render(<SubmitButton disabled>Submit</SubmitButton>);
     expect(screen.getByRole('button')).toBeDisabled();
+  });
+
+  it('uses the secondary color for disabled button text', () => {
+    render(<SubmitButton disabled>Submit</SubmitButton>);
+    expect(screen.getByText('Submit')).toHaveStyle({ color: theme.palette.secondary.main });
   });
 
   it('renders skeleton instead of button when loading', () => {

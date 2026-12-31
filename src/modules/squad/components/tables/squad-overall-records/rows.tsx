@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
+import { CustomButton } from '../../../../../components';
 import { PresentationModal } from '../../../../../components/modals';
-import { CustomTypography } from '../../../../../components/typography';
 import { T_FETCH_SQUAD_RECORDS_QUERY } from '../../../graphql';
 import RecordPlayers from '../../squad-records/RecordPlayers';
 import TopSquadRecordsTable from '../../squad-records/top-squad-records/TopSquadRecordsTable';
@@ -53,9 +53,9 @@ export const rows = (
         <PresentationModal
           title={item.label}
           buttonElement={
-            <CustomTypography bold size="xs" color="primary">
+            <CustomButton size="xs" textColor="primary" variant="text">
               Top 5
-            </CustomTypography>
+            </CustomButton>
           }
         >
           <TopSquadRecordsTable stats={data?.stats?.[item.type]} />

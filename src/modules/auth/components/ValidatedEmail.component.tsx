@@ -24,7 +24,7 @@ export default function ValidatedEmail({ data }: Props) {
         size="6rem"
         color={success ? 'primary' : 'error'}
       />
-      <CustomButton variant="contained" link={AUTH_PATHS.SIGN_IN}>
+      <CustomButton textColor="data" link={AUTH_PATHS.SIGN_IN}>
         {t('BUTTONS.GO_TO_SIGN_IN')}
       </CustomButton>
     </CustomStack>

@@ -23,7 +23,7 @@ export default function CustomHeadLabel<
     }
 
     return (
-      <CustomTypography bold color={isActive ? 'secondary' : 'label'} size="xs">
+      <CustomTypography bold color={isActive ? 'primary' : 'label'} size="xs">
         {label}
       </CustomTypography>
     );
@@ -38,7 +38,7 @@ export default function CustomHeadLabel<
         width: column.styles?.width,
         minWidth: column.styles?.width,
         lineHeight: '0',
-        background: isActive ? theme.palette.primary.main : theme.palette.secondary.dark,
+        background: theme.palette.secondary.dark,
         borderBottom: hasHeaderLabel ? '1px solid white' : 'none',
       }}
       sortDirection={isActive ? 'desc' : false}

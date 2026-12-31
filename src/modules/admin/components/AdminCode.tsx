@@ -24,7 +24,11 @@ export default function AdminCode({ accessCode, type, teamId }: Props) {
           {accessCode || t('MESSAGES.NOT_SET')}
         </CustomTypography>
         {accessCode && (
-          <CustomButton color={!copied ? 'tertiary' : 'success'} onClick={onCopy}>
+          <CustomButton
+            color={!copied ? 'tertiary' : 'secondary'}
+            textColor={!copied ? 'data' : 'success'}
+            onClick={onCopy}
+          >
             {copied ? t('BUTTONS.COPIED') : t('BUTTONS.COPY')}
           </CustomButton>
         )}

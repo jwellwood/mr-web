@@ -31,7 +31,7 @@
     "GENERATE_ADMIN_CODE": "Generate Admin Code",
     "SET_ADMIN_ACCESS_CODE": "Set Admin Access Code",
     "COPY": "Copy",
-    "COPIED": "Copied"
+    "COPIED": "Copied!"
   },
   "ERRORS": {
     "MISSING_TEAM_ID": "Team ID is required",

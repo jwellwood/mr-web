@@ -37,7 +37,7 @@ export default function Stadium({ team, loading }: Props) {
               {team?.stadiumName}
             </CustomTypography>
             <div></div>
-            <CustomTypography color="label" size="sm" bold>
+            <CustomTypography color="data" size="sm">
               {team?.location}
             </CustomTypography>
           </div>

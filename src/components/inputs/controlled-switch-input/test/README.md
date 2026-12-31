@@ -214,7 +214,7 @@ expect(screen.getByText('This field is required')).toBeInTheDocument();
 ### Testing Color Variants
 
 ```typescript
-render(<CustomSwitch label="Primary" color="primary" errors={[]} />);
+render(<CustomSwitch label="Primary" color="success" errors={[]} />);
 
 const switchElement = screen.getByRole('switch');
 expect(switchElement).toBeInTheDocument();

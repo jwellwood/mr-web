@@ -14,7 +14,6 @@ export const getIconColor = (color?: string) => {
     data,
     gold,
     silver,
-    bronze,
   } = theme.palette;
   let iconColor = '';
 
@@ -66,9 +65,6 @@ export const getIconColor = (color?: string) => {
       break;
     case 'silver':
       iconColor = silver.main;
-      break;
-    case 'bronze':
-      iconColor = bronze.main;
       break;
     default:
       break;

@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import '@testing-library/jest-dom';
 import { describe, it, expect, vi } from 'vitest';
 import TestWrapper from '../../../../../utils/test-helpers/TestWrapper';
 import ForgotPasswordForm from '../ForgotPasswordForm';

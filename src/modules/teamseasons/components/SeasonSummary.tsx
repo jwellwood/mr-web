@@ -76,7 +76,7 @@ export default function SeasonSummary({ seasonId, position, totalFinalPositions,
           }}
           secondary={{
             show: !!played,
-            first: { value: goalsFor, color: 'primary' },
+            first: { value: goalsFor, color: 'success' },
             second: { value: -goalsAgainst, color: 'error' },
           }}
           loading={statsLoading}

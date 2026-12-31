@@ -1,4 +1,3 @@
-import { CustomTypography } from '../../typography';
 import CustomButton from '../custom-button/CustomButton';
 
 interface Props {
@@ -8,10 +7,8 @@ interface Props {
 
 export default function AdminButton({ title, onClick }: Props) {
   return (
-    <CustomButton variant="contained" color="secondary" onClick={onClick}>
-      <CustomTypography bold color="info" size="xs">
-        {title.toUpperCase()}
-      </CustomTypography>
+    <CustomButton variant="contained" onClick={onClick} textColor="info" size="xs" bold>
+      {title.toUpperCase()}
     </CustomButton>
   );
 }

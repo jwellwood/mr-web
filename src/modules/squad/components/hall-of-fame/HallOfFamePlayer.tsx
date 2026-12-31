@@ -28,14 +28,14 @@ export default function HallOfFamePlayer({ player, loading }: Props) {
         </div>
 
         <CustomStack direction="column" spacing={1} justify="center" align="flex-start">
-          <CustomButton variant="text" link={`player/${player._id}`}>
-            {loading ? (
-              <CustomSkeleton width="100px" height="30px" />
-            ) : (
-              <CustomTypography bold size="lg" color="data">
-                {name}
-              </CustomTypography>
-            )}
+          <CustomButton
+            textColor="data"
+            bold
+            size="lg"
+            variant="text"
+            link={`player/${player._id}`}
+          >
+            {loading ? <CustomSkeleton width="100px" height="30px" /> : name}
           </CustomButton>
           <CustomStack direction="row" spacing={1} divider justify="flex-start">
             <SectionContainer>
