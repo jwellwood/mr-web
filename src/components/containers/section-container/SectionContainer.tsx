@@ -33,7 +33,7 @@ export default function SectionContainer({
           border,
         }}
       >
-        {title && (
+        {(title || secondaryAction) && (
           <div
             style={{
               borderBottom: border,

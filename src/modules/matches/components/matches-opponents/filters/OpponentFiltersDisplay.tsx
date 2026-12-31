@@ -1,22 +1,36 @@
 import { useTranslation } from 'react-i18next';
-import { FilterBox } from '../../../../../components/filters';
+import { FilterBox, type FilterData } from '../../../../../components/filters';
 import { useMatchOpponentFilters } from '../../../context';
 
-export default function OpponentFiltersDisplay() {
-  const { t } = useTranslation('matches');
-  const { filters } = useMatchOpponentFilters();
+export default function OpponentFiltersDisplay({ onReset }: { onReset: () => void }) {
+  const { t } = useTranslation('filters');
+  const { filters, setFilters } = useMatchOpponentFilters();
   const { showAllTeams, includeForfeits } = filters;
 
-  const filterData = [
+  const filterData: FilterData[] = [
     {
-      label: showAllTeams ? t('FILTERS.ALL_TEAMS') : t('FILTERS.ACTIVE_TEAMS'),
+      type: 'toggle',
+      name: t('LABELS.INCLUDE_INACTIVE'),
+      label: t('LABELS.INCLUDE_INACTIVE'),
       applied: showAllTeams,
+      checked: showAllTeams,
+      onToggle: () => setFilters(prev => ({ ...prev, showAllTeams: !prev.showAllTeams })),
     },
     {
-      label: includeForfeits ? t('FILTERS.INCLUDE_FORFEITS') : t('FILTERS.EXCLUDE_FORFEITS'),
+      type: 'toggle',
+      name: t('LABELS.INCLUDE_FORFEITS'),
+      label: t('LABELS.INCLUDE_FORFEITS'),
       applied: !includeForfeits,
+      checked: includeForfeits,
+      onToggle: () => setFilters(prev => ({ ...prev, includeForfeits: !prev.includeForfeits })),
     },
   ];
 
-  return <FilterBox filterData={filterData} applied={showAllTeams || !includeForfeits} />;
+  return (
+    <FilterBox
+      filterData={filterData}
+      applied={showAllTeams || !includeForfeits}
+      onReset={onReset}
+    />
+  );
 }

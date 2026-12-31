@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { DataError, MatchList, NoDataText } from '../../../../components';
+import { DataError, MatchList, NoDataText, SectionContainer } from '../../../../components';
 import AdminButtonWrapper from '../../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { useAuth, useCustomParams } from '../../../../hooks';
 import { TApolloError } from '../../../../types/apollo';
@@ -38,7 +38,7 @@ export default function MatchesView({ data, loading, error, seasonReady }: Props
         </AdminButtonWrapper>
       ) : null}
 
-      {error ? <DataError error={error} /> : renderContent()}
+      <SectionContainer>{error ? <DataError error={error} /> : renderContent()}</SectionContainer>
     </>
   );
 }

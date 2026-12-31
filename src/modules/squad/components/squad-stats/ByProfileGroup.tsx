@@ -1,7 +1,7 @@
 import { SelectChangeEvent } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SectionContainer, SelectInput } from '../../../../components';
+import { SelectInput } from '../../../../components';
 import { CustomAccordion } from '../../../../components/accordion';
 import { FlagIcon } from '../../../../components/icons';
 import { Spinner } from '../../../../components/loaders';
@@ -98,16 +98,14 @@ export default function ByProfileGroup({ players, loading }: Props) {
 
   return (
     <>
-      <SectionContainer title={loading ? '-' : `${players?.length} ${t('GROUP_BY.PLAYERS')}`}>
-        <SelectInput
-          inputName="groupBy"
-          value={groupBy}
-          onChange={onChange}
-          options={options}
-          label={t('GROUP_BY.LABEL')}
-          errors={[]}
-        />
-      </SectionContainer>
+      <SelectInput
+        inputName="groupBy"
+        value={groupBy}
+        onChange={onChange}
+        options={options}
+        label={t('GROUP_BY.LABEL')}
+        errors={[]}
+      />
 
       {loading ? <Spinner /> : getGrouped().map(item => renderAccordion(item))}
     </>

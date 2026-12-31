@@ -1,7 +1,7 @@
 import React, { createContext } from 'react';
 
 export type TMatchStatsFilters = {
-  competition: 'all';
+  competition: string;
   includeForfeits: boolean;
 };
 

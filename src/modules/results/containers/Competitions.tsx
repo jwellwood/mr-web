@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText } from '../../../components';
+import { DataError, NoDataText, SectionContainer } from '../../../components';
 import { CustomSkeleton } from '../../../components/loaders';
 import { CustomTabs } from '../../../components/tabs';
 import { TAB_TYPES } from '../../../constants';
@@ -48,62 +48,72 @@ export default function Competitions() {
     id: competition.id,
     label: competition.name,
     component: (
-      <CustomTabs
-        type={TAB_TYPES.COMPETITION_VIEW}
-        level="secondary"
-        tabs={[
-          ...(competition.config
-            ? [
-                {
-                  label: t('organization:TABS.MATCHES'),
-                  component: (
-                    <ResultsWrapper competitionConfig={competition.config} seasonId={season?._id} />
-                  ),
-                },
-                {
-                  label: t('organization:TABS.TABLES'),
-                  component: <LeagueTableWrapper competitionConfig={competition.config} />,
-                  hidden: competition.config.type === 'Cup',
-                },
-                {
-                  label: t('organization:TABS.GOALSCORERS'),
-                  component: <Goalscorers competitionId={competition.id} />,
-                },
-              ]
-            : []),
-          {
-            label: t('organization:TABS.DETAILS'),
-            component: (
-              <CompetitionInfo
-                competitionId={competition.id}
-                seasonId={competition.config ? orgSeasonId || 'default' : undefined}
-                season={competition.config ? season : undefined}
-              />
-            ),
-          },
-        ]}
-      />
+      <SectionContainer>
+        <CustomTabs
+          type={TAB_TYPES.COMPETITION_VIEW}
+          level="secondary"
+          //appearance="competition-section"
+          label={competition.name}
+          tabs={[
+            ...(competition.config
+              ? [
+                  {
+                    label: t('organization:TABS.MATCHES'),
+                    component: (
+                      <ResultsWrapper
+                        competitionConfig={competition.config}
+                        seasonId={season?._id}
+                      />
+                    ),
+                  },
+                  {
+                    label: t('organization:TABS.TABLES'),
+                    component: <LeagueTableWrapper competitionConfig={competition.config} />,
+                    hidden: competition.config.type === 'Cup',
+                  },
+                  {
+                    label: t('organization:TABS.GOALSCORERS'),
+                    component: <Goalscorers competitionId={competition.id} />,
+                  },
+                ]
+              : []),
+            {
+              label: t('organization:TABS.DETAILS'),
+              component: (
+                <CompetitionInfo
+                  competitionId={competition.id}
+                  seasonId={competition.config ? orgSeasonId || 'default' : undefined}
+                  season={competition.config ? season : undefined}
+                />
+              ),
+            },
+          ]}
+        />
+      </SectionContainer>
     ),
   }));
 
   return (
     <>
       {isOrgAuth && <AddCompetition />}
-
-      {error && <DataError error={error} />}
-      {competitionsError && <DataError error={competitionsError} />}
-      {(loading && !competitionConfig) || (competitionsLoading && !competitionsData) ? (
-        <CustomSkeleton width="290px" height="36px" />
-      ) : competitionTabs.length > 0 ? (
-        <CustomTabs
-          type={TAB_TYPES.RESULTS_COMPETITIONS}
-          tabs={competitionTabs}
-          level="buttons"
-          selectionById
-        />
-      ) : !error && !competitionsError ? (
-        <NoDataText>{t('competitions:NO_DATA.COMPETITIONS')}</NoDataText>
-      ) : null}
+      <>
+        {error && <DataError error={error} />}
+        {competitionsError && <DataError error={competitionsError} />}
+        {(loading && !competitionConfig) || (competitionsLoading && !competitionsData) ? (
+          <CustomSkeleton width="290px" height="36px" />
+        ) : competitionTabs.length > 0 ? (
+          <CustomTabs
+            type={TAB_TYPES.RESULTS_COMPETITIONS}
+            tabs={competitionTabs}
+            level="buttons"
+            selectionById
+            appearance="competition"
+            label={t('organization:TABS.COMPETITIONS')}
+          />
+        ) : !error && !competitionsError ? (
+          <NoDataText>{t('competitions:NO_DATA.COMPETITIONS')}</NoDataText>
+        ) : null}
+      </>
     </>
   );
 }

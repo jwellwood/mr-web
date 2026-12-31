@@ -6,7 +6,7 @@ import { FETCH_ORG } from '../modules/organization/graphql';
 import { useCustomParams, useSeasons } from '.';
 
 export const useStatsFilters = () => {
-  const { t } = useTranslation('squad');
+  const { t } = useTranslation('filters');
 
   const { orgId } = useCustomParams();
 
@@ -33,9 +33,9 @@ export const useStatsFilters = () => {
   const error = orgError;
 
   return {
-    seasonOptions: [{ label: t('FILTERS.ALL_SEASONS'), value: 'all' }, ...seasonOptions],
+    seasonOptions: [{ label: t('LABELS.ALL_SEASONS_LONG'), value: 'all' }, ...seasonOptions],
     competitionOptions: [
-      { label: t('FILTERS.ALL_COMPETITIONS'), value: 'all' },
+      { label: t('LABELS.ALL_COMPETITIONS_LONG'), value: 'all' },
       ...competitionOptions,
     ],
     loading,

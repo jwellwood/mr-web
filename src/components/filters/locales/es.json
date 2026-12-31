@@ -1,0 +1,13 @@
+{
+  "LABELS": {
+    "ALL": "Todos",
+    "ALL_TEAMS": "Todos Equipos",
+    "ALL_COMPETITIONS": "Todas Comps",
+    "ALL_COMPETITIONS_LONG": "Todas Competiciones",
+    "ALL_SEASONS": "Todas Temps",
+    "ALL_SEASONS_LONG": "Todas Temporadas",
+    "INCLUDE_FORFEITS": "Inc. N/P",
+    "INCLUDE_INACTIVE": "Inc. Inactivos",
+    "SHOW_AVERAGES": "Medias"
+  }
+}

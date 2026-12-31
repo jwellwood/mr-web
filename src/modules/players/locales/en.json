@@ -13,21 +13,6 @@
     "COMBINED": "Combined",
     "STREAKS": "Streaks"
   },
-  "FILTERS": {
-    "TITLE": "Filters",
-    "APPLY": "Apply",
-    "ALL_SEASONS": "All seasons",
-    "ALL_COMPETITIONS": "All competitions",
-    "SHOW_ALL_TEAMS": "Show all teams",
-    "SHOW_ALL_OPPONENTS": "Show all opponents",
-    "SHOW_ACTIVE_TEAMS": "Show active teams",
-    "SHOW_AVERAGES": "Show averages",
-    "SHOW_BASIC_STATS": "Show basic stats",
-    "LABELS": {
-      "SEASON": "Season",
-      "COMPETITION": "Competition"
-    }
-  },
   "TABS": {
     "STATS": "Stats",
     "RECORDS": "Records",

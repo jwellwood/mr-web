@@ -18,7 +18,7 @@ export default function PlayerProfilesModal() {
 
   return (
     <PresentationModal
-      title={t('HEADERS.PLAYER_PROFILES')}
+      title={t('HEADERS.PLAYER_PROFILES', { count: players.length })}
       buttonElement={
         <span onClick={() => fetchProfiles({ variables: { teamId: teamId! } })}>
           <CustomButton textColor="primary">{t('BUTTONS.PROFILES')}</CustomButton>

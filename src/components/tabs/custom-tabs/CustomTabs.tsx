@@ -3,7 +3,7 @@ import { SyntheticEvent, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { TTabType } from '../../../constants';
 import { theme } from '../../../theme';
-import { ITab } from '../types';
+import { ITab, TabAppearance } from '../types';
 import StyledTab from './StyledTab';
 import StyledTabs from './StyledTabs';
 import TabPanel from './TabPanel';
@@ -13,9 +13,18 @@ interface TabProps {
   tabs: ITab[];
   level: 'primary' | 'secondary' | 'buttons';
   selectionById?: boolean;
+  appearance?: TabAppearance;
+  label?: string;
 }
 
-export default function CustomTabs({ type, tabs, level, selectionById = false }: TabProps) {
+export default function CustomTabs({
+  type,
+  tabs,
+  level,
+  selectionById = false,
+  appearance,
+  label,
+}: TabProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const isPrimary = level === 'primary';
   const isButtons = level === 'buttons';
@@ -54,25 +63,38 @@ export default function CustomTabs({ type, tabs, level, selectionById = false }:
     <>
       <>
         <AppBar
-          position="sticky"
-          elevation={isButtons ? 0 : 10}
+          position={appearance ? 'static' : 'sticky'}
+          elevation={isButtons || appearance ? 0 : 10}
           sx={{
             marginBottom: '4px',
-            background: isButtons
+            background: appearance
               ? theme.palette.dark.main
-              : isPrimary
+              : isButtons
                 ? theme.palette.dark.main
-                : theme.palette.secondary.dark,
-            boxShadow: isButtons ? 'none' : undefined,
+                : isPrimary
+                  ? theme.palette.dark.main
+                  : theme.palette.secondary.dark,
+            boxShadow: isButtons || appearance ? 'none' : undefined,
+            borderBottom:
+              appearance === 'competition-section'
+                ? `1px solid ${theme.palette.secondary.main}`
+                : undefined,
           }}
         >
-          <StyledTabs value={currentIndex} onChange={handleChange} level={level}>
+          <StyledTabs
+            value={currentIndex}
+            onChange={handleChange}
+            level={level}
+            appearance={appearance}
+            aria-label={label}
+          >
             {visibleTabs.map((tab: ITab, i: number) => (
               <StyledTab
                 key={tab.id ?? i}
                 label={tab.label}
                 icon={tab.icon}
                 level={level}
+                appearance={appearance}
                 disableRipple
               />
             ))}

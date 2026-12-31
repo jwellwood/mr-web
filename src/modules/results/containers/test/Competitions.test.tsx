@@ -146,6 +146,7 @@ describe('competition controls', () => {
     await user.click(screen.getByRole('tab', { name: 'Details' }));
     expect(screen.getByText('Details league for season-1')).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: 'Cup' }));
+    expect(screen.getByRole('tablist', { name: 'Cup' })).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Tables' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: 'Details' }));
     expect(screen.getByText('Details cup for season-1')).toBeInTheDocument();

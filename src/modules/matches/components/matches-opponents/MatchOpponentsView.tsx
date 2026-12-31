@@ -31,8 +31,9 @@ export default function MatchOpponentsView({ data, loading, error, seasonReady }
   };
 
   return (
-    <SectionContainer title={<MatchOpponentsFilters />}>
-      {error ? <DataError error={error} /> : renderContent()}
-    </SectionContainer>
+    <>
+      <MatchOpponentsFilters />
+      <SectionContainer>{error ? <DataError error={error} /> : renderContent()}</SectionContainer>
+    </>
   );
 }

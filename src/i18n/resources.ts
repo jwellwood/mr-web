@@ -1,3 +1,4 @@
+import * as filters from '../components/filters/locales';
 import * as inputs from '../components/inputs/locales';
 import * as components from '../components/locales';
 import * as hooks from '../hooks/locales';
@@ -26,6 +27,7 @@ const namespaces = {
   awards,
   competitions,
   components,
+  filters,
   goalscorers,
   home,
   hooks,

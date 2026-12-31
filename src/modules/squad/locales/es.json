@@ -3,7 +3,7 @@
     "GOALS": "Goles",
     "ASSISTS": "Asistencias",
     "COMBINED": "Combinado",
-    "PLAYER_PROFILES": "Perfiles de jugadores",
+    "PLAYER_PROFILES": "Perfiles de jugadores - {{count}} jugadores",
     "OVERALL_RECORDS": "Records Generales",
     "SINGLE_SEASON_RECORDS": "Records de una sola temporada",
     "STREAKS": "Rachas",
@@ -25,17 +25,6 @@
     "STATS": "Estadísticas",
     "PAST_PLAYERS": "Anteriores",
     "RECORDS": "Récords"
-  },
-  "FILTERS": {
-    "TITLE": "Filtros",
-    "APPLY": "Aplicar",
-    "ALL_SEASONS": "Todas las temporadas",
-    "ALL_COMPETITIONS": "Todas las competiciones",
-    "LABELS": {
-      "SEASON": "Temporada",
-      "COMPETITION": "Competición",
-      "SHOW_AVERAGES": "Mostrar promedios"
-    }
   },
   "TABLES": {
     "HEADERS": {

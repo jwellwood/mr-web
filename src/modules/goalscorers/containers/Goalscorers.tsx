@@ -1,6 +1,5 @@
 import { useQuery } from '@apollo/client/react';
 import { useState } from 'react';
-import { SectionContainer } from '../../../components';
 import { useCustomParams } from '../../../hooks';
 import GoalScorersTable from '../components/goalscorers-table/GoalscorersTable';
 import { GoalscorersContext, TGoalscorersFilters } from '../context';
@@ -38,17 +37,17 @@ export default function Goalscorers({ competitionId }: Props) {
 
   return (
     <GoalscorersContext.Provider value={{ filters, setFilters: handleFiltersChange }}>
-      <SectionContainer title={<GoalscorersFilters competitionId={competitionId} />}>
-        <GoalScorersTable
-          data={data?.data}
-          loading={loading}
-          error={error}
-          page={page}
-          pageSize={pageSize}
-          totalPages={data?.data.totalPages ?? 1}
-          onPageChange={setPage}
-        />
-      </SectionContainer>
+      <GoalscorersFilters competitionId={competitionId} />
+
+      <GoalScorersTable
+        data={data?.data}
+        loading={loading}
+        error={error}
+        page={page}
+        pageSize={pageSize}
+        totalPages={data?.data.totalPages ?? 1}
+        onPageChange={setPage}
+      />
     </GoalscorersContext.Provider>
   );
 }

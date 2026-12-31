@@ -59,13 +59,6 @@
       "ERROR": "Error al agregar goleadores. Por favor, inténtelo de nuevo."
     }
   },
-  "FILTERS": {
-    "TITLE": "Filtros",
-    "ALL_COMPETITIONS": "Todas las Competiciones",
-    "COMPETITIONS": "Competiciones",
-    "ALL_TEAMS": "Todos los Equipos",
-    "TEAMS": "Equipos"
-  },
   "BUTTONS": {
     "CONFIRM": "Confirmar Resultado",
     "CONFIRM_ROUND": "Confirmar Jornada",
@@ -111,7 +104,7 @@
   },
   "LABELS": {
     "ROUND": "Jornada",
-    "FORFEIT": "Incomparecencia",
+    "FORFEIT": "No Presentado",
     "GAME": "Partido"
   },
   "CUP_ROUNDS": {
@@ -147,7 +140,7 @@
       "SEASON": "Temporada",
       "GAME_WEEK": "Jornada",
       "COMPETITION": "Competición",
-      "FORFEIT": "Incomparecencia",
+      "FORFEIT": "No Presentado",
       "IS_BYE": "Paso Directo",
       "DECISION": "Desempate",
       "WINNER_SIDE": "Ganador",

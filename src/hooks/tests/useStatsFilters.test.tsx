@@ -91,7 +91,7 @@ describe('useStatsFilters', () => {
 
     const allSeasonsOption = result.current.seasonOptions[0];
     expect(allSeasonsOption.value).toBe('all');
-    expect(allSeasonsOption.label).toBe('All seasons');
+    expect(allSeasonsOption.label).toBe('All Seasons');
   });
 
   it('includes season data options after the "All seasons" sentinel', async () => {
@@ -127,7 +127,7 @@ describe('useStatsFilters', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.competitionOptions[0]).toEqual({
-      label: 'All competitions',
+      label: 'All Competitions',
       value: 'all',
     });
     expect(result.current.competitionOptions).toHaveLength(3); // sentinel + 2 competitions

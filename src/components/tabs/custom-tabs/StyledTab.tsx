@@ -1,12 +1,15 @@
 import { styled, Tab } from '@mui/material';
+import { sizeMap } from '../../typography/tokens';
+import { TabAppearance } from '../types';
 
 interface StyledTabProps extends React.ComponentProps<typeof Tab> {
   level: 'primary' | 'secondary' | 'buttons';
+  appearance?: TabAppearance;
 }
 
 const StyledTab = styled(Tab, {
-  shouldForwardProp: prop => prop !== 'level',
-})<StyledTabProps>(({ theme, level }) => ({
+  shouldForwardProp: prop => prop !== 'level' && prop !== 'appearance',
+})<StyledTabProps>(({ theme, level, appearance }) => ({
   textTransform: 'none',
   fontWeight: 'bold',
   fontSize: '12px',
@@ -30,6 +33,48 @@ const StyledTab = styled(Tab, {
     padding: level === 'buttons' ? theme.spacing(0.75, 1.5) : '0px',
     marginRight: '0px',
   },
+  ...(appearance === 'competition' && {
+    border: 'none',
+    borderRadius: '50px',
+    backgroundColor: theme.palette.secondary.dark,
+    color: theme.palette.label.main,
+    fontSize: sizeMap.xs,
+    minWidth: 'fit-content',
+    '&.MuiTab-root': {
+      padding: theme.spacing(0.75, 2),
+    },
+    '&:hover': {
+      backgroundColor: theme.palette.secondary.main,
+    },
+    '&.Mui-selected': {
+      color: theme.palette.primary.main,
+      backgroundColor: theme.palette.secondary.dark,
+      borderBottom: 'none',
+      fontSize: sizeMap.xs,
+      '&:hover': {
+        backgroundColor: theme.palette.secondary.main,
+      },
+    },
+  }),
+  ...(appearance === 'competition-section' && {
+    minWidth: 'fit-content',
+    minHeight: 44,
+    color: theme.palette.label.main,
+    fontSize: '13px',
+    '&.MuiTab-root': {
+      padding: theme.spacing(0, 1.5),
+    },
+    '&.Mui-selected': {
+      color: theme.palette.common.white,
+      fontSize: '13px',
+    },
+  }),
+  ...(appearance && {
+    '&.Mui-focusVisible': {
+      outline: `2px solid ${theme.palette.primary.main}`,
+      outlineOffset: '-2px',
+    },
+  }),
 }));
 
 export default StyledTab;

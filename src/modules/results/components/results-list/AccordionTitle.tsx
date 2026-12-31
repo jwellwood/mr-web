@@ -30,17 +30,17 @@ export default function AccordionTitle({ gameWeek, gwResults, statusCounts }: Pr
 
   return (
     <CustomStack direction="row" justify="space-between">
-      <div style={{ width: '100%' }}>
+      <CustomStack direction="row" justify="flex-start" spacing={1} divider>
         <CustomTypography color="data" bold>
           {isCup
             ? `${getCupRoundLabel(Number(gameWeek), totalRounds ?? 0, t)} `
             : `${t('LABELS.ROUND')} ${gameWeek} `}{' '}
-          {' - '}
-          <CustomTypography color="label">
-            {`${nonByeGames.length} ${t('LABELS.GAME')}${nonByeGames.length !== 1 ? 's' : ''}`}
-          </CustomTypography>
         </CustomTypography>
-      </div>
+        <CustomTypography color="label">
+          {`${nonByeGames.length} ${t('LABELS.GAME')}${nonByeGames.length !== 1 ? 's' : ''}`}
+        </CustomTypography>
+      </CustomStack>
+      {/* <div style={{ width: '100%' }}></div> */}
       {listData.length > 0 && (
         <CustomStack direction="row" spacing={1} justify="flex-end">
           {listData.map(item => (

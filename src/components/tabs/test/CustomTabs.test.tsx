@@ -1,6 +1,9 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import '@testing-library/jest-dom';
 import { describe, it, expect } from 'vitest';
+import { theme } from '../../../theme';
+import TestWrapper from '../../../utils/test-helpers/TestWrapper';
 import CustomTabs from '../custom-tabs/CustomTabs';
 
 describe('CustomTabs', () => {
@@ -50,5 +53,36 @@ describe('CustomTabs', () => {
 
     expect(screen.getByRole('tab', { name: 'Second' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('textbox', { name: 'Second input' })).toHaveValue('Preserved');
+  });
+
+  it('styles competition pills according to their selected state', () => {
+    const tabs = [
+      { label: 'League', component: <div>League content</div> },
+      { label: 'Cup', component: <div>Cup content</div> },
+    ];
+    render(
+      <MemoryRouter>
+        <TestWrapper>
+          <CustomTabs type="profile" tabs={tabs} level="buttons" appearance="competition" />
+        </TestWrapper>
+      </MemoryRouter>
+    );
+
+    const league = screen.getByRole('tab', { name: 'League' });
+    const cup = screen.getByRole('tab', { name: 'Cup' });
+    expect(league).toHaveStyle({
+      backgroundColor: theme.palette.secondary.dark,
+      color: theme.palette.primary.main,
+      fontSize: '12px',
+    });
+    expect(cup).toHaveStyle({
+      backgroundColor: theme.palette.secondary.dark,
+      color: theme.palette.label.main,
+      fontSize: '12px',
+    });
+
+    fireEvent.click(cup);
+    expect(cup).toHaveStyle({ color: theme.palette.primary.main });
+    expect(league).toHaveStyle({ color: theme.palette.label.main });
   });
 });

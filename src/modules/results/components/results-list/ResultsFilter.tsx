@@ -1,6 +1,6 @@
-import { Control } from 'react-hook-form';
+import { Control, useController } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { ControlledSelectInput, SectionContainer } from '../../../../components';
+import { FilterBox } from '../../../../components/filters';
 import { T_FETCH_RESULTS } from '../../graphql';
 
 export interface FilterForm {
@@ -13,7 +13,8 @@ interface Props {
 }
 
 export default function ResultsFilter({ results, control }: Props) {
-  const { t } = useTranslation('results');
+  const { t } = useTranslation('filters');
+  const { field } = useController({ name: 'selectedTeam', control });
 
   const teamsInResults = results.flatMap(result => {
     const teams = [result.homeTeam];
@@ -28,21 +29,26 @@ export default function ResultsFilter({ results, control }: Props) {
   const uniqueTeams = Array.from(teamsSet).map(id => teamsInResults.find(t => t.id === id)!);
 
   const teamOptions = [
-    { value: 'all', label: t('FILTERS.ALL_TEAMS') },
+    { value: 'all', label: t('LABELS.ALL_TEAMS') },
     ...uniqueTeams
       .map(team => ({ value: team.id, label: team.name }))
       .sort((a, b) => (a.label ?? '').localeCompare(b.label ?? '')),
   ];
 
   return (
-    <SectionContainer type="form">
-      <ControlledSelectInput
-        name="selectedTeam"
-        label={t('FILTERS.TEAMS')}
-        options={teamOptions}
-        control={control}
-        hideLabel
-      />
-    </SectionContainer>
+    <FilterBox
+      applied={field.value !== 'all'}
+      filterData={[
+        {
+          type: 'select',
+          name: t('LABELS.TEAMS'),
+          label: teamOptions.find(team => team.value === field.value)?.label || t('LABELS.TEAMS'),
+          applied: field.value !== 'all',
+          value: field.value,
+          options: teamOptions,
+          onChange: field.onChange,
+        },
+      ]}
+    />
   );
 }

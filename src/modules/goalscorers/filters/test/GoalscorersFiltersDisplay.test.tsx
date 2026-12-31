@@ -29,6 +29,7 @@ function renderWithContext(competitionId: string, teamId: string = 'all') {
         <GoalscorersFiltersDisplay
           competitionOptions={competitionOptions}
           teamOptions={teamOptions}
+          onReset={vi.fn()}
         />
       </GoalscorersContext.Provider>
     </TestWrapper>
@@ -39,8 +40,8 @@ describe('GoalscorersFiltersDisplay', () => {
   it('shows the "All Competitions" chip when no filter is applied', () => {
     renderWithContext('all');
 
-    expect(screen.getByText('FILTERS.ALL_COMPETITIONS')).toBeInTheDocument();
-    expect(screen.getByText('FILTERS.ALL_TEAMS')).toBeInTheDocument();
+    expect(screen.getByText('LABELS.ALL_COMPETITIONS')).toBeInTheDocument();
+    expect(screen.getByText('LABELS.ALL_TEAMS')).toBeInTheDocument();
   });
 
   it('shows the competition name chip when a specific competition is selected', () => {
@@ -54,13 +55,14 @@ describe('GoalscorersFiltersDisplay', () => {
 
     expect(screen.getByText('League A')).toBeInTheDocument();
     expect(screen.getByText('Team A')).toBeInTheDocument();
-    expect(screen.queryByText('FILTERS.ALL_TEAMS')).not.toBeInTheDocument();
+    expect(screen.queryByText('LABELS.ALL_TEAMS')).not.toBeInTheDocument();
   });
 
-  it('falls back to an empty string for an unknown competitionId', () => {
+  it('shows the filter name while the selected competition is unavailable', () => {
     renderWithContext('unknown-id');
 
-    // The chip label falls back to '' — the "All Competitions" text should not appear
-    expect(screen.queryByText('FILTERS.ALL_COMPETITIONS')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'LABELS.ALL_COMPETITIONS: LABELS.ALL_COMPETITIONS' })
+    ).toBeInTheDocument();
   });
 });

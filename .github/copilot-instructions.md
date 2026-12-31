@@ -61,3 +61,11 @@ Each module may contain:
 - Do not modify generated files manually.
 - Follow existing naming and file-placement conventions.
 - Files in containers should be responsible for data queries and mutations, and should contain only minimal presentation logic (ideally passing all props to one component which then renders accordingly), delegating UI rendering to module-specific components.
+
+### Tests
+
+- Focus on testing behavior rather than implementation details.
+- Mock external dependencies such as API calls and GraphQL queries/mutations.
+- Ensure tests are isolated and can run independently.
+- Follow the existing naming conventions for test files (e.g., `ComponentName.test.tsx`).
+- IMPORTANT: Use translation keys from the relevant localization namespace rather than hardcoding strings in tests.

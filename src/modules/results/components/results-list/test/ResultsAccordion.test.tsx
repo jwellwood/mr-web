@@ -138,11 +138,17 @@ describe('ResultsAccordion', () => {
       </MemoryRouter>
     );
 
-    fireEvent.mouseDown(screen.getByRole('combobox'));
-    fireEvent.click(screen.getByRole('option', { name: 'Home' }));
+    fireEvent.click(screen.getByRole('button', { name: 'LABELS.TEAMS: All Teams' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Home' }));
 
     expect(screen.getByTestId('search-params')).toHaveTextContent('teamId=h-1');
     expect(screen.getByTestId('team-results')).toHaveAttribute('data-selected-team', 'h-1');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'LABELS.TEAMS: Home' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'All Teams' }));
+    expect(screen.getByTestId('search-params')).not.toHaveTextContent('teamId');
+    expect(screen.getByTestId('accordion-section')).toBeInTheDocument();
   });
 
   it('shows only results involving the selected team', () => {

@@ -46,16 +46,6 @@
     "MOST_GOALS_CONCEDED": "Más Goles en Contra",
     "WORST_GOAL_DIFFERENCE": "Peor Diferencia de Goles"
   },
-  "FILTERS": {
-    "TITLE": "Filtros",
-    "ALL_TEAMS": "Todos los Equipos",
-    "ACTIVE_TEAMS": "Equipos Activos",
-    "ALL_COMPETITIONS": "Todas las Competiciones",
-    "COMPETITIONS": "Competiciones",
-    "INCLUDE_FORFEITS": "Incluir Incomparecencias",
-    "EXCLUDE_FORFEITS": "Excluir Incomparecencias",
-    "SHOW_ALL_TEAMS": "Mostrar todos los equipos"
-  },
   "ALERTS": {
     "ADD_MATCH": {
       "SUCCESS": "¡Partido agregado con éxito!",
@@ -74,7 +64,7 @@
     "ADD_SEASON_FIRST": "Por favor, agrega una temporada antes de agregar un partido.",
     "ADD_COMPETITION_FIRST": "Por favor, agrega una competición antes de agregar un partido.",
     "ADD_PLAYERS": "Agrega algunos jugadores",
-    "MATCH_FORFEITED": "Este partido fue por incomparecencia",
+    "MATCH_FORFEITED": "Este partido fue por no presentación",
     "NO": "No",
     "CUP_DRAW_WINNER": {
       "EXTRA_TIME": "{{team}} gana en prórroga",
@@ -101,7 +91,7 @@
     "LABELS": {
       "DATE": "Fecha",
       "IS_HOME": "¿Local?",
-      "IS_FORFEIT": "Incomparecencia?",
+      "IS_FORFEIT": "No Presentado?",
       "OPPONENT": "Rival",
       "COMPETITION": "Competición",
       "SEASON": "Temporada",
@@ -123,7 +113,7 @@
       "IS_MVP": "¿Es MVP?",
       "RED_CARD": "¿Tarjeta Roja?",
       "CLEAN_SHEET": "¿Portería a Cero?",
-      "FORFEITED_MATCH": "Incomparecencia"
+      "FORFEITED_MATCH": "No Presentado"
     },
     "BUTTONS": {
       "APPLY": "Aplicar",

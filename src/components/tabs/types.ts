@@ -7,3 +7,5 @@ export interface ITab {
   icon?: string | ReactElement;
   component: ReactElement;
 }
+
+export type TabAppearance = 'competition' | 'competition-section';

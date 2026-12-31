@@ -1,29 +1,33 @@
 import { styled } from '@mui/material/styles';
 import Tabs from '@mui/material/Tabs';
 import React from 'react';
+import { TabAppearance } from '../types';
 
 interface StyledTabsProps {
   children?: React.ReactNode;
   value: number;
   onChange: (event: React.SyntheticEvent, newValue: number) => void;
   level: 'primary' | 'secondary' | 'buttons';
+  appearance?: TabAppearance;
+  'aria-label'?: string;
 }
 
-const StyledTabs = styled(({ level, ...props }: StyledTabsProps) => (
+const StyledTabs = styled(({ level, appearance, ...props }: StyledTabsProps) => (
   <Tabs
     variant="scrollable"
     scrollButtons="auto"
     allowScrollButtonsMobile
     {...props}
     TabIndicatorProps={
-      level === 'buttons'
+      level === 'buttons' || appearance === 'competition'
         ? undefined
         : {
             children: <span className="MuiTabs-indicatorSpan" />,
           }
     }
   />
-))<StyledTabsProps>(({ theme, level }) => ({
+))<StyledTabsProps>(({ theme, level, appearance }) => ({
+  minWidth: 0,
   '& .MuiTabs-scrollButtons': {
     backgroundColor: 'transparent',
     color: theme.palette.common.white,
@@ -34,16 +38,20 @@ const StyledTabs = styled(({ level, ...props }: StyledTabsProps) => (
     backgroundColor: 'transparent',
   },
   '& .MuiTabs-indicatorSpan': {
-    maxWidth: 40,
+    maxWidth: appearance === 'competition-section' ? 'none' : 40,
     width: '100%',
-    backgroundColor: theme.palette.primary.dark,
+    backgroundColor:
+      appearance === 'competition-section'
+        ? theme.palette.primary.main
+        : theme.palette.primary.dark,
   },
   '& .MuiTabs-flexContainer': {
     minHeight: '48px',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: level === 'buttons' ? 'flex-start' : 'center',
+    justifyContent: level === 'buttons' || appearance ? 'flex-start' : 'center',
     gap: level === 'buttons' ? theme.spacing(1) : 0,
+    padding: appearance === 'competition' ? theme.spacing(0.75, 1) : undefined,
   },
 }));
 

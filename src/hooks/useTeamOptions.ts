@@ -5,7 +5,7 @@ import { FETCH_ORG_SEASON, T_FETCH_ORG_SEASON } from '../modules/seasons/graphql
 import { useCustomParams } from './useCustomParams';
 
 export const useTeamOptions = () => {
-  const { t } = useTranslation('goalscorers');
+  const { t } = useTranslation('filters');
   const { orgSeasonId, orgId } = useCustomParams();
   const { data, loading, error } = useQuery<T_FETCH_ORG_SEASON>(FETCH_ORG_SEASON, {
     variables: { orgId, seasonId: orgSeasonId || 'default' },
@@ -19,6 +19,6 @@ export const useTeamOptions = () => {
     }));
   }, [data]);
 
-  const teamOptions = [{ label: t('FILTERS.ALL_TEAMS'), value: 'all' }, ...fetchedTeamOptions];
+  const teamOptions = [{ label: t('LABELS.ALL_TEAMS'), value: 'all' }, ...fetchedTeamOptions];
   return { teamOptions, loading, error };
 };

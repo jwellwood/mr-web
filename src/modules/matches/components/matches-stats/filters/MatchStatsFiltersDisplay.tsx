@@ -1,32 +1,48 @@
 import { useTranslation } from 'react-i18next';
 import { ISelectOptions } from '../../../../../components';
-import { FilterBox } from '../../../../../components/filters';
+import { FilterBox, type FilterData } from '../../../../../components/filters';
 import { useMatchStatsFilters } from '../../../context';
 
 interface Props {
   competitionOptions: ISelectOptions[];
+  onReset: () => void;
 }
 
-export default function MatchStatsFiltersDisplay({ competitionOptions }: Props) {
-  const { t } = useTranslation('matches');
-  const { filters } = useMatchStatsFilters();
+export default function MatchStatsFiltersDisplay({ competitionOptions, onReset }: Props) {
+  const { t } = useTranslation('filters');
+  const { filters, setFilters } = useMatchStatsFilters();
   const { competition, includeForfeits } = filters;
 
   const selectedComp = competitionOptions.find(comp => comp.value === competition);
 
-  const filterData = [
+  const filterData: FilterData[] = [
     {
+      type: 'select',
+      name: t('LABELS.COMPETITIONS'),
       label:
         competition === 'all'
-          ? t('FILTERS.ALL_COMPETITIONS')
-          : selectedComp?.label?.toString() || '',
+          ? t('LABELS.ALL_COMPETITIONS')
+          : selectedComp?.label?.toString() || t('LABELS.COMPETITIONS'),
       applied: competition !== 'all',
+      value: competition,
+      options: competitionOptions,
+      onChange: value => setFilters(prev => ({ ...prev, competition: value })),
     },
     {
-      label: includeForfeits ? t('FILTERS.INCLUDE_FORFEITS') : t('FILTERS.EXCLUDE_FORFEITS'),
+      type: 'toggle',
+      name: t('LABELS.INCLUDE_FORFEITS'),
+      label: t('LABELS.INCLUDE_FORFEITS'),
       applied: !includeForfeits,
+      checked: includeForfeits,
+      onToggle: () => setFilters(prev => ({ ...prev, includeForfeits: !prev.includeForfeits })),
     },
   ];
 
-  return <FilterBox filterData={filterData} applied={competition !== 'all' || !includeForfeits} />;
+  return (
+    <FilterBox
+      filterData={filterData}
+      applied={competition !== 'all' || !includeForfeits}
+      onReset={onReset}
+    />
+  );
 }

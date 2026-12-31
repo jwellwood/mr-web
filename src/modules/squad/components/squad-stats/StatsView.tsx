@@ -56,7 +56,8 @@ export default function StatsView({
       {totalPages > 1 && (
         <CustomPagination totalPages={totalPages} page={page} onPageChange={onPageChange} />
       )}
-      <SectionContainer title={<StatFilters />} secondaryAction={<PlayerProfilesModal />}>
+      <StatFilters />
+      <SectionContainer secondaryAction={<PlayerProfilesModal />}>
         {error ? <DataError error={error} /> : renderContent()}
       </SectionContainer>
     </>

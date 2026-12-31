@@ -18,21 +18,24 @@ export default function PlayerOpponentStatsView({ data, loading, error }: Props)
   const { filters } = usePlayerOpponentFilters();
 
   return (
-    <SectionContainer title={<OpponentsFilters />}>
-      {error ? (
-        <DataError error={error} />
-      ) : !loading && !data?.stats[0]?.matches ? (
-        <NoDataText>{t('NO_DATA.MATCHES')}</NoDataText>
-      ) : (
-        <CustomTable
-          rows={rows(data?.stats, loading, filters.showAverages)}
-          columns={filters.showAverages ? columns_averages(t) : columns(t)}
-          isSortable
-          sortByString="matches"
-          loading={loading}
-          loadingRowCount={20}
-        />
-      )}
-    </SectionContainer>
+    <>
+      <OpponentsFilters />
+      <SectionContainer>
+        {error ? (
+          <DataError error={error} />
+        ) : !loading && !data?.stats[0]?.matches ? (
+          <NoDataText>{t('NO_DATA.MATCHES')}</NoDataText>
+        ) : (
+          <CustomTable
+            rows={rows(data?.stats, loading, filters.showAverages)}
+            columns={filters.showAverages ? columns_averages(t) : columns(t)}
+            isSortable
+            sortByString="matches"
+            loading={loading}
+            loadingRowCount={20}
+          />
+        )}
+      </SectionContainer>
+    </>
   );
 }

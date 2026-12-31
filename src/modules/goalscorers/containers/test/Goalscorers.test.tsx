@@ -124,10 +124,10 @@ describe('Goalscorers', () => {
     await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
     expect(await screen.findByRole('link', { name: 'Bob' })).toBeInTheDocument();
 
-    await user.click(await screen.findByText('League A'));
-    await user.click(screen.getByRole('combobox', { name: 'FILTERS.TEAMS' }));
-    await user.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Team A' }));
-    await user.click(screen.getByRole('button', { name: 'FILTERS.APPLY' }));
+    await user.click(screen.getByRole('button', { name: 'LABELS.ALL_TEAMS: LABELS.ALL_TEAMS' }));
+    await user.click(
+      within(screen.getByRole('menu')).getByRole('menuitemradio', { name: 'Team A' })
+    );
 
     const carol = await screen.findByRole('link', { name: 'Carol' });
     const row = carol.closest('tr');

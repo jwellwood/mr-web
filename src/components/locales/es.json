@@ -58,7 +58,7 @@
     "WINS": "Ganados",
     "DRAWS": "Empates",
     "DEFEATS": "Perdidos",
-    "FORFEIT": "INC",
+    "FORFEIT": "N/P",
     "HOME": "(L)",
     "AWAY": "(V)",
     "HEADERS": {

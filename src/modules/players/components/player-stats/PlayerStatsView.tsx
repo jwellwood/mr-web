@@ -38,7 +38,8 @@ export default function PlayerStatsView({ data, loading, error }: Props) {
   };
   return (
     <>
-      <SectionContainer title={<StatsFilters />}>{renderContent()}</SectionContainer>
+      <StatsFilters />
+      <SectionContainer>{renderContent()}</SectionContainer>
       {!error && hasStats ? (
         <>
           <SectionContainer title={t('HEADERS.STATS')}>

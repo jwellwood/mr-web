@@ -5,14 +5,6 @@
       "NAME": "Nombre"
     }
   },
-  "FILTERS": {
-    "TITLE": "Filtros",
-    "ALL_COMPETITIONS": "Todas las Competiciones",
-    "COMPETITIONS": "Competiciones",
-    "ALL_TEAMS": "Todos los Equipos",
-    "TEAMS": "Equipos",
-    "APPLY": "Aplicar"
-  },
   "NO_DATA": {
     "GOALSCORERS": "No hay goleadores aún"
   }

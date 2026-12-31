@@ -59,13 +59,6 @@
       "SUCCESS": "Result disputed successfully"
     }
   },
-  "FILTERS": {
-    "TITLE": "Filters",
-    "ALL_COMPETITIONS": "All Competitions",
-    "COMPETITIONS": "Competitions",
-    "ALL_TEAMS": "All Teams",
-    "TEAMS": "Teams"
-  },
   "BUTTONS": {
     "CONFIRM": "Confirm Result",
     "CONFIRM_ROUND": "Confirm Round",

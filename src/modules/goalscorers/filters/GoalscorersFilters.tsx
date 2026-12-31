@@ -2,7 +2,7 @@ import { useTeamOptions } from '../../../hooks';
 import useCompetitionConfig from '../../results/hooks/useCompetitionConfig';
 import { TGoalscorersFilters } from '../context';
 import { useGoalscorersFilters } from '../hooks';
-import GoalscorersFiltersForm from './GoalscorersFiltersForm';
+import GoalscorersFiltersDisplay from './GoalscorersFiltersDisplay';
 
 interface Props {
   competitionId: string;
@@ -18,15 +18,11 @@ export default function GoalscorersFilters({ competitionId }: Props) {
 
   const { setFilters } = useGoalscorersFilters();
 
-  const onSubmit = (values: TGoalscorersFilters) => setFilters(values);
-
   const onReset = () => setFilters(DEFAULT_FILTERS);
 
   return (
-    <GoalscorersFiltersForm
-      onSubmit={onSubmit}
+    <GoalscorersFiltersDisplay
       onReset={onReset}
-      defaultValues={DEFAULT_FILTERS}
       competitionOptions={competitionOptions}
       teamOptions={teamOptions}
     />

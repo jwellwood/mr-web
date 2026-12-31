@@ -46,16 +46,6 @@
     "MOST_GOALS_CONCEDED": "Most Goals Conceded",
     "WORST_GOAL_DIFFERENCE": "Worst Goal Difference"
   },
-  "FILTERS": {
-    "TITLE": "Filters",
-    "ALL_TEAMS": "All Teams",
-    "ACTIVE_TEAMS": "Active Teams",
-    "ALL_COMPETITIONS": "All Competitions",
-    "COMPETITIONS": "Competitions",
-    "INCLUDE_FORFEITS": "Include Forfeits",
-    "EXCLUDE_FORFEITS": "Exclude Forfeits",
-    "SHOW_ALL_TEAMS": "Show all teams"
-  },
   "ALERTS": {
     "ADD_MATCH": {
       "SUCCESS": "Match added successfully!",

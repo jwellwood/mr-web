@@ -1,22 +1,36 @@
 import { useTranslation } from 'react-i18next';
-import { FilterBox } from '../../../../components/filters';
+import { FilterBox, type FilterData } from '../../../../components/filters';
 import { usePlayerOpponentFilters } from '../../context';
 
-export default function OpponentFiltersDisplay() {
-  const { t } = useTranslation('players');
-  const { filters } = usePlayerOpponentFilters();
+export default function OpponentFiltersDisplay({ onReset }: { onReset: () => void }) {
+  const { t } = useTranslation('filters');
+  const { filters, setFilters } = usePlayerOpponentFilters();
   const { showAllOpponents, showAverages } = filters;
 
-  const filterData = [
+  const filterData: FilterData[] = [
     {
-      label: showAllOpponents ? t('FILTERS.SHOW_ALL_TEAMS') : t('FILTERS.SHOW_ACTIVE_TEAMS'),
+      type: 'toggle',
+      name: t('LABELS.INCLUDE_INACTIVE'),
+      label: t('LABELS.INCLUDE_INACTIVE'),
       applied: showAllOpponents,
+      checked: showAllOpponents,
+      onToggle: () => setFilters(prev => ({ ...prev, showAllOpponents: !prev.showAllOpponents })),
     },
     {
-      label: showAverages ? t('FILTERS.SHOW_AVERAGES') : t('FILTERS.SHOW_BASIC_STATS'),
+      type: 'toggle',
+      name: t('LABELS.SHOW_AVERAGES'),
+      label: t('LABELS.SHOW_AVERAGES'),
       applied: showAverages,
+      checked: showAverages,
+      onToggle: () => setFilters(prev => ({ ...prev, showAverages: !prev.showAverages })),
     },
   ];
 
-  return <FilterBox filterData={filterData} applied={showAllOpponents || showAverages} />;
+  return (
+    <FilterBox
+      filterData={filterData}
+      applied={showAllOpponents || showAverages}
+      onReset={onReset}
+    />
+  );
 }
