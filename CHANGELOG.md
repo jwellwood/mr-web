@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.62.0](https://github.com/jwellwood/mr-web/compare/v0.61.0...v0.62.0) (2026-12-31)
+
+### Features
+
+* improve filters ([0cfe432](https://github.com/jwellwood/mr-web/commit/0cfe4324862d1071b21b7dbff81363dc9efa5549))
+
 ## [0.61.0](https://github.com/jwellwood/mr-web/compare/v0.60.0...v0.61.0) (2026-12-31)
 
 ### Features
