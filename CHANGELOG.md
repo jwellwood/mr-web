@@ -3,6 +3,12 @@
 All notable changes to this project will be documented here.
 
 
+## [0.61.0](https://github.com/jwellwood/mr-web/compare/v0.60.0...v0.61.0) (2026-12-31)
+
+### Features
+
+* rebranding with colors, styles and fonts ([bfe6744](https://github.com/jwellwood/mr-web/commit/bfe67448a27492087f6e38f74ab91637a5c85bc5))
+
 ## [0.60.0](https://github.com/jwellwood/mr-web/compare/v0.59.0...v0.60.0) (2026-12-28)
 
 ### Features
