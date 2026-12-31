@@ -9,11 +9,13 @@ interface Props {
 export default function ResultScoreBox({ resultStatus, goals }: Props) {
   const renderGoals = (goals: number | undefined) => {
     const display =
-      resultStatus === RESULT_STATUS.PENDING || goals === undefined ? '-' : String(goals);
+      resultStatus === RESULT_STATUS.PENDING || goals === undefined ? '' : String(goals);
     return (
-      <CustomTypography bold color="data">
-        {display}
-      </CustomTypography>
+      <span style={{ padding: '0 4px' }}>
+        <CustomTypography bold color="data">
+          {display}
+        </CustomTypography>
+      </span>
     );
   };
 

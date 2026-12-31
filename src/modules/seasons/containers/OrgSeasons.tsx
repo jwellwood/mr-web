@@ -10,6 +10,7 @@ import {
   SectionContainer,
 } from '../../../components';
 import { CustomAccordion } from '../../../components/accordion';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import { CustomStack } from '../../../components/grids';
 import { Spinner } from '../../../components/loaders';
 import { useAuth, useCustomParams } from '../../../hooks';
@@ -50,20 +51,23 @@ export default function OrgSeasons() {
           }
         >
           <>
-            <>
+            <AdminButtonWrapper>
               {!season.isCurrent && (
                 <CustomButton
+                  size="xs"
+                  textColor="primary"
                   link={generatePath(ORG_PATHS.ORG_SEASON, { orgSeasonId: season._id })}
                 >
-                  <CustomTypography color="primary" bold size="xs">
-                    {t('LINKS.SEE_MORE').toUpperCase()}
-                  </CustomTypography>
+                  {t('LINKS.SEE_MORE').toUpperCase()}
                 </CustomButton>
               )}
               {isOrgAuth && openedSeasonIds.has(season._id) && (
-                <InlineSeasonAdmin orgId={orgId!} seasonId={season._id} />
+                <EditOrgSeason seasonId={season._id} />
               )}
-            </>
+            </AdminButtonWrapper>
+            {isOrgAuth && openedSeasonIds.has(season._id) && (
+              <InlineSeasonAdmin orgId={orgId!} seasonId={season._id} />
+            )}
             {openedSeasonIds.has(season._id) && (
               <OrgTrophies orgSeasonId={season._id} isAdminView={!!isOrgAuth} />
             )}
@@ -93,10 +97,5 @@ function InlineSeasonAdmin({ orgId, seasonId }: { orgId: string; seasonId: strin
     variables: { orgId, seasonId },
   });
 
-  return (
-    <>
-      <EditOrgSeason seasonId={seasonId} />
-      <SeasonAdminView season={data?.orgSeason} loading={loading} error={error} />
-    </>
-  );
+  return <SeasonAdminView season={data?.orgSeason} loading={loading} error={error} />;
 }

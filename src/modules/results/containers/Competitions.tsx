@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DataError, NoDataText, SectionContainer } from '../../../components';
+import { DataError, NoDataText } from '../../../components';
 import { CustomSkeleton } from '../../../components/loaders';
 import { CustomTabs } from '../../../components/tabs';
 import { TAB_TYPES } from '../../../constants';
@@ -48,7 +48,7 @@ export default function Competitions() {
     id: competition.id,
     label: competition.name,
     component: (
-      <SectionContainer>
+      <>
         <CustomTabs
           type={TAB_TYPES.COMPETITION_VIEW}
           level="secondary"
@@ -89,7 +89,7 @@ export default function Competitions() {
             },
           ]}
         />
-      </SectionContainer>
+      </>
     ),
   }));
 

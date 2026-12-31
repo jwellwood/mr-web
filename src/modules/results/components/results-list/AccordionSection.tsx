@@ -93,9 +93,8 @@ export default function AccordionSection({ gameWeek, gwResults, isExpanded }: Pr
             .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime())
             .map(([dateKey, dateResults]) => (
               <SectionContainer
-                type="form"
                 key={`${gameWeek}-${dateKey}`}
-                subtitle={
+                title={
                   <CustomTypography bold size="xs" color="data">
                     {parseDate(dateKey)}
                   </CustomTypography>

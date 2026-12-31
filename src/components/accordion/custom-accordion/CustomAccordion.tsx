@@ -3,6 +3,7 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import { ReactElement, SyntheticEvent, useState } from 'react';
 import { CustomTypography } from '../..';
+import { theme } from '../../../theme';
 import { APP_ICONS, AppIcon } from '../../icons';
 
 interface Props {
@@ -27,7 +28,7 @@ export default function CustomAccordion({ title, children, isExpanded, onToggle 
         onChange={handleChange}
         elevation={0}
         sx={{
-          bgcolor: 'transparent',
+          bgcolor: expanded ? theme.palette.dark.main : 'transparent',
           '&:before': { display: 'none' },
         }}
       >

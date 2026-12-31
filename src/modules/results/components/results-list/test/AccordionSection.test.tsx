@@ -98,9 +98,9 @@ vi.mock('../../../../../components/accordion', () => ({
 }));
 
 vi.mock('../../../../../components', () => ({
-  SectionContainer: ({ children, subtitle }: { children: React.ReactNode; subtitle?: string }) => (
+  SectionContainer: ({ children, title }: { children: React.ReactNode; title?: string }) => (
     <div data-testid="section-container">
-      <div data-testid="section-subtitle">{subtitle}</div>
+      <div data-testid="section-title">{title}</div>
       {children}
     </div>
   ),
@@ -264,7 +264,7 @@ describe('AccordionSection', () => {
       makeResult({ _id: 'r-2', date: '2020-06-15T10:00:00.000Z' }),
     ];
     renderSection({ gwResults: results });
-    const subtitles = screen.getAllByTestId('section-subtitle');
+    const subtitles = screen.getAllByTestId('section-title');
     expect(subtitles[0]).toHaveTextContent('Parsed:2020-06-15');
     expect(subtitles[1]).toHaveTextContent('Parsed:2020-06-01');
   });

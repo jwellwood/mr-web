@@ -41,29 +41,6 @@ describe('rows()', () => {
     expect(awayContainer).toHaveTextContent('Away FC');
   });
 
-  it('uses the result kickoffTime when present', () => {
-    const [row] = rows([makeResult({ kickoffTime: '20:45' })], 'org-1');
-    expect(row.kickoffTime.value).toBe('20:45');
-  });
-
-  it('defaults kickoffTime to "09:00" when null', () => {
-    const [row] = rows([makeResult({ kickoffTime: null })], 'org-1');
-    expect(row.kickoffTime.value).toBe('09:00');
-  });
-
-  it('builds the correct homeScore and awayScore link', () => {
-    const [row] = rows([makeResult()], 'org-1');
-    const expectedLink = '/org/org-1/org_season/os-1/result/r-1';
-    expect(row.homeScore.link).toBe(expectedLink);
-    expect(row.awayScore.link).toBe(expectedLink);
-  });
-
-  it('provides React elements for homeScore and awayScore values', () => {
-    const [row] = rows([makeResult()], 'org-1');
-    expect(React.isValidElement(row.homeScore.value)).toBe(true);
-    expect(React.isValidElement(row.awayScore.value)).toBe(true);
-  });
-
   it('provides a React element for the divider', () => {
     const [row] = rows([makeResult()], 'org-1');
     expect(React.isValidElement(row.divider.value)).toBe(true);

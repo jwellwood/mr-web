@@ -1,7 +1,7 @@
 import { SelectChangeEvent } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SelectInput } from '../../../../components';
+import { SectionContainer, SelectInput } from '../../../../components';
 import { CustomAccordion } from '../../../../components/accordion';
 import { FlagIcon } from '../../../../components/icons';
 import { Spinner } from '../../../../components/loaders';
@@ -76,12 +76,14 @@ export default function ByProfileGroup({ players, loading }: Props) {
           </CustomTypography>
         }
       >
-        <CustomTable
-          rows={tableRows ?? []}
-          columns={columns}
-          isSortable={false}
-          loadingRowCount={5}
-        />
+        <SectionContainer>
+          <CustomTable
+            rows={tableRows ?? []}
+            columns={columns}
+            isSortable={false}
+            loadingRowCount={5}
+          />
+        </SectionContainer>
       </CustomAccordion>
     );
   };

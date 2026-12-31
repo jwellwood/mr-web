@@ -2,56 +2,30 @@ import { ColumnConfig } from '../../../../../components';
 
 export const columns: readonly ColumnConfig[] = [
   {
-    id: 'kickoffTime',
-    label: '',
-    type: 'link',
-    styles: {
-      width: 20,
-      border: true,
-      color: 'label',
-    },
-  },
-  {
     id: 'homeTeam',
     label: 'Home',
     type: 'link',
     styles: {
       width: 120,
       align: 'right',
-      border: true,
+      // border: true,
       color: 'data',
     },
   },
-  {
-    id: 'homeScore',
-    label: '',
-    type: 'link',
-    styles: {
-      width: 20,
-      background: true,
-    },
-  },
+
   {
     id: 'divider',
     label: '',
     type: 'link',
     styles: {
-      width: 5,
+      width: 40,
       align: 'center',
       color: 'label',
       background: true,
+      // border: true,
     },
   },
-  {
-    id: 'awayScore',
-    label: '',
-    type: 'link',
-    styles: {
-      width: 20,
-      background: true,
-      border: true,
-    },
-  },
+
   {
     id: 'awayTeam',
     label: 'Away',
@@ -60,7 +34,7 @@ export const columns: readonly ColumnConfig[] = [
       width: 120,
       align: 'left',
       color: 'data',
-      border: true,
+      // border: true,
     },
   },
   {
@@ -68,7 +42,7 @@ export const columns: readonly ColumnConfig[] = [
     label: '',
     type: 'link',
     styles: {
-      width: 10,
+      width: 15,
       align: 'center',
       color: 'data',
     },

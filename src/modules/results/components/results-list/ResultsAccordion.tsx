@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import { NoDataText } from '../../../../components';
+import { NoDataText, SectionContainer } from '../../../../components';
 import { Spinner } from '../../../../components/loaders';
 import { T_FETCH_RESULTS } from '../../graphql';
 import { getExpandedGameweeks } from '../../helpers/getExpandedGameweeks';
@@ -67,19 +67,20 @@ export default function ResultsAccordion({ results, loading, isCurrentSeason = t
   ) : (
     <>
       <ResultsFilter results={results} control={control} />
-
-      {gameWeekEntries.map(([gameWeek, gwResults]) =>
-        selectedTeam === 'all' ? (
-          <AccordionSection
-            key={gameWeek}
-            gameWeek={gameWeek}
-            gwResults={gwResults}
-            isExpanded={gameWeek === defaultExpanded}
-          />
-        ) : (
-          <TeamResults key={gameWeek} results={gwResults} selectedTeam={selectedTeam} />
-        )
-      )}
+      <SectionContainer>
+        {gameWeekEntries.map(([gameWeek, gwResults]) =>
+          selectedTeam === 'all' ? (
+            <AccordionSection
+              key={gameWeek}
+              gameWeek={gameWeek}
+              gwResults={gwResults}
+              isExpanded={gameWeek === defaultExpanded}
+            />
+          ) : (
+            <TeamResults key={gameWeek} results={gwResults} selectedTeam={selectedTeam} />
+          )
+        )}
+      </SectionContainer>
     </>
   );
 }

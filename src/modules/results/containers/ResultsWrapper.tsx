@@ -47,14 +47,16 @@ export default function ResultsWrapper({ competitionConfig, seasonId }: Props) {
           />
         </AdminButtonWrapper>
       )}
-      {error && <DataError error={error} />}
-      {(data || !error) && (
-        <ResultsAccordion
-          results={data?.results || []}
-          loading={loading}
-          isCurrentSeason={isCurrentSeason}
-        />
-      )}
+      <>
+        {error && <DataError error={error} />}
+        {(data || !error) && (
+          <ResultsAccordion
+            results={data?.results || []}
+            loading={loading}
+            isCurrentSeason={isCurrentSeason}
+          />
+        )}
+      </>
     </>
   );
 }

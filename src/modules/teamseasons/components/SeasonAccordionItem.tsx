@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CustomButton } from '../../../components';
 import { CustomAccordion } from '../../../components/accordion';
+import AdminButtonWrapper from '../../../components/buttons/admin-buttons/AdminButtonWrapper';
 import SeasonAccordionTitle from './SeasonAccordionTitle';
 import SeasonAwards from './SeasonAwards';
 import SeasonSummary from './SeasonSummary';
@@ -43,9 +44,11 @@ export default function SeasonAccordionItem({
       <>
         {hasOpened && (
           <>
-            <CustomButton link={`season/${seasonId}`} textColor="primary">
-              {t('BUTTONS.SEE_MORE')}
-            </CustomButton>
+            <AdminButtonWrapper>
+              <CustomButton link={`season/${seasonId}`} textColor="primary">
+                {t('BUTTONS.SEE_MORE')}
+              </CustomButton>
+            </AdminButtonWrapper>
 
             <SeasonSummary
               seasonId={seasonId}
